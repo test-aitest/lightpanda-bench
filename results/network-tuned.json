@@ -1,0 +1,6792 @@
+{
+  "profile": "tuned",
+  "extraArgs": {
+    "lp": [
+      "--wait-until",
+      "networkidle",
+      "--wait-ms",
+      "10000",
+      "--block-urls",
+      "*static.cloudflareinsights.com*"
+    ],
+    "chrome": [
+      "--virtual-time-budget=10000"
+    ]
+  },
+  "flags": {
+    "chrome": [
+      "--allow-pre-commit-input",
+      "--disable-background-networking",
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-breakpad",
+      "--disable-client-side-phishing-detection",
+      "--disable-component-extensions-with-background-pages",
+      "--disable-crash-reporter",
+      "--disable-default-apps",
+      "--disable-dev-shm-usage",
+      "--disable-hang-monitor",
+      "--disable-infobars",
+      "--disable-ipc-flooding-protection",
+      "--disable-popup-blocking",
+      "--disable-prompt-on-repost",
+      "--disable-renderer-backgrounding",
+      "--disable-search-engine-choice-screen",
+      "--disable-sync",
+      "--enable-automation",
+      "--export-tagged-pdf",
+      "--force-color-profile=srgb",
+      "--generate-pdf-document-outline",
+      "--metrics-recording-only",
+      "--no-first-run",
+      "--password-store=basic",
+      "--use-mock-keychain",
+      "--disable-features=Translate,AcceptCHFrame,MediaRouter,OptimizationHints,WebUIReloadButton,WebUIOmniboxPopup,WebUIOmniboxAimPopup,ProcessPerSiteUpToMainFrameThreshold,IsolateSandboxedIframes",
+      "--enable-features=PdfOopif",
+      "--headless=new",
+      "--hide-scrollbars",
+      "--mute-audio",
+      "--disable-extensions"
+    ],
+    "chrome-bare": [
+      "--headless",
+      "--no-first-run",
+      "--no-default-browser-check"
+    ]
+  },
+  "baseline": {
+    "lightpanda": [
+      {
+        "ms": 6231,
+        "code": 0,
+        "textChars": 5,
+        "connections": 1,
+        "down": 272,
+        "up": 447,
+        "hosts": {
+          "127.0.0.1": {
+            "connections": 1,
+            "down": 272,
+            "up": 447
+          }
+        },
+        "robotsLookups": 1
+      },
+      {
+        "ms": 6240,
+        "code": 0,
+        "textChars": 5,
+        "connections": 1,
+        "down": 272,
+        "up": 447,
+        "hosts": {
+          "127.0.0.1": {
+            "connections": 1,
+            "down": 272,
+            "up": 447
+          }
+        },
+        "robotsLookups": 1
+      },
+      {
+        "ms": 6232,
+        "code": 0,
+        "textChars": 5,
+        "connections": 1,
+        "down": 272,
+        "up": 447,
+        "hosts": {
+          "127.0.0.1": {
+            "connections": 1,
+            "down": 272,
+            "up": 447
+          }
+        },
+        "robotsLookups": 1
+      }
+    ],
+    "chrome": [
+      {
+        "ms": 6635,
+        "code": 0,
+        "textChars": 5,
+        "connections": 7,
+        "down": 52438,
+        "up": 16053,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5639,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5663,
+            "up": 2595
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6533,
+            "up": 2579
+          },
+          "www.google.com": {
+            "connections": 1,
+            "down": 6117,
+            "up": 2649
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13533,
+            "up": 8230
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          }
+        },
+        "robotsLookups": null
+      },
+      {
+        "ms": 6621,
+        "code": 0,
+        "textChars": 5,
+        "connections": 8,
+        "down": 54358,
+        "up": 18704,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5637,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2531
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6533,
+            "up": 2579
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 7847,
+            "up": 5172
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13704,
+            "up": 8422
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          }
+        },
+        "robotsLookups": null
+      },
+      {
+        "ms": 6708,
+        "code": 0,
+        "textChars": 5,
+        "connections": 10,
+        "down": 54224,
+        "up": 18864,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5638,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5685,
+            "up": 2499
+          },
+          "accounts.google.com": {
+            "connections": 2,
+            "down": 6531,
+            "up": 2643
+          },
+          "www.google.com": {
+            "connections": 3,
+            "down": 7907,
+            "up": 5300
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13510,
+            "up": 8422
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          }
+        },
+        "robotsLookups": null
+      }
+    ],
+    "chrome-bare": [
+      {
+        "ms": 3841,
+        "code": 0,
+        "textChars": 5,
+        "connections": 21,
+        "down": 2983220,
+        "up": 37701,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13354,
+            "up": 2967
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53970,
+            "up": 2550
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5662,
+            "up": 2531
+          },
+          "accounts.google.com": {
+            "connections": 2,
+            "down": 6531,
+            "up": 2643
+          },
+          "www.google.com": {
+            "connections": 3,
+            "down": 7907,
+            "up": 5251
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13756,
+            "up": 8326
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 3,
+            "down": 2599527,
+            "up": 4886
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1485,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "www.googleapis.com": {
+            "connections": 2,
+            "down": 9654,
+            "up": 5872
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7331,
+            "up": 2675
+          }
+        },
+        "robotsLookups": null
+      },
+      {
+        "ms": 6953,
+        "code": 0,
+        "textChars": 5,
+        "connections": 19,
+        "down": 2986935,
+        "up": 35806,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13462,
+            "up": 2935
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53920,
+            "up": 2582
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2499
+          },
+          "accounts.google.com": {
+            "connections": 2,
+            "down": 6533,
+            "up": 2547
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 6124,
+            "up": 2617
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13559,
+            "up": 8324
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 2,
+            "down": 2604904,
+            "up": 5691
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "www.googleapis.com": {
+            "connections": 2,
+            "down": 9818,
+            "up": 5904
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7431,
+            "up": 2707
+          }
+        },
+        "robotsLookups": null
+      },
+      {
+        "ms": 6947,
+        "code": 0,
+        "textChars": 5,
+        "connections": 19,
+        "down": 2981449,
+        "up": 34883,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13456,
+            "up": 4983
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53969,
+            "up": 2518
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2531
+          },
+          "accounts.google.com": {
+            "connections": 2,
+            "down": 6533,
+            "up": 2579
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 5909,
+            "up": 2553
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13609,
+            "up": 8224
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 2,
+            "down": 2599527,
+            "up": 2916
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "www.googleapis.com": {
+            "connections": 2,
+            "down": 9746,
+            "up": 5936
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7516,
+            "up": 2643
+          }
+        },
+        "robotsLookups": null
+      }
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+      "lightpanda": {
+        "ms": 3223,
+        "code": 0,
+        "textChars": 18247,
+        "connections": 6,
+        "down": 416775,
+        "up": 19238,
+        "hosts": {
+          "developer.apple.com": {
+            "connections": 6,
+            "down": 416775,
+            "up": 19238
+          }
+        },
+        "robotsLookups": 1,
+        "groups": {
+          "own": 0,
+          "page": 416775,
+          "other": 0
+        }
+      },
+      "chrome": {
+        "ms": 4697,
+        "code": 0,
+        "textChars": 17581,
+        "connections": 28,
+        "down": 8910512,
+        "up": 122024,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5636,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2499
+          },
+          "accounts.google.com": {
+            "connections": 2,
+            "down": 6535,
+            "up": 2611
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 7867,
+            "up": 5268
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13449,
+            "up": 8326
+          },
+          "developer.apple.com": {
+            "connections": 12,
+            "down": 7703249,
+            "up": 82938
+          },
+          "www.apple.com": {
+            "connections": 3,
+            "down": 1100849,
+            "up": 8788
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "securemetrics.apple.com": {
+            "connections": 1,
+            "down": 7574,
+            "up": 3764
+          },
+          "devimages-cdn.apple.com": {
+            "connections": 2,
+            "down": 44716,
+            "up": 5795
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 0,
+            "up": 2035
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 54124,
+          "page": 8856388,
+          "other": 0
+        }
+      },
+      "chrome-bare": {
+        "ms": 2045,
+        "code": 0,
+        "textChars": 17581,
+        "connections": 42,
+        "down": 11902614,
+        "up": 137860,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13327,
+            "up": 2928
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53970,
+            "up": 2582
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2499
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6535,
+            "up": 2643
+          },
+          "www.google.com": {
+            "connections": 3,
+            "down": 10874,
+            "up": 8061
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10270,
+            "up": 3657
+          },
+          "developer.apple.com": {
+            "connections": 19,
+            "down": 7765862,
+            "up": 87151
+          },
+          "www.apple.com": {
+            "connections": 2,
+            "down": 1098988,
+            "up": 5878
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 2,
+            "down": 2599528,
+            "up": 4886
+          },
+          "securemetrics.apple.com": {
+            "connections": 1,
+            "down": 7551,
+            "up": 3698
+          },
+          "devimages-cdn.apple.com": {
+            "connections": 2,
+            "down": 44714,
+            "up": 5763
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1485,
+            "up": 0
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 5931,
+            "up": 2734
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "www.googleapis.com": {
+            "connections": 1,
+            "down": 6428,
+            "up": 2737
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7424,
+            "up": 2643
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2979568,
+          "page": 8917115,
+          "other": 5931
+        }
+      }
+    },
+    {
+      "url": "https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities",
+      "lightpanda": {
+        "ms": 3249,
+        "code": 0,
+        "textChars": 43325,
+        "connections": 6,
+        "down": 402415,
+        "up": 20276,
+        "hosts": {
+          "developer.apple.com": {
+            "connections": 6,
+            "down": 402415,
+            "up": 20276
+          }
+        },
+        "robotsLookups": 1,
+        "groups": {
+          "own": 0,
+          "page": 402415,
+          "other": 0
+        }
+      },
+      "chrome": {
+        "ms": 2357,
+        "code": 0,
+        "textChars": 43374,
+        "connections": 23,
+        "down": 2892793,
+        "up": 79844,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5638,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5662,
+            "up": 2531
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6533,
+            "up": 2611
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 7869,
+            "up": 5300
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10182,
+            "up": 3630
+          },
+          "developer.apple.com": {
+            "connections": 12,
+            "down": 1572204,
+            "up": 53105
+          },
+          "www.apple.com": {
+            "connections": 2,
+            "down": 1256014,
+            "up": 5839
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "securemetrics.apple.com": {
+            "connections": 1,
+            "down": 7615,
+            "up": 3888
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 6123,
+            "up": 2940
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 50837,
+          "page": 2835833,
+          "other": 6123
+        }
+      },
+      "chrome-bare": {
+        "ms": 1876,
+        "code": 0,
+        "textChars": 43374,
+        "connections": 36,
+        "down": 5811474,
+        "up": 97636,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13518,
+            "up": 4983
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53971,
+            "up": 2550
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2499
+          },
+          "accounts.google.com": {
+            "connections": 2,
+            "down": 6538,
+            "up": 2643
+          },
+          "www.google.com": {
+            "connections": 4,
+            "down": 10970,
+            "up": 8125
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10161,
+            "up": 3624
+          },
+          "developer.apple.com": {
+            "connections": 14,
+            "down": 1575795,
+            "up": 53642
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 2,
+            "down": 2599528,
+            "up": 4886
+          },
+          "www.apple.com": {
+            "connections": 3,
+            "down": 1256014,
+            "up": 7920
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1485,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "securemetrics.apple.com": {
+            "connections": 1,
+            "down": 7614,
+            "up": 3888
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 6153,
+            "up": 2876
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2965898,
+          "page": 2839423,
+          "other": 6153
+        }
+      }
+    },
+    {
+      "url": "https://developer.apple.com/documentation/virtualization/running-macos-in-a-virtual-machine-on-apple-silicon",
+      "lightpanda": {
+        "ms": 3214,
+        "code": 0,
+        "textChars": 46661,
+        "connections": 6,
+        "down": 637652,
+        "up": 21400,
+        "hosts": {
+          "developer.apple.com": {
+            "connections": 6,
+            "down": 637652,
+            "up": 21400
+          }
+        },
+        "robotsLookups": 1,
+        "groups": {
+          "own": 0,
+          "page": 637652,
+          "other": 0
+        }
+      },
+      "chrome": {
+        "ms": 2080,
+        "code": 0,
+        "textChars": 43366,
+        "connections": 25,
+        "down": 2068608,
+        "up": 74054,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5637,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2563
+          },
+          "accounts.google.com": {
+            "connections": 2,
+            "down": 6534,
+            "up": 2579
+          },
+          "www.google.com": {
+            "connections": 3,
+            "down": 7985,
+            "up": 5293
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10357,
+            "up": 3599
+          },
+          "developer.apple.com": {
+            "connections": 12,
+            "down": 748308,
+            "up": 47587
+          },
+          "www.apple.com": {
+            "connections": 2,
+            "down": 1256014,
+            "up": 5839
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "securemetrics.apple.com": {
+            "connections": 1,
+            "down": 7643,
+            "up": 3878
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 5493,
+            "up": 2716
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 51150,
+          "page": 2011965,
+          "other": 5493
+        }
+      },
+      "chrome-bare": {
+        "ms": 2544,
+        "code": 0,
+        "textChars": 43366,
+        "connections": 37,
+        "down": 4986358,
+        "up": 86016,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13272,
+            "up": 2960
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53968,
+            "up": 2582
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2531
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10140,
+            "up": 3592
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6531,
+            "up": 2547
+          },
+          "www.google.com": {
+            "connections": 3,
+            "down": 10937,
+            "up": 8090
+          },
+          "developer.apple.com": {
+            "connections": 16,
+            "down": 738096,
+            "up": 43605
+          },
+          "www.apple.com": {
+            "connections": 3,
+            "down": 1256021,
+            "up": 5807
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 1,
+            "down": 2599528,
+            "up": 2884
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "securemetrics.apple.com": {
+            "connections": 1,
+            "down": 7643,
+            "up": 3977
+          },
+          "www.googleapis.com": {
+            "connections": 1,
+            "down": 6296,
+            "up": 2673
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7281,
+            "up": 2707
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 5461,
+            "up": 2061
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2979137,
+          "page": 2001760,
+          "other": 5461
+        }
+      }
+    },
+    {
+      "url": "https://code.claude.com/docs/en/hooks",
+      "lightpanda": {
+        "ms": 2246,
+        "code": 0,
+        "textChars": 1313636,
+        "connections": 2,
+        "down": 861631,
+        "up": 9878,
+        "hosts": {
+          "code.claude.com": {
+            "connections": 1,
+            "down": 849166,
+            "up": 7600
+          },
+          "claude.com": {
+            "connections": 1,
+            "down": 12465,
+            "up": 2278
+          }
+        },
+        "robotsLookups": 2,
+        "groups": {
+          "own": 0,
+          "page": 861631,
+          "other": 0
+        }
+      },
+      "chrome": {
+        "ms": 2880,
+        "code": 0,
+        "textChars": 1313567,
+        "connections": 25,
+        "down": 1437420,
+        "up": 65751,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5639,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5685,
+            "up": 2499
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6534,
+            "up": 2547
+          },
+          "www.google.com": {
+            "connections": 1,
+            "down": 6333,
+            "up": 2718
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 12668,
+            "up": 8253
+          },
+          "code.claude.com": {
+            "connections": 3,
+            "down": 963813,
+            "up": 12263
+          },
+          "fonts.googleapis.com": {
+            "connections": 2,
+            "down": 15354,
+            "up": 6363
+          },
+          "mintcdn.com": {
+            "connections": 6,
+            "down": 40035,
+            "up": 13579
+          },
+          "fonts.gstatic.com": {
+            "connections": 1,
+            "down": 5021,
+            "up": 2095
+          },
+          "assets.claude.ai": {
+            "connections": 2,
+            "down": 333993,
+            "up": 4932
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "d3gk2c5xim1je2.cloudfront.net": {
+            "connections": 2,
+            "down": 10325,
+            "up": 4910
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 6082,
+            "up": 2911
+          },
+          "claude.com": {
+            "connections": 1,
+            "down": 10985,
+            "up": 2681
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 51812,
+          "page": 974798,
+          "other": 410810
+        }
+      },
+      "chrome-bare": {
+        "ms": 3038,
+        "code": 0,
+        "textChars": 1313567,
+        "connections": 49,
+        "down": 4375346,
+        "up": 91000,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13316,
+            "up": 4887
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 54022,
+            "up": 2486
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5683,
+            "up": 2499
+          },
+          "accounts.google.com": {
+            "connections": 2,
+            "down": 6535,
+            "up": 2611
+          },
+          "www.google.com": {
+            "connections": 4,
+            "down": 9708,
+            "up": 5717
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 12883,
+            "up": 8152
+          },
+          "code.claude.com": {
+            "connections": 2,
+            "down": 957485,
+            "up": 10340
+          },
+          "mintcdn.com": {
+            "connections": 18,
+            "down": 60278,
+            "up": 25413
+          },
+          "fonts.googleapis.com": {
+            "connections": 3,
+            "down": 12385,
+            "up": 5101
+          },
+          "fonts.gstatic.com": {
+            "connections": 1,
+            "down": 0,
+            "up": 0
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "assets.claude.ai": {
+            "connections": 2,
+            "down": 333993,
+            "up": 5060
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 1,
+            "down": 2599528,
+            "up": 2884
+          },
+          "d3gk2c5xim1je2.cloudfront.net": {
+            "connections": 2,
+            "down": 13139,
+            "up": 5006
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 6113,
+            "up": 2847
+          },
+          "www.googleapis.com": {
+            "connections": 1,
+            "down": 6302,
+            "up": 2641
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7491,
+            "up": 2707
+          },
+          "claude.com": {
+            "connections": 1,
+            "down": 10985,
+            "up": 2649
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2980968,
+          "page": 968470,
+          "other": 425908
+        }
+      }
+    },
+    {
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "lightpanda": {
+        "ms": 1477,
+        "code": 0,
+        "textChars": 224644,
+        "connections": 2,
+        "down": 591632,
+        "up": 9339,
+        "hosts": {
+          "code.claude.com": {
+            "connections": 1,
+            "down": 579165,
+            "up": 7062
+          },
+          "claude.com": {
+            "connections": 1,
+            "down": 12467,
+            "up": 2277
+          }
+        },
+        "robotsLookups": 2,
+        "groups": {
+          "own": 0,
+          "page": 591632,
+          "other": 0
+        }
+      },
+      "chrome": {
+        "ms": 1954,
+        "code": 0,
+        "textChars": 224575,
+        "connections": 23,
+        "down": 1198882,
+        "up": 53414,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5638,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2499
+          },
+          "accounts.google.com": {
+            "connections": 2,
+            "down": 6535,
+            "up": 2547
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 5934,
+            "up": 2553
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10133,
+            "up": 3600
+          },
+          "code.claude.com": {
+            "connections": 3,
+            "down": 686195,
+            "up": 11742
+          },
+          "mintcdn.com": {
+            "connections": 2,
+            "down": 20386,
+            "up": 4844
+          },
+          "fonts.googleapis.com": {
+            "connections": 1,
+            "down": 11719,
+            "up": 3102
+          },
+          "fonts.gstatic.com": {
+            "connections": 1,
+            "down": 5021,
+            "up": 2095
+          },
+          "assets.claude.ai": {
+            "connections": 2,
+            "down": 393370,
+            "up": 5833
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "d3gk2c5xim1je2.cloudfront.net": {
+            "connections": 4,
+            "down": 16246,
+            "up": 8976
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 6082,
+            "up": 2910
+          },
+          "claude.com": {
+            "connections": 1,
+            "down": 10986,
+            "up": 2713
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 48877,
+          "page": 697181,
+          "other": 452824
+        }
+      },
+      "chrome-bare": {
+        "ms": 2572,
+        "code": 0,
+        "textChars": 224575,
+        "connections": 37,
+        "down": 4133124,
+        "up": 81165,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13328,
+            "up": 2896
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 54023,
+            "up": 2518
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5662,
+            "up": 2563
+          },
+          "accounts.google.com": {
+            "connections": 2,
+            "down": 6533,
+            "up": 2611
+          },
+          "www.google.com": {
+            "connections": 3,
+            "down": 9556,
+            "up": 5614
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10329,
+            "up": 3560
+          },
+          "code.claude.com": {
+            "connections": 3,
+            "down": 686342,
+            "up": 11615
+          },
+          "mintcdn.com": {
+            "connections": 4,
+            "down": 17085,
+            "up": 8810
+          },
+          "fonts.googleapis.com": {
+            "connections": 3,
+            "down": 15417,
+            "up": 8195
+          },
+          "fonts.gstatic.com": {
+            "connections": 1,
+            "down": 0,
+            "up": 1989
+          },
+          "assets.claude.ai": {
+            "connections": 2,
+            "down": 393370,
+            "up": 5865
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 2,
+            "down": 2609272,
+            "up": 4950
+          },
+          "d3gk2c5xim1je2.cloudfront.net": {
+            "connections": 4,
+            "down": 15957,
+            "up": 8976
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 6113,
+            "up": 2846
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "claude.com": {
+            "connections": 1,
+            "down": 10986,
+            "up": 2713
+          },
+          "www.googleapis.com": {
+            "connections": 1,
+            "down": 6301,
+            "up": 2737
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7350,
+            "up": 2707
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2987854,
+          "page": 697328,
+          "other": 447942
+        }
+      }
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/vision",
+      "lightpanda": {
+        "ms": 2280,
+        "code": 0,
+        "textChars": 19305,
+        "connections": 1,
+        "down": 1282543,
+        "up": 18987,
+        "hosts": {
+          "platform.claude.com": {
+            "connections": 1,
+            "down": 1282543,
+            "up": 18987
+          }
+        },
+        "robotsLookups": 1,
+        "groups": {
+          "own": 0,
+          "page": 1282543,
+          "other": 0
+        }
+      },
+      "chrome": {
+        "ms": 3786,
+        "code": 0,
+        "textChars": 19319,
+        "connections": 20,
+        "down": 4036694,
+        "up": 398809,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5639,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2531
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13643,
+            "up": 8423
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6533,
+            "up": 2579
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 7808,
+            "up": 5165
+          },
+          "platform.claude.com": {
+            "connections": 4,
+            "down": 3938848,
+            "up": 28895
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "s-cdn.anthropic.com": {
+            "connections": 1,
+            "down": 26818,
+            "up": 3632
+          },
+          "browser-intake-us5-datadoghq.com": {
+            "connections": 6,
+            "down": 8051,
+            "up": 345065
+          },
+          "widget.intercom.io": {
+            "connections": 1,
+            "down": 8717,
+            "up": 2519
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 54260,
+          "page": 3938848,
+          "other": 43586
+        }
+      },
+      "chrome-bare": {
+        "ms": 4408,
+        "code": 0,
+        "textChars": 19319,
+        "connections": 38,
+        "down": 6974134,
+        "up": 410836,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13496,
+            "up": 2896
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53953,
+            "up": 2550
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5661,
+            "up": 2531
+          },
+          "accounts.google.com": {
+            "connections": 2,
+            "down": 6533,
+            "up": 2643
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 5944,
+            "up": 2553
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13570,
+            "up": 8383
+          },
+          "platform.claude.com": {
+            "connections": 6,
+            "down": 3941565,
+            "up": 35068
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 2,
+            "down": 2599528,
+            "up": 2980
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "www.googleapis.com": {
+            "connections": 2,
+            "down": 9578,
+            "up": 5936
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7452,
+            "up": 2643
+          },
+          "s-cdn.anthropic.com": {
+            "connections": 1,
+            "down": 26837,
+            "up": 3628
+          },
+          "browser-intake-us5-datadoghq.com": {
+            "connections": 11,
+            "down": 15800,
+            "up": 336506
+          },
+          "widget.intercom.io": {
+            "connections": 1,
+            "down": 8717,
+            "up": 2519
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2981215,
+          "page": 3941565,
+          "other": 51354
+        }
+      }
+    },
+    {
+      "url": "https://dev.meta.ai/docs/computer-use",
+      "lightpanda": {
+        "ms": 10267,
+        "code": 0,
+        "textChars": 16653,
+        "connections": 4,
+        "down": 1437435,
+        "up": 50686,
+        "hosts": {
+          "dev.meta.ai": {
+            "connections": 1,
+            "down": 1151296,
+            "up": 42230
+          },
+          "connect.facebook.net": {
+            "connections": 1,
+            "down": 267381,
+            "up": 3160
+          },
+          "auth.meta.com": {
+            "connections": 1,
+            "down": 9402,
+            "up": 2668
+          },
+          "mpc-prod-25-s6uit34pua-wl.a.run.app": {
+            "connections": 1,
+            "down": 9356,
+            "up": 2628
+          }
+        },
+        "robotsLookups": 3,
+        "groups": {
+          "own": 0,
+          "page": 1151296,
+          "other": 286139
+        }
+      },
+      "chrome": {
+        "ms": 3230,
+        "code": 0,
+        "textChars": 14442,
+        "connections": 30,
+        "down": 2178471,
+        "up": 91871,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5638,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2563
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6534,
+            "up": 2579
+          },
+          "www.google.com": {
+            "connections": 4,
+            "down": 17877,
+            "up": 12532
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13617,
+            "up": 8294
+          },
+          "dev.meta.ai": {
+            "connections": 3,
+            "down": 1349812,
+            "up": 18102
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "connect.facebook.net": {
+            "connections": 1,
+            "down": 246261,
+            "up": 3575
+          },
+          "x-marketing.fbthirdpartypixel.com": {
+            "connections": 4,
+            "down": 42750,
+            "up": 11109
+          },
+          "www.redditstatic.com": {
+            "connections": 1,
+            "down": 32114,
+            "up": 2531
+          },
+          "www.googletagmanager.com": {
+            "connections": 2,
+            "down": 366962,
+            "up": 4728
+          },
+          "snap.licdn.com": {
+            "connections": 1,
+            "down": 27756,
+            "up": 2646
+          },
+          "pixel-config.reddit.com": {
+            "connections": 1,
+            "down": 5691,
+            "up": 2640
+          },
+          "px.ads.linkedin.com": {
+            "connections": 1,
+            "down": 7877,
+            "up": 3778
+          },
+          "www.google-analytics.com": {
+            "connections": 1,
+            "down": 6309,
+            "up": 3785
+          },
+          "googleads.g.doubleclick.net": {
+            "connections": 1,
+            "down": 9167,
+            "up": 3402
+          },
+          "ad.doubleclick.net": {
+            "connections": 1,
+            "down": 5713,
+            "up": 2987
+          },
+          "alb.reddit.com": {
+            "connections": 1,
+            "down": 6189,
+            "up": 3258
+          },
+          "www.linkedin.com": {
+            "connections": 1,
+            "down": 7567,
+            "up": 3362
+          },
+          "px4.ads.linkedin.com": {
+            "connections": 1,
+            "down": 0,
+            "up": 0
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 64303,
+          "page": 1349812,
+          "other": 764356
+        }
+      },
+      "chrome-bare": {
+        "ms": 3506,
+        "code": 0,
+        "textChars": 14442,
+        "connections": 42,
+        "down": 5141870,
+        "up": 118741,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13291,
+            "up": 2992
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53953,
+            "up": 2486
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2499
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6536,
+            "up": 2643
+          },
+          "www.google.com": {
+            "connections": 6,
+            "down": 22177,
+            "up": 17745
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13580,
+            "up": 8256
+          },
+          "dev.meta.ai": {
+            "connections": 4,
+            "down": 1350806,
+            "up": 20385
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 2,
+            "down": 2604903,
+            "up": 5787
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "www.googleapis.com": {
+            "connections": 1,
+            "down": 6457,
+            "up": 2673
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7401,
+            "up": 2707
+          },
+          "connect.facebook.net": {
+            "connections": 1,
+            "down": 276854,
+            "up": 3575
+          },
+          "x-marketing.fbthirdpartypixel.com": {
+            "connections": 4,
+            "down": 33600,
+            "up": 11069
+          },
+          "www.googletagmanager.com": {
+            "connections": 2,
+            "down": 371603,
+            "up": 4738
+          },
+          "www.redditstatic.com": {
+            "connections": 1,
+            "down": 32114,
+            "up": 2595
+          },
+          "snap.licdn.com": {
+            "connections": 1,
+            "down": 27756,
+            "up": 2582
+          },
+          "px.ads.linkedin.com": {
+            "connections": 1,
+            "down": 7291,
+            "up": 3403
+          },
+          "pixel-config.reddit.com": {
+            "connections": 1,
+            "down": 5713,
+            "up": 2608
+          },
+          "www.google-analytics.com": {
+            "connections": 2,
+            "down": 8791,
+            "up": 6966
+          },
+          "googleads.g.doubleclick.net": {
+            "connections": 1,
+            "down": 9157,
+            "up": 3459
+          },
+          "ad.doubleclick.net": {
+            "connections": 1,
+            "down": 5711,
+            "up": 2988
+          },
+          "alb.reddit.com": {
+            "connections": 1,
+            "down": 6188,
+            "up": 3258
+          },
+          "www.linkedin.com": {
+            "connections": 1,
+            "down": 6804,
+            "up": 3327
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2999482,
+          "page": 1350806,
+          "other": 791582
+        }
+      }
+    },
+    {
+      "url": "https://dev.meta.ai/docs/models",
+      "lightpanda": {
+        "ms": 10280,
+        "code": 0,
+        "textChars": 11034,
+        "connections": 4,
+        "down": 1479947,
+        "up": 56166,
+        "hosts": {
+          "dev.meta.ai": {
+            "connections": 1,
+            "down": 1178497,
+            "up": 47714
+          },
+          "connect.facebook.net": {
+            "connections": 1,
+            "down": 282826,
+            "up": 3160
+          },
+          "auth.meta.com": {
+            "connections": 1,
+            "down": 9401,
+            "up": 2670
+          },
+          "mpc-prod-25-s6uit34pua-wl.a.run.app": {
+            "connections": 1,
+            "down": 9223,
+            "up": 2622
+          }
+        },
+        "robotsLookups": 3,
+        "groups": {
+          "own": 0,
+          "page": 1178497,
+          "other": 301450
+        }
+      },
+      "chrome": {
+        "ms": 3358,
+        "code": 0,
+        "textChars": 9000,
+        "connections": 32,
+        "down": 2194088,
+        "up": 95294,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5639,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2499
+          },
+          "accounts.google.com": {
+            "connections": 2,
+            "down": 6535,
+            "up": 2547
+          },
+          "www.google.com": {
+            "connections": 5,
+            "down": 18110,
+            "up": 12294
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13712,
+            "up": 8263
+          },
+          "dev.meta.ai": {
+            "connections": 3,
+            "down": 1349031,
+            "up": 18867
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "connect.facebook.net": {
+            "connections": 1,
+            "down": 261295,
+            "up": 3543
+          },
+          "x-marketing.fbthirdpartypixel.com": {
+            "connections": 4,
+            "down": 38002,
+            "up": 11024
+          },
+          "www.redditstatic.com": {
+            "connections": 1,
+            "down": 32114,
+            "up": 2627
+          },
+          "www.googletagmanager.com": {
+            "connections": 2,
+            "down": 366955,
+            "up": 4760
+          },
+          "snap.licdn.com": {
+            "connections": 1,
+            "down": 27756,
+            "up": 2550
+          },
+          "px.ads.linkedin.com": {
+            "connections": 1,
+            "down": 8093,
+            "up": 3744
+          },
+          "pixel-config.reddit.com": {
+            "connections": 1,
+            "down": 5691,
+            "up": 2576
+          },
+          "alb.reddit.com": {
+            "connections": 1,
+            "down": 6188,
+            "up": 3140
+          },
+          "googleads.g.doubleclick.net": {
+            "connections": 1,
+            "down": 9152,
+            "up": 3420
+          },
+          "ad.doubleclick.net": {
+            "connections": 1,
+            "down": 5713,
+            "up": 2987
+          },
+          "www.google-analytics.com": {
+            "connections": 1,
+            "down": 6310,
+            "up": 3745
+          },
+          "www.linkedin.com": {
+            "connections": 1,
+            "down": 7568,
+            "up": 3361
+          },
+          "px4.ads.linkedin.com": {
+            "connections": 1,
+            "down": 5587,
+            "up": 3347
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 64633,
+          "page": 1349031,
+          "other": 780424
+        }
+      },
+      "chrome-bare": {
+        "ms": 3512,
+        "code": 0,
+        "textChars": 9000,
+        "connections": 44,
+        "down": 5134371,
+        "up": 122134,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13527,
+            "up": 2896
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53970,
+            "up": 2550
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2563
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13485,
+            "up": 8320
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6535,
+            "up": 2643
+          },
+          "www.google.com": {
+            "connections": 5,
+            "down": 20824,
+            "up": 15238
+          },
+          "dev.meta.ai": {
+            "connections": 4,
+            "down": 1352680,
+            "up": 21916
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 2,
+            "down": 2599529,
+            "up": 4982
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1485,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "www.googleapis.com": {
+            "connections": 2,
+            "down": 9795,
+            "up": 5840
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7516,
+            "up": 2739
+          },
+          "connect.facebook.net": {
+            "connections": 1,
+            "down": 261641,
+            "up": 3575
+          },
+          "x-marketing.fbthirdpartypixel.com": {
+            "connections": 4,
+            "down": 40969,
+            "up": 10952
+          },
+          "snap.licdn.com": {
+            "connections": 1,
+            "down": 27756,
+            "up": 2550
+          },
+          "www.googletagmanager.com": {
+            "connections": 2,
+            "down": 371608,
+            "up": 4770
+          },
+          "www.redditstatic.com": {
+            "connections": 1,
+            "down": 32114,
+            "up": 2531
+          },
+          "px.ads.linkedin.com": {
+            "connections": 2,
+            "down": 9947,
+            "up": 6906
+          },
+          "pixel-config.reddit.com": {
+            "connections": 1,
+            "down": 5691,
+            "up": 2608
+          },
+          "googleads.g.doubleclick.net": {
+            "connections": 1,
+            "down": 9154,
+            "up": 3357
+          },
+          "ad.doubleclick.net": {
+            "connections": 1,
+            "down": 5658,
+            "up": 2987
+          },
+          "www.google-analytics.com": {
+            "connections": 2,
+            "down": 7783,
+            "up": 5666
+          },
+          "www.linkedin.com": {
+            "connections": 1,
+            "down": 7585,
+            "up": 3293
+          },
+          "alb.reddit.com": {
+            "connections": 2,
+            "down": 5392,
+            "up": 3252
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2996393,
+          "page": 1352680,
+          "other": 785298
+        }
+      }
+    },
+    {
+      "url": "https://docs.stripe.com/agentic-commerce/testing",
+      "lightpanda": {
+        "ms": 394,
+        "code": 0,
+        "textChars": 466,
+        "connections": 1,
+        "down": 18068,
+        "up": 2181,
+        "hosts": {
+          "docs.stripe.com": {
+            "connections": 1,
+            "down": 18068,
+            "up": 2181
+          }
+        },
+        "robotsLookups": 1,
+        "groups": {
+          "own": 0,
+          "page": 18068,
+          "other": 0
+        }
+      },
+      "chrome": {
+        "ms": 1054,
+        "code": 0,
+        "textChars": 466,
+        "connections": 10,
+        "down": 95233,
+        "up": 16837,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5637,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2531
+          },
+          "accounts.google.com": {
+            "connections": 2,
+            "down": 6536,
+            "up": 2611
+          },
+          "www.google.com": {
+            "connections": 1,
+            "down": 6532,
+            "up": 2686
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10224,
+            "up": 3662
+          },
+          "docs.stripe.com": {
+            "connections": 1,
+            "down": 17784,
+            "up": 2741
+          },
+          "d37ugbyn3rpeym.cloudfront.net": {
+            "connections": 2,
+            "down": 27883,
+            "up": 2606
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 49566,
+          "page": 17784,
+          "other": 27883
+        }
+      },
+      "chrome-bare": {
+        "ms": 1052,
+        "code": 0,
+        "textChars": 466,
+        "connections": 16,
+        "down": 207568,
+        "up": 36900,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13373,
+            "up": 4919
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53971,
+            "up": 2582
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5683,
+            "up": 2595
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6535,
+            "up": 2643
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 9656,
+            "up": 5710
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10284,
+            "up": 3625
+          },
+          "docs.stripe.com": {
+            "connections": 2,
+            "down": 21246,
+            "up": 4744
+          },
+          "d37ugbyn3rpeym.cloudfront.net": {
+            "connections": 3,
+            "down": 37793,
+            "up": 7438
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 1,
+            "down": 34074,
+            "up": 2644
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 148529,
+          "page": 21246,
+          "other": 37793
+        }
+      }
+    },
+    {
+      "url": "https://herdr.dev/docs/agents/",
+      "lightpanda": {
+        "ms": 1656,
+        "code": 0,
+        "textChars": 11996,
+        "connections": 1,
+        "down": 57509,
+        "up": 3214,
+        "hosts": {
+          "herdr.dev": {
+            "connections": 1,
+            "down": 57509,
+            "up": 3214
+          }
+        },
+        "robotsLookups": 1,
+        "groups": {
+          "own": 0,
+          "page": 57509,
+          "other": 0
+        }
+      },
+      "chrome": {
+        "ms": 1919,
+        "code": 0,
+        "textChars": 11996,
+        "connections": 14,
+        "down": 295836,
+        "up": 35686,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5639,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5683,
+            "up": 2531
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6535,
+            "up": 2547
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 7910,
+            "up": 5204
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10285,
+            "up": 3664
+          },
+          "herdr.dev": {
+            "connections": 3,
+            "down": 127915,
+            "up": 11353
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "fonts.googleapis.com": {
+            "connections": 1,
+            "down": 7202,
+            "up": 2893
+          },
+          "static.cloudflareinsights.com": {
+            "connections": 1,
+            "down": 14498,
+            "up": 2570
+          },
+          "fonts.gstatic.com": {
+            "connections": 1,
+            "down": 90778,
+            "up": 2895
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 4438,
+            "up": 2029
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 51005,
+          "page": 127915,
+          "other": 116916
+        }
+      },
+      "chrome-bare": {
+        "ms": 1949,
+        "code": 0,
+        "textChars": 11996,
+        "connections": 25,
+        "down": 3215741,
+        "up": 50488,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13299,
+            "up": 2935
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53955,
+            "up": 2447
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2531
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6534,
+            "up": 2579
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 7995,
+            "up": 5261
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10233,
+            "up": 3598
+          },
+          "herdr.dev": {
+            "connections": 4,
+            "down": 122438,
+            "up": 10414
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 3,
+            "down": 2599528,
+            "up": 4950
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "www.googleapis.com": {
+            "connections": 1,
+            "down": 6423,
+            "up": 2673
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7418,
+            "up": 2739
+          },
+          "fonts.googleapis.com": {
+            "connections": 1,
+            "down": 7020,
+            "up": 2893
+          },
+          "fonts.gstatic.com": {
+            "connections": 1,
+            "down": 90779,
+            "up": 2927
+          },
+          "static.cloudflareinsights.com": {
+            "connections": 1,
+            "down": 14496,
+            "up": 2570
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 4439,
+            "up": 1971
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2976569,
+          "page": 122438,
+          "other": 116734
+        }
+      }
+    },
+    {
+      "url": "https://iterm2.com/documentation-session-status.html",
+      "lightpanda": {
+        "ms": 1172,
+        "code": 0,
+        "textChars": 6214,
+        "connections": 1,
+        "down": 45447,
+        "up": 2326,
+        "hosts": {
+          "iterm2.com": {
+            "connections": 1,
+            "down": 45447,
+            "up": 2326
+          }
+        },
+        "robotsLookups": 1,
+        "groups": {
+          "own": 0,
+          "page": 45447,
+          "other": 0
+        }
+      },
+      "chrome": {
+        "ms": 1815,
+        "code": 0,
+        "textChars": 6214,
+        "connections": 11,
+        "down": 199068,
+        "up": 25644,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5639,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2531
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6534,
+            "up": 2547
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 7925,
+            "up": 5293
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10150,
+            "up": 3631
+          },
+          "iterm2.com": {
+            "connections": 3,
+            "down": 133664,
+            "up": 9008
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "static.cloudflareinsights.com": {
+            "connections": 1,
+            "down": 14519,
+            "up": 2634
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 50885,
+          "page": 133664,
+          "other": 14519
+        }
+      },
+      "chrome-bare": {
+        "ms": 1825,
+        "code": 0,
+        "textChars": 6214,
+        "connections": 21,
+        "down": 3126379,
+        "up": 40329,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13493,
+            "up": 2928
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53969,
+            "up": 2518
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2595
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6532,
+            "up": 2547
+          },
+          "www.google.com": {
+            "connections": 3,
+            "down": 9394,
+            "up": 8218
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10188,
+            "up": 3561
+          },
+          "iterm2.com": {
+            "connections": 4,
+            "down": 133643,
+            "up": 7064
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 1,
+            "down": 2599527,
+            "up": 2980
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "static.cloudflareinsights.com": {
+            "connections": 1,
+            "down": 14518,
+            "up": 2602
+          },
+          "www.googleapis.com": {
+            "connections": 1,
+            "down": 6451,
+            "up": 2641
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7480,
+            "up": 2675
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2978218,
+          "page": 133643,
+          "other": 14518
+        }
+      }
+    },
+    {
+      "url": "https://modal.com/docs/guide/webhooks",
+      "lightpanda": {
+        "ms": 2390,
+        "code": 0,
+        "textChars": 16727,
+        "connections": 1,
+        "down": 760106,
+        "up": 17725,
+        "hosts": {
+          "modal.com": {
+            "connections": 1,
+            "down": 760106,
+            "up": 17725
+          }
+        },
+        "robotsLookups": 1,
+        "groups": {
+          "own": 0,
+          "page": 760106,
+          "other": 0
+        }
+      },
+      "chrome": {
+        "ms": 6665,
+        "code": 0,
+        "textChars": 16727,
+        "connections": 13,
+        "down": 1712118,
+        "up": 282169,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5639,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5685,
+            "up": 2563
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6534,
+            "up": 2611
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 7805,
+            "up": 5229
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13496,
+            "up": 8327
+          },
+          "modal.com": {
+            "connections": 3,
+            "down": 914512,
+            "up": 258731
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "modal-cdn.com": {
+            "connections": 2,
+            "down": 743494,
+            "up": 4708
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 54112,
+          "page": 914512,
+          "other": 743494
+        }
+      },
+      "chrome-bare": {
+        "ms": 3266,
+        "code": 0,
+        "textChars": 16727,
+        "connections": 27,
+        "down": 4646340,
+        "up": 72619,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13324,
+            "up": 4887
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53952,
+            "up": 2518
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5662,
+            "up": 2563
+          },
+          "accounts.google.com": {
+            "connections": 2,
+            "down": 6535,
+            "up": 2547
+          },
+          "www.google.com": {
+            "connections": 4,
+            "down": 10901,
+            "up": 8189
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13608,
+            "up": 8319
+          },
+          "modal.com": {
+            "connections": 4,
+            "down": 911557,
+            "up": 24586
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 2,
+            "down": 2604903,
+            "up": 5787
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "www.googleapis.com": {
+            "connections": 2,
+            "down": 9539,
+            "up": 5936
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7332,
+            "up": 2643
+          },
+          "modal-cdn.com": {
+            "connections": 2,
+            "down": 743527,
+            "up": 4644
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2991256,
+          "page": 911557,
+          "other": 743527
+        }
+      }
+    },
+    {
+      "url": "https://docs.baseten.co/development/model-apis/overview",
+      "lightpanda": {
+        "ms": 3497,
+        "code": 0,
+        "textChars": 180278,
+        "connections": 12,
+        "down": 1084534,
+        "up": 30881,
+        "hosts": {
+          "docs.baseten.co": {
+            "connections": 1,
+            "down": 473688,
+            "up": 6450
+          },
+          "www.googletagmanager.com": {
+            "connections": 1,
+            "down": 547872,
+            "up": 2464
+          },
+          "ph.mintlify.com": {
+            "connections": 1,
+            "down": 5255,
+            "up": 1940
+          },
+          "www.redditstatic.com": {
+            "connections": 1,
+            "down": 6206,
+            "up": 1948
+          },
+          "dx.mountain.com": {
+            "connections": 1,
+            "down": 6570,
+            "up": 1940
+          },
+          "cdn.cr-relay.com": {
+            "connections": 1,
+            "down": 6092,
+            "up": 1942
+          },
+          "static.ads-twitter.com": {
+            "connections": 1,
+            "down": 6579,
+            "up": 1951
+          },
+          "www.google.com": {
+            "connections": 1,
+            "down": 7389,
+            "up": 3778
+          },
+          "ad.doubleclick.net": {
+            "connections": 1,
+            "down": 5301,
+            "up": 1945
+          },
+          "sc.lfeeder.com": {
+            "connections": 1,
+            "down": 6121,
+            "up": 1938
+          },
+          "googleads.g.doubleclick.net": {
+            "connections": 1,
+            "down": 5478,
+            "up": 1960
+          },
+          "analytics.google.com": {
+            "connections": 1,
+            "down": 7983,
+            "up": 2625
+          }
+        },
+        "robotsLookups": 12,
+        "groups": {
+          "own": 0,
+          "page": 473688,
+          "other": 610846
+        }
+      },
+      "chrome": {
+        "ms": 4339,
+        "code": 0,
+        "textChars": 180155,
+        "connections": 46,
+        "down": 2233563,
+        "up": 141824,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5790,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5663,
+            "up": 2563
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6535,
+            "up": 2643
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 12379,
+            "up": 8180
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13440,
+            "up": 8295
+          },
+          "docs.baseten.co": {
+            "connections": 3,
+            "down": 608561,
+            "up": 11329
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "mintcdn.com": {
+            "connections": 2,
+            "down": 12510,
+            "up": 4814
+          },
+          "ny2vcqfthujcm8md.public.blob.vercel-storage.com": {
+            "connections": 1,
+            "down": 788799,
+            "up": 2663
+          },
+          "d3gk2c5xim1je2.cloudfront.net": {
+            "connections": 6,
+            "down": 18759,
+            "up": 13426
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 6144,
+            "up": 2943
+          },
+          "www.googletagmanager.com": {
+            "connections": 1,
+            "down": 546700,
+            "up": 2863
+          },
+          "www.redditstatic.com": {
+            "connections": 1,
+            "down": 32114,
+            "up": 2613
+          },
+          "dx.mountain.com": {
+            "connections": 1,
+            "down": 16490,
+            "up": 2655
+          },
+          "cdn.cr-relay.com": {
+            "connections": 1,
+            "down": 6974,
+            "up": 2576
+          },
+          "static.ads-twitter.com": {
+            "connections": 1,
+            "down": 24044,
+            "up": 2548
+          },
+          "ad.doubleclick.net": {
+            "connections": 1,
+            "down": 5698,
+            "up": 3023
+          },
+          "ph.mintlify.com": {
+            "connections": 2,
+            "down": 6396,
+            "up": 4957
+          },
+          "googleads.g.doubleclick.net": {
+            "connections": 1,
+            "down": 9148,
+            "up": 3341
+          },
+          "pixel-config.reddit.com": {
+            "connections": 1,
+            "down": 5947,
+            "up": 2579
+          },
+          "alb.reddit.com": {
+            "connections": 5,
+            "down": 6993,
+            "up": 23040
+          },
+          "t.co": {
+            "connections": 1,
+            "down": 5528,
+            "up": 3877
+          },
+          "analytics.twitter.com": {
+            "connections": 1,
+            "down": 6926,
+            "up": 4034
+          },
+          "www.google.co.jp": {
+            "connections": 1,
+            "down": 5910,
+            "up": 4032
+          },
+          "3.212.39.155": {
+            "connections": 1,
+            "down": 7415,
+            "up": 2728
+          },
+          "sc.lfeeder.com": {
+            "connections": 1,
+            "down": 18595,
+            "up": 2587
+          },
+          "analytics.google.com": {
+            "connections": 1,
+            "down": 6743,
+            "up": 3924
+          },
+          "stats.g.doubleclick.net": {
+            "connections": 1,
+            "down": 5956,
+            "up": 3068
+          },
+          "px.mountain.com": {
+            "connections": 1,
+            "down": 9075,
+            "up": 4731
+          },
+          "gs.mountain.com": {
+            "connections": 1,
+            "down": 6878,
+            "up": 2572
+          },
+          "tr-rc.lfeeder.com": {
+            "connections": 1,
+            "down": 6500,
+            "up": 3220
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 58760,
+          "page": 608561,
+          "other": 1566242
+        }
+      },
+      "chrome-bare": {
+        "ms": 4081,
+        "code": 0,
+        "textChars": 180155,
+        "connections": 62,
+        "down": 5190719,
+        "up": 177672,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13392,
+            "up": 2896
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53953,
+            "up": 2518
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5685,
+            "up": 2531
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6534,
+            "up": 2547
+          },
+          "www.google.com": {
+            "connections": 4,
+            "down": 15612,
+            "up": 13561
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13545,
+            "up": 8352
+          },
+          "docs.baseten.co": {
+            "connections": 4,
+            "down": 610473,
+            "up": 14425
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 1,
+            "down": 2599527,
+            "up": 2980
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "mintcdn.com": {
+            "connections": 2,
+            "down": 15780,
+            "up": 4814
+          },
+          "www.googleapis.com": {
+            "connections": 2,
+            "down": 9751,
+            "up": 5840
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7526,
+            "up": 2643
+          },
+          "ny2vcqfthujcm8md.public.blob.vercel-storage.com": {
+            "connections": 1,
+            "down": 788781,
+            "up": 2663
+          },
+          "d3gk2c5xim1je2.cloudfront.net": {
+            "connections": 6,
+            "down": 22972,
+            "up": 13618
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 6114,
+            "up": 2879
+          },
+          "www.googletagmanager.com": {
+            "connections": 1,
+            "down": 546669,
+            "up": 2895
+          },
+          "ph.mintlify.com": {
+            "connections": 2,
+            "down": 6392,
+            "up": 4989
+          },
+          "www.redditstatic.com": {
+            "connections": 1,
+            "down": 32114,
+            "up": 2581
+          },
+          "dx.mountain.com": {
+            "connections": 1,
+            "down": 16456,
+            "up": 2724
+          },
+          "cdn.cr-relay.com": {
+            "connections": 1,
+            "down": 6995,
+            "up": 2541
+          },
+          "static.ads-twitter.com": {
+            "connections": 1,
+            "down": 24044,
+            "up": 2580
+          },
+          "ad.doubleclick.net": {
+            "connections": 1,
+            "down": 5697,
+            "up": 2895
+          },
+          "googleads.g.doubleclick.net": {
+            "connections": 1,
+            "down": 9154,
+            "up": 3373
+          },
+          "pixel-config.reddit.com": {
+            "connections": 1,
+            "down": 5925,
+            "up": 2643
+          },
+          "alb.reddit.com": {
+            "connections": 5,
+            "down": 16309,
+            "up": 23200
+          },
+          "t.co": {
+            "connections": 2,
+            "down": 7593,
+            "up": 6644
+          },
+          "analytics.twitter.com": {
+            "connections": 2,
+            "down": 9004,
+            "up": 6828
+          },
+          "35.85.84.151": {
+            "connections": 1,
+            "down": 7415,
+            "up": 2696
+          },
+          "www.google.co.jp": {
+            "connections": 1,
+            "down": 5908,
+            "up": 4035
+          },
+          "sc.lfeeder.com": {
+            "connections": 1,
+            "down": 18596,
+            "up": 2587
+          },
+          "analytics.google.com": {
+            "connections": 2,
+            "down": 6744,
+            "up": 5768
+          },
+          "stats.g.doubleclick.net": {
+            "connections": 1,
+            "down": 5955,
+            "up": 3100
+          },
+          "px.mountain.com": {
+            "connections": 2,
+            "down": 11245,
+            "up": 7441
+          },
+          "gs.mountain.com": {
+            "connections": 1,
+            "down": 6859,
+            "up": 2597
+          },
+          "tr-rc.lfeeder.com": {
+            "connections": 1,
+            "down": 6500,
+            "up": 3288
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2991025,
+          "page": 610473,
+          "other": 1589221
+        }
+      }
+    },
+    {
+      "url": "https://docs.unity3d.com/ScriptReference/AudioRenderer.html",
+      "lightpanda": {
+        "ms": 4799,
+        "code": 0,
+        "textChars": 15199,
+        "connections": 7,
+        "down": 1801599,
+        "up": 22231,
+        "hosts": {
+          "docs.unity3d.com": {
+            "connections": 1,
+            "down": 10202,
+            "up": 2209
+          },
+          "docs.unity.com": {
+            "connections": 1,
+            "down": 102003,
+            "up": 3524
+          },
+          "cdn.docs.unity.com": {
+            "connections": 1,
+            "down": 1432601,
+            "up": 7443
+          },
+          "cdn.cookielaw.org": {
+            "connections": 1,
+            "down": 226241,
+            "up": 3198
+          },
+          "cdnjs.cloudflare.com": {
+            "connections": 1,
+            "down": 12180,
+            "up": 1949
+          },
+          "api.unity.com": {
+            "connections": 1,
+            "down": 5235,
+            "up": 1953
+          },
+          "geolocation.onetrust.com": {
+            "connections": 1,
+            "down": 13137,
+            "up": 1955
+          }
+        },
+        "robotsLookups": 7,
+        "groups": {
+          "own": 0,
+          "page": 10202,
+          "other": 1791397
+        }
+      },
+      "chrome": {
+        "ms": 3861,
+        "code": 0,
+        "textChars": 7831,
+        "connections": 27,
+        "down": 2448640,
+        "up": 78189,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5639,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5683,
+            "up": 2499
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6533,
+            "up": 2643
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 7877,
+            "up": 5300
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13545,
+            "up": 8260
+          },
+          "docs.unity3d.com": {
+            "connections": 2,
+            "down": 12946,
+            "up": 4694
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "docs.unity.com": {
+            "connections": 1,
+            "down": 102458,
+            "up": 5362
+          },
+          "cdn.docs.unity.com": {
+            "connections": 2,
+            "down": 1491547,
+            "up": 8956
+          },
+          "cdn.cookielaw.org": {
+            "connections": 2,
+            "down": 234811,
+            "up": 6206
+          },
+          "cdnjs.cloudflare.com": {
+            "connections": 1,
+            "down": 4644,
+            "up": 2806
+          },
+          "cdn.amplitude.com": {
+            "connections": 2,
+            "down": 139887,
+            "up": 5134
+          },
+          "api2.amplitude.com": {
+            "connections": 2,
+            "down": 9656,
+            "up": 7826
+          },
+          "www.googletagmanager.com": {
+            "connections": 1,
+            "down": 365768,
+            "up": 2797
+          },
+          "geolocation.onetrust.com": {
+            "connections": 2,
+            "down": 7905,
+            "up": 4618
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 6304,
+            "up": 3059
+          },
+          "api.unity.com": {
+            "connections": 1,
+            "down": 5854,
+            "up": 2612
+          },
+          "plausible.it.unity3d.com": {
+            "connections": 1,
+            "down": 5698,
+            "up": 2745
+          },
+          "sr-client-cfg.amplitude.com": {
+            "connections": 1,
+            "down": 6932,
+            "up": 2672
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 54230,
+          "page": 18644,
+          "other": 2375766
+        }
+      },
+      "chrome-bare": {
+        "ms": 4199,
+        "code": 0,
+        "textChars": 7831,
+        "connections": 41,
+        "down": 5389054,
+        "up": 104156,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13458,
+            "up": 4919
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 54021,
+            "up": 2582
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5685,
+            "up": 2595
+          },
+          "accounts.google.com": {
+            "connections": 2,
+            "down": 6534,
+            "up": 2547
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 6144,
+            "up": 2649
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13693,
+            "up": 8383
+          },
+          "docs.unity3d.com": {
+            "connections": 2,
+            "down": 12927,
+            "up": 4694
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 2,
+            "down": 2599528,
+            "up": 4918
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "www.googleapis.com": {
+            "connections": 2,
+            "down": 9921,
+            "up": 5904
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7470,
+            "up": 2675
+          },
+          "docs.unity.com": {
+            "connections": 2,
+            "down": 104752,
+            "up": 7790
+          },
+          "cdn.docs.unity.com": {
+            "connections": 2,
+            "down": 1491597,
+            "up": 9084
+          },
+          "cdn.cookielaw.org": {
+            "connections": 2,
+            "down": 234923,
+            "up": 6206
+          },
+          "cdnjs.cloudflare.com": {
+            "connections": 1,
+            "down": 4667,
+            "up": 2870
+          },
+          "cdn.amplitude.com": {
+            "connections": 2,
+            "down": 139859,
+            "up": 5166
+          },
+          "api2.amplitude.com": {
+            "connections": 2,
+            "down": 9678,
+            "up": 7890
+          },
+          "www.googletagmanager.com": {
+            "connections": 1,
+            "down": 366207,
+            "up": 2765
+          },
+          "geolocation.onetrust.com": {
+            "connections": 2,
+            "down": 7905,
+            "up": 4682
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 6303,
+            "up": 3059
+          },
+          "api.unity.com": {
+            "connections": 1,
+            "down": 5838,
+            "up": 2612
+          },
+          "plausible.it.unity3d.com": {
+            "connections": 2,
+            "down": 9879,
+            "up": 5559
+          },
+          "sr-client-cfg.amplitude.com": {
+            "connections": 2,
+            "down": 12565,
+            "up": 4607
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2981954,
+          "page": 22806,
+          "other": 2384294
+        }
+      }
+    },
+    {
+      "url": "https://m3.material.io/components/progress-indicators/guidelines",
+      "lightpanda": {
+        "ms": 4364,
+        "code": 0,
+        "textChars": 9291,
+        "connections": 4,
+        "down": 1444179,
+        "up": 12147,
+        "hosts": {
+          "m3.material.io": {
+            "connections": 1,
+            "down": 520941,
+            "up": 3806
+          },
+          "www.googletagmanager.com": {
+            "connections": 1,
+            "down": 809538,
+            "up": 2708
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 64030,
+            "up": 2297
+          },
+          "www.google-analytics.com": {
+            "connections": 1,
+            "down": 49670,
+            "up": 3336
+          }
+        },
+        "robotsLookups": 4,
+        "groups": {
+          "own": 0,
+          "page": 520941,
+          "other": 923238
+        }
+      },
+      "chrome": {
+        "ms": 6456,
+        "code": 0,
+        "textChars": 8671,
+        "connections": 23,
+        "down": 47514226,
+        "up": 67658,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5637,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 3,
+            "down": 68425,
+            "up": 7311
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6534,
+            "up": 2579
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 8059,
+            "up": 5300
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13720,
+            "up": 8390
+          },
+          "m3.material.io": {
+            "connections": 3,
+            "down": 558292,
+            "up": 9011
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "www.googletagmanager.com": {
+            "connections": 2,
+            "down": 652088,
+            "up": 4959
+          },
+          "www.google-analytics.com": {
+            "connections": 1,
+            "down": 28718,
+            "up": 5002
+          },
+          "lh3.googleusercontent.com": {
+            "connections": 1,
+            "down": 10719,
+            "up": 2007
+          },
+          "firebasestorage.googleapis.com": {
+            "connections": 1,
+            "down": 44405141,
+            "up": 7316
+          },
+          "fonts.googleapis.com": {
+            "connections": 1,
+            "down": 5439,
+            "up": 2018
+          },
+          "fonts.gstatic.com": {
+            "connections": 1,
+            "down": 1556872,
+            "up": 3460
+          },
+          "apis.google.com": {
+            "connections": 2,
+            "down": 166731,
+            "up": 5904
+          },
+          "feedback-pa.clients6.google.com": {
+            "connections": 1,
+            "down": 12898,
+            "up": 4401
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 117328,
+          "page": 558292,
+          "other": 46838606
+        }
+      },
+      "chrome-bare": {
+        "ms": 7050,
+        "code": 0,
+        "textChars": 8671,
+        "connections": 44,
+        "down": 50483621,
+        "up": 116082,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13298,
+            "up": 2928
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53966,
+            "up": 2582
+          },
+          "www.gstatic.com": {
+            "connections": 3,
+            "down": 68522,
+            "up": 7471
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6535,
+            "up": 2643
+          },
+          "www.google.com": {
+            "connections": 3,
+            "down": 10960,
+            "up": 8324
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13699,
+            "up": 8352
+          },
+          "m3.material.io": {
+            "connections": 4,
+            "down": 563389,
+            "up": 11916
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 2,
+            "down": 2604903,
+            "up": 5723
+          },
+          "www.googletagmanager.com": {
+            "connections": 2,
+            "down": 652505,
+            "up": 4890
+          },
+          "www.google-analytics.com": {
+            "connections": 2,
+            "down": 31508,
+            "up": 7937
+          },
+          "lh3.googleusercontent.com": {
+            "connections": 1,
+            "down": 10718,
+            "up": 2071
+          },
+          "firebasestorage.googleapis.com": {
+            "connections": 7,
+            "down": 44422841,
+            "up": 20546
+          },
+          "fonts.googleapis.com": {
+            "connections": 1,
+            "down": 5440,
+            "up": 2050
+          },
+          "fonts.gstatic.com": {
+            "connections": 2,
+            "down": 1560169,
+            "up": 6652
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "www.googleapis.com": {
+            "connections": 2,
+            "down": 9959,
+            "up": 5936
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7298,
+            "up": 2675
+          },
+          "apis.google.com": {
+            "connections": 2,
+            "down": 166630,
+            "up": 5993
+          },
+          "feedback-pa.clients6.google.com": {
+            "connections": 2,
+            "down": 15781,
+            "up": 7393
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 3054640,
+          "page": 563389,
+          "other": 46865592
+        }
+      }
+    },
+    {
+      "url": "https://developers.google.com/assistant/interactivecanvas",
+      "lightpanda": {
+        "ms": 5222,
+        "code": 0,
+        "textChars": 12084,
+        "connections": 9,
+        "down": 1576792,
+        "up": 35019,
+        "hosts": {
+          "developers.google.com": {
+            "connections": 2,
+            "down": 68927,
+            "up": 2672
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 516660,
+            "up": 12032
+          },
+          "developerprofiles-pa.clients6.google.com": {
+            "connections": 1,
+            "down": 13987,
+            "up": 3471
+          },
+          "developerscontentserving-pa.clients6.google.com": {
+            "connections": 1,
+            "down": 13097,
+            "up": 2818
+          },
+          "www.googletagmanager.com": {
+            "connections": 1,
+            "down": 820560,
+            "up": 2765
+          },
+          "www.google-analytics.com": {
+            "connections": 1,
+            "down": 6453,
+            "up": 4522
+          },
+          "apis.google.com": {
+            "connections": 1,
+            "down": 125822,
+            "up": 2362
+          },
+          "cloud.google.com": {
+            "connections": 1,
+            "down": 11286,
+            "up": 4377
+          }
+        },
+        "robotsLookups": 8,
+        "groups": {
+          "own": 0,
+          "page": 233119,
+          "other": 1343673
+        }
+      },
+      "chrome": {
+        "ms": 4197,
+        "code": 0,
+        "textChars": 11887,
+        "connections": 30,
+        "down": 15212281,
+        "up": 100504,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5637,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 4,
+            "down": 726519,
+            "up": 18962
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6534,
+            "up": 2579
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 7924,
+            "up": 5236
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13685,
+            "up": 8294
+          },
+          "developers.google.com": {
+            "connections": 3,
+            "down": 13255264,
+            "up": 10420
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "fonts.googleapis.com": {
+            "connections": 3,
+            "down": 21739,
+            "up": 7735
+          },
+          "www.google-analytics.com": {
+            "connections": 2,
+            "down": 12480,
+            "up": 14050
+          },
+          "fonts.gstatic.com": {
+            "connections": 1,
+            "down": 264063,
+            "up": 3476
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 5908,
+            "up": 2743
+          },
+          "developerprofiles-pa.clients6.google.com": {
+            "connections": 2,
+            "down": 22442,
+            "up": 5838
+          },
+          "www.googletagmanager.com": {
+            "connections": 3,
+            "down": 828609,
+            "up": 7119
+          },
+          "cloud.google.com": {
+            "connections": 2,
+            "down": 14425,
+            "up": 7821
+          },
+          "play.google.com": {
+            "connections": 2,
+            "down": 12099,
+            "up": 6231
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 775252,
+          "page": 13304230,
+          "other": 1132799
+        }
+      },
+      "chrome-bare": {
+        "ms": 4143,
+        "code": 0,
+        "textChars": 11887,
+        "connections": 47,
+        "down": 18146734,
+        "up": 137876,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13285,
+            "up": 3031
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53955,
+            "up": 2518
+          },
+          "www.gstatic.com": {
+            "connections": 4,
+            "down": 725087,
+            "up": 19040
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6535,
+            "up": 2643
+          },
+          "www.google.com": {
+            "connections": 3,
+            "down": 11071,
+            "up": 8164
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13508,
+            "up": 8319
+          },
+          "developers.google.com": {
+            "connections": 4,
+            "down": 13247441,
+            "up": 13608
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 2,
+            "down": 2604903,
+            "up": 5762
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "www.googleapis.com": {
+            "connections": 2,
+            "down": 9627,
+            "up": 5968
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7305,
+            "up": 2643
+          },
+          "fonts.googleapis.com": {
+            "connections": 3,
+            "down": 26129,
+            "up": 7850
+          },
+          "www.google-analytics.com": {
+            "connections": 3,
+            "down": 15572,
+            "up": 17139
+          },
+          "fonts.gstatic.com": {
+            "connections": 5,
+            "down": 264062,
+            "up": 11304
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 5907,
+            "up": 2743
+          },
+          "developerprofiles-pa.clients6.google.com": {
+            "connections": 2,
+            "down": 22603,
+            "up": 5863
+          },
+          "www.googletagmanager.com": {
+            "connections": 3,
+            "down": 827585,
+            "up": 7143
+          },
+          "cloud.google.com": {
+            "connections": 2,
+            "down": 14345,
+            "up": 7750
+          },
+          "play.google.com": {
+            "connections": 2,
+            "down": 12314,
+            "up": 6388
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 3710776,
+          "page": 13296703,
+          "other": 1139255
+        }
+      }
+    },
+    {
+      "url": "https://lightpanda.io/blog/posts/migrating-our-dom-to-zig",
+      "lightpanda": {
+        "ms": 2869,
+        "code": 0,
+        "textChars": 8381,
+        "connections": 3,
+        "down": 646181,
+        "up": 10853,
+        "hosts": {
+          "lightpanda.io": {
+            "connections": 1,
+            "down": 630243,
+            "up": 6493
+          },
+          "plausible.io": {
+            "connections": 1,
+            "down": 11394,
+            "up": 2422
+          },
+          "api.github.com": {
+            "connections": 1,
+            "down": 4544,
+            "up": 1938
+          }
+        },
+        "robotsLookups": 3,
+        "groups": {
+          "own": 0,
+          "page": 630243,
+          "other": 15938
+        }
+      },
+      "chrome": {
+        "ms": 2222,
+        "code": 0,
+        "textChars": 8378,
+        "connections": 22,
+        "down": 1451425,
+        "up": 42931,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5635,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5685,
+            "up": 2595
+          },
+          "accounts.google.com": {
+            "connections": 2,
+            "down": 6535,
+            "up": 2643
+          },
+          "www.google.com": {
+            "connections": 3,
+            "down": 7814,
+            "up": 5268
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10149,
+            "up": 3664
+          },
+          "lightpanda.io": {
+            "connections": 3,
+            "down": 478493,
+            "up": 10174
+          },
+          "plausible.io": {
+            "connections": 2,
+            "down": 18531,
+            "up": 5530
+          },
+          "cdn.lightpanda.io": {
+            "connections": 6,
+            "down": 893190,
+            "up": 7598
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 5894,
+            "up": 2835
+          },
+          "api.github.com": {
+            "connections": 1,
+            "down": 4546,
+            "up": 2624
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 50771,
+          "page": 1371683,
+          "other": 28971
+        }
+      },
+      "chrome-bare": {
+        "ms": 1862,
+        "code": 0,
+        "textChars": 8378,
+        "connections": 35,
+        "down": 4386977,
+        "up": 72581,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13353,
+            "up": 2960
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53971,
+            "up": 2486
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2499
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6535,
+            "up": 2611
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 9409,
+            "up": 5685
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10310,
+            "up": 3559
+          },
+          "lightpanda.io": {
+            "connections": 3,
+            "down": 478484,
+            "up": 10206
+          },
+          "plausible.io": {
+            "connections": 3,
+            "down": 18531,
+            "up": 7562
+          },
+          "cdn.lightpanda.io": {
+            "connections": 9,
+            "down": 893186,
+            "up": 13469
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 2,
+            "down": 8844,
+            "up": 5735
+          },
+          "api.github.com": {
+            "connections": 2,
+            "down": 4546,
+            "up": 4514
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 2,
+            "down": 2604903,
+            "up": 5851
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "www.googleapis.com": {
+            "connections": 1,
+            "down": 6211,
+            "up": 2737
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7510,
+            "up": 2707
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2983386,
+          "page": 1371670,
+          "other": 31921
+        }
+      }
+    },
+    {
+      "url": "https://iterm2.com/claude-code-integration.html",
+      "lightpanda": {
+        "ms": 1086,
+        "code": 0,
+        "textChars": 7694,
+        "connections": 1,
+        "down": 45936,
+        "up": 2320,
+        "hosts": {
+          "iterm2.com": {
+            "connections": 1,
+            "down": 45936,
+            "up": 2320
+          }
+        },
+        "robotsLookups": 1,
+        "groups": {
+          "own": 0,
+          "page": 45936,
+          "other": 0
+        }
+      },
+      "chrome": {
+        "ms": 2327,
+        "code": 0,
+        "textChars": 7694,
+        "connections": 11,
+        "down": 3374381,
+        "up": 27278,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5639,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5662,
+            "up": 2499
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6535,
+            "up": 2643
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 7915,
+            "up": 5236
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10174,
+            "up": 3632
+          },
+          "iterm2.com": {
+            "connections": 3,
+            "down": 3309005,
+            "up": 10602
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "static.cloudflareinsights.com": {
+            "connections": 1,
+            "down": 14498,
+            "up": 2666
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 50878,
+          "page": 3309005,
+          "other": 14498
+        }
+      },
+      "chrome-bare": {
+        "ms": 2391,
+        "code": 0,
+        "textChars": 7694,
+        "connections": 22,
+        "down": 6299118,
+        "up": 41491,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13447,
+            "up": 2928
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53955,
+            "up": 2550
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5685,
+            "up": 2499
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6534,
+            "up": 2643
+          },
+          "www.google.com": {
+            "connections": 3,
+            "down": 10958,
+            "up": 8285
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10237,
+            "up": 3657
+          },
+          "iterm2.com": {
+            "connections": 4,
+            "down": 3304889,
+            "up": 8031
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 2,
+            "down": 2599528,
+            "up": 2980
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1485,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "static.cloudflareinsights.com": {
+            "connections": 1,
+            "down": 14498,
+            "up": 2634
+          },
+          "www.googleapis.com": {
+            "connections": 1,
+            "down": 6356,
+            "up": 2641
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7503,
+            "up": 2643
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2979731,
+          "page": 3304889,
+          "other": 14498
+        }
+      }
+    },
+    {
+      "url": "https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens",
+      "lightpanda": {
+        "ms": 2172,
+        "code": 0,
+        "textChars": 12314,
+        "connections": 2,
+        "down": 146254,
+        "up": 4137,
+        "hosts": {
+          "docs.stripe.com": {
+            "connections": 1,
+            "down": 137007,
+            "up": 2197
+          },
+          "b.stripecdn.com": {
+            "connections": 1,
+            "down": 9247,
+            "up": 1940
+          }
+        },
+        "robotsLookups": 2,
+        "groups": {
+          "own": 0,
+          "page": 137007,
+          "other": 9247
+        }
+      },
+      "chrome": {
+        "ms": 3084,
+        "code": 0,
+        "textChars": 13044,
+        "connections": 70,
+        "down": 6845784,
+        "up": 195259,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5636,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5662,
+            "up": 2595
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6536,
+            "up": 2611
+          },
+          "www.google.com": {
+            "connections": 3,
+            "down": 13861,
+            "up": 10127
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13788,
+            "up": 8326
+          },
+          "docs.stripe.com": {
+            "connections": 3,
+            "down": 151418,
+            "up": 7765
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "b.stripecdn.com": {
+            "connections": 7,
+            "down": 3607362,
+            "up": 13801
+          },
+          "q.stripe.com": {
+            "connections": 3,
+            "down": 10133,
+            "up": 19037
+          },
+          "js.stripe.com": {
+            "connections": 2,
+            "down": 880411,
+            "up": 6728
+          },
+          "errors.stripe.com": {
+            "connections": 1,
+            "down": 10927,
+            "up": 3186
+          },
+          "r.stripe.com": {
+            "connections": 2,
+            "down": 5439,
+            "up": 16429
+          },
+          "stripe.com": {
+            "connections": 1,
+            "down": 7294,
+            "up": 2637
+          },
+          "hcaptcha.com": {
+            "connections": 1,
+            "down": 124112,
+            "up": 2590
+          },
+          "dashboard.stripe.com": {
+            "connections": 1,
+            "down": 6184,
+            "up": 3072
+          },
+          "api.stripe.com": {
+            "connections": 1,
+            "down": 8692,
+            "up": 2034
+          },
+          "merchant-ui-api.stripe.com": {
+            "connections": 1,
+            "down": 4148,
+            "up": 2014
+          },
+          "www.googletagmanager.com": {
+            "connections": 1,
+            "down": 725396,
+            "up": 2948
+          },
+          "cc1c2b339ba6.w.hcaptcha.com": {
+            "connections": 1,
+            "down": 7665,
+            "up": 2635
+          },
+          "newassets.hcaptcha.com": {
+            "connections": 1,
+            "down": 917909,
+            "up": 3107
+          },
+          "munchkin.marketo.net": {
+            "connections": 1,
+            "down": 10447,
+            "up": 2617
+          },
+          "static.ads-twitter.com": {
+            "connections": 1,
+            "down": 24045,
+            "up": 2580
+          },
+          "www.redditstatic.com": {
+            "connections": 1,
+            "down": 32115,
+            "up": 2581
+          },
+          "snap.licdn.com": {
+            "connections": 1,
+            "down": 27757,
+            "up": 2632
+          },
+          "tag.flvcdn.net": {
+            "connections": 1,
+            "down": 18827,
+            "up": 2600
+          },
+          "s.yimg.jp": {
+            "connections": 1,
+            "down": 19817,
+            "up": 2543
+          },
+          "bat.bing.com": {
+            "connections": 1,
+            "down": 27694,
+            "up": 3697
+          },
+          "js.zi-scripts.com": {
+            "connections": 1,
+            "down": 3784,
+            "up": 2609
+          },
+          "tag.demandbase.com": {
+            "connections": 1,
+            "down": 28618,
+            "up": 2522
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 2,
+            "down": 11862,
+            "up": 5432
+          },
+          "dc172d229948.w.hcaptcha.com": {
+            "connections": 1,
+            "down": 7664,
+            "up": 2712
+          },
+          "api.hcaptcha.com": {
+            "connections": 1,
+            "down": 4977,
+            "up": 2864
+          },
+          "d34r8q7sht0t9k.cloudfront.net": {
+            "connections": 1,
+            "down": 12859,
+            "up": 2624
+          },
+          "px.ads.linkedin.com": {
+            "connections": 1,
+            "down": 5587,
+            "up": 3079
+          },
+          "www.facebook.com": {
+            "connections": 1,
+            "down": 4841,
+            "up": 2730
+          },
+          "analytics.google.com": {
+            "connections": 1,
+            "down": 6744,
+            "up": 4805
+          },
+          "b91.yahoo.co.jp": {
+            "connections": 1,
+            "down": 5346,
+            "up": 2871
+          },
+          "s.ml-attr.com": {
+            "connections": 1,
+            "down": 0,
+            "up": 0
+          },
+          "match.adsrvr.org": {
+            "connections": 1,
+            "down": 5781,
+            "up": 3064
+          },
+          "stats.g.doubleclick.net": {
+            "connections": 1,
+            "down": 5904,
+            "up": 3116
+          },
+          "pixel-config.reddit.com": {
+            "connections": 1,
+            "down": 5694,
+            "up": 2546
+          },
+          "alb.reddit.com": {
+            "connections": 1,
+            "down": 5392,
+            "up": 3454
+          },
+          "apm.yahoo.co.jp": {
+            "connections": 1,
+            "down": 6803,
+            "up": 3145
+          },
+          "t.co": {
+            "connections": 1,
+            "down": 4562,
+            "up": 3086
+          },
+          "analytics.twitter.com": {
+            "connections": 1,
+            "down": 5613,
+            "up": 3115
+          },
+          "api.company-target.com": {
+            "connections": 1,
+            "down": 6225,
+            "up": 2090
+          },
+          "attr-td.ml-api.io": {
+            "connections": 1,
+            "down": 0,
+            "up": 0
+          },
+          "ad.doubleclick.net": {
+            "connections": 2,
+            "down": 5267,
+            "up": 3829
+          },
+          "googleads.g.doubleclick.net": {
+            "connections": 1,
+            "down": 5304,
+            "up": 2073
+          },
+          "id.rlcdn.com": {
+            "connections": 1,
+            "down": 8729,
+            "up": 2601
+          },
+          "ipv4.pdscrb.com": {
+            "connections": 1,
+            "down": 0,
+            "up": 0
+          },
+          "m.stripe.network": {
+            "connections": 1,
+            "down": 0,
+            "up": 0
+          },
+          "verifi.pdscrb.com": {
+            "connections": 1,
+            "down": 0,
+            "up": 0
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 60436,
+          "page": 1084646,
+          "other": 5700702
+        }
+      },
+      "chrome-bare": {
+        "ms": 3402,
+        "code": 0,
+        "textChars": 13044,
+        "connections": 102,
+        "down": 9915130,
+        "up": 272223,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13295,
+            "up": 2896
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53955,
+            "up": 2486
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2595
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6536,
+            "up": 2579
+          },
+          "www.google.com": {
+            "connections": 6,
+            "down": 21199,
+            "up": 20451
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13499,
+            "up": 8351
+          },
+          "docs.stripe.com": {
+            "connections": 3,
+            "down": 151427,
+            "up": 7830
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 2,
+            "down": 2599529,
+            "up": 5014
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "www.googleapis.com": {
+            "connections": 2,
+            "down": 9594,
+            "up": 5808
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7466,
+            "up": 2643
+          },
+          "b.stripecdn.com": {
+            "connections": 8,
+            "down": 3624717,
+            "up": 21165
+          },
+          "q.stripe.com": {
+            "connections": 6,
+            "down": 11179,
+            "up": 18082
+          },
+          "js.stripe.com": {
+            "connections": 3,
+            "down": 882188,
+            "up": 9603
+          },
+          "errors.stripe.com": {
+            "connections": 1,
+            "down": 10925,
+            "up": 3186
+          },
+          "r.stripe.com": {
+            "connections": 3,
+            "down": 5195,
+            "up": 8044
+          },
+          "stripe.com": {
+            "connections": 1,
+            "down": 7288,
+            "up": 2637
+          },
+          "hcaptcha.com": {
+            "connections": 1,
+            "down": 125436,
+            "up": 2558
+          },
+          "dashboard.stripe.com": {
+            "connections": 1,
+            "down": 6170,
+            "up": 3037
+          },
+          "www.googletagmanager.com": {
+            "connections": 3,
+            "down": 727271,
+            "up": 8291
+          },
+          "munchkin.marketo.net": {
+            "connections": 1,
+            "down": 10447,
+            "up": 2681
+          },
+          "static.ads-twitter.com": {
+            "connections": 1,
+            "down": 24044,
+            "up": 2548
+          },
+          "www.redditstatic.com": {
+            "connections": 1,
+            "down": 32114,
+            "up": 2613
+          },
+          "snap.licdn.com": {
+            "connections": 1,
+            "down": 27756,
+            "up": 2632
+          },
+          "tag.flvcdn.net": {
+            "connections": 1,
+            "down": 18829,
+            "up": 2600
+          },
+          "s.yimg.jp": {
+            "connections": 1,
+            "down": 19819,
+            "up": 2575
+          },
+          "bat.bing.com": {
+            "connections": 1,
+            "down": 27692,
+            "up": 3692
+          },
+          "js.zi-scripts.com": {
+            "connections": 2,
+            "down": 14979,
+            "up": 5296
+          },
+          "tag.demandbase.com": {
+            "connections": 1,
+            "down": 28648,
+            "up": 2522
+          },
+          "d34r8q7sht0t9k.cloudfront.net": {
+            "connections": 1,
+            "down": 12856,
+            "up": 2624
+          },
+          "px.ads.linkedin.com": {
+            "connections": 2,
+            "down": 10944,
+            "up": 7767
+          },
+          "www.facebook.com": {
+            "connections": 1,
+            "down": 4841,
+            "up": 2762
+          },
+          "b91.yahoo.co.jp": {
+            "connections": 1,
+            "down": 6027,
+            "up": 2871
+          },
+          "s.ml-attr.com": {
+            "connections": 1,
+            "down": 6614,
+            "up": 2614
+          },
+          "match.adsrvr.org": {
+            "connections": 1,
+            "down": 5776,
+            "up": 3064
+          },
+          "googleads.g.doubleclick.net": {
+            "connections": 1,
+            "down": 9197,
+            "up": 3493
+          },
+          "analytics.google.com": {
+            "connections": 2,
+            "down": 6744,
+            "up": 3754
+          },
+          "stats.g.doubleclick.net": {
+            "connections": 1,
+            "down": 5955,
+            "up": 3054
+          },
+          "pixel-config.reddit.com": {
+            "connections": 1,
+            "down": 5693,
+            "up": 2642
+          },
+          "alb.reddit.com": {
+            "connections": 1,
+            "down": 6176,
+            "up": 2996
+          },
+          "id.rlcdn.com": {
+            "connections": 1,
+            "down": 9302,
+            "up": 2800
+          },
+          "api.company-target.com": {
+            "connections": 1,
+            "down": 7335,
+            "up": 2738
+          },
+          "t.co": {
+            "connections": 1,
+            "down": 5311,
+            "up": 3147
+          },
+          "analytics.twitter.com": {
+            "connections": 1,
+            "down": 6702,
+            "up": 3176
+          },
+          "apm.yahoo.co.jp": {
+            "connections": 1,
+            "down": 6803,
+            "up": 3113
+          },
+          "ipv4.pdscrb.com": {
+            "connections": 2,
+            "down": 4869,
+            "up": 4502
+          },
+          "attr-td.ml-api.io": {
+            "connections": 1,
+            "down": 6535,
+            "up": 2621
+          },
+          "ad.doubleclick.net": {
+            "connections": 2,
+            "down": 6334,
+            "up": 5742
+          },
+          "tag-logger.demandbase.com": {
+            "connections": 2,
+            "down": 6169,
+            "up": 2666
+          },
+          "www.linkedin.com": {
+            "connections": 1,
+            "down": 7519,
+            "up": 3978
+          },
+          "ws.zoominfo.com": {
+            "connections": 2,
+            "down": 10091,
+            "up": 5617
+          },
+          "api.stripe.com": {
+            "connections": 1,
+            "down": 8692,
+            "up": 2002
+          },
+          "merchant-ui-api.stripe.com": {
+            "connections": 1,
+            "down": 4147,
+            "up": 2078
+          },
+          "segments.company-target.com": {
+            "connections": 1,
+            "down": 6970,
+            "up": 3629
+          },
+          "docs.google.com": {
+            "connections": 1,
+            "down": 7018,
+            "up": 2701
+          },
+          "9deba0053ad8.w.hcaptcha.com": {
+            "connections": 1,
+            "down": 7663,
+            "up": 2699
+          },
+          "newassets.hcaptcha.com": {
+            "connections": 1,
+            "down": 917776,
+            "up": 3074
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 2,
+            "down": 11826,
+            "up": 5464
+          },
+          "1a47964921ac.w.hcaptcha.com": {
+            "connections": 1,
+            "down": 7665,
+            "up": 2712
+          },
+          "api.hcaptcha.com": {
+            "connections": 1,
+            "down": 4976,
+            "up": 2896
+          },
+          "m.stripe.network": {
+            "connections": 1,
+            "down": 28223,
+            "up": 2812
+          },
+          "verifi.pdscrb.com": {
+            "connections": 1,
+            "down": 0,
+            "up": 0
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2996257,
+          "page": 1087211,
+          "other": 5831662
+        }
+      }
+    },
+    {
+      "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+      "lightpanda": {
+        "ms": 6316,
+        "code": 0,
+        "textChars": 2949,
+        "connections": 10,
+        "down": 1108072,
+        "up": 27094,
+        "hosts": {
+          "genai.owasp.org": {
+            "connections": 1,
+            "down": 350762,
+            "up": 6346
+          },
+          "cdn-cookieyes.com": {
+            "connections": 1,
+            "down": 4791,
+            "up": 1943
+          },
+          "www.googletagmanager.com": {
+            "connections": 1,
+            "down": 174601,
+            "up": 2173
+          },
+          "s0.wp.com": {
+            "connections": 1,
+            "down": 12085,
+            "up": 2122
+          },
+          "stats.wp.com": {
+            "connections": 1,
+            "down": 5718,
+            "up": 1935
+          },
+          "static.hotjar.com": {
+            "connections": 1,
+            "down": 210822,
+            "up": 2391
+          },
+          "www.google-analytics.com": {
+            "connections": 1,
+            "down": 6248,
+            "up": 2777
+          },
+          "script.hotjar.com": {
+            "connections": 1,
+            "down": 6401,
+            "up": 1943
+          },
+          "content.hotjar.io": {
+            "connections": 1,
+            "down": 7720,
+            "up": 2147
+          },
+          "widget.gspeech.io": {
+            "connections": 1,
+            "down": 328924,
+            "up": 3317
+          }
+        },
+        "robotsLookups": 10,
+        "groups": {
+          "own": 0,
+          "page": 350762,
+          "other": 757310
+        }
+      },
+      "chrome": {
+        "ms": 6097,
+        "code": 0,
+        "textChars": 2946,
+        "connections": 32,
+        "down": 2574767,
+        "up": 83180,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5636,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5683,
+            "up": 2531
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6534,
+            "up": 2611
+          },
+          "www.google.com": {
+            "connections": 1,
+            "down": 6146,
+            "up": 2649
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13555,
+            "up": 8390
+          },
+          "genai.owasp.org": {
+            "connections": 3,
+            "down": 1495641,
+            "up": 12844
+          },
+          "cdn-cookieyes.com": {
+            "connections": 1,
+            "down": 39454,
+            "up": 2547
+          },
+          "www.googletagmanager.com": {
+            "connections": 1,
+            "down": 173358,
+            "up": 2583
+          },
+          "s0.wp.com": {
+            "connections": 1,
+            "down": 11180,
+            "up": 2517
+          },
+          "stats.wp.com": {
+            "connections": 1,
+            "down": 7297,
+            "up": 2567
+          },
+          "static.hotjar.com": {
+            "connections": 2,
+            "down": 217177,
+            "up": 5263
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "pixel.wp.com": {
+            "connections": 3,
+            "down": 5693,
+            "up": 4723
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 2,
+            "down": 5892,
+            "up": 4685
+          },
+          "staging-b66e-genaiowasp.wpcomstaging.com": {
+            "connections": 6,
+            "down": 211428,
+            "up": 13767
+          },
+          "www.google-analytics.com": {
+            "connections": 1,
+            "down": 6297,
+            "up": 3950
+          },
+          "s.w.org": {
+            "connections": 1,
+            "down": 6375,
+            "up": 2678
+          },
+          "content.hotjar.io": {
+            "connections": 1,
+            "down": 7625,
+            "up": 2645
+          },
+          "widget.gspeech.io": {
+            "connections": 2,
+            "down": 334843,
+            "up": 6230
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 52507,
+          "page": 1495641,
+          "other": 1026619
+        }
+      },
+      "chrome-bare": {
+        "ms": 6344,
+        "code": 0,
+        "textChars": 2946,
+        "connections": 41,
+        "down": 5471408,
+        "up": 102170,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13476,
+            "up": 2960
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53969,
+            "up": 2582
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2499
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6535,
+            "up": 2611
+          },
+          "www.google.com": {
+            "connections": 3,
+            "down": 10810,
+            "up": 8125
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13643,
+            "up": 8359
+          },
+          "genai.owasp.org": {
+            "connections": 4,
+            "down": 1495832,
+            "up": 15032
+          },
+          "cdn-cookieyes.com": {
+            "connections": 1,
+            "down": 39454,
+            "up": 2579
+          },
+          "www.googletagmanager.com": {
+            "connections": 1,
+            "down": 173359,
+            "up": 2608
+          },
+          "s0.wp.com": {
+            "connections": 1,
+            "down": 11179,
+            "up": 2581
+          },
+          "stats.wp.com": {
+            "connections": 1,
+            "down": 7275,
+            "up": 2535
+          },
+          "static.hotjar.com": {
+            "connections": 3,
+            "down": 218782,
+            "up": 7961
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "staging-b66e-genaiowasp.wpcomstaging.com": {
+            "connections": 2,
+            "down": 166165,
+            "up": 5775
+          },
+          "www.google-analytics.com": {
+            "connections": 2,
+            "down": 7770,
+            "up": 5743
+          },
+          "pixel.wp.com": {
+            "connections": 2,
+            "down": 10524,
+            "up": 4689
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 5924,
+            "up": 2579
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 2,
+            "down": 2599534,
+            "up": 2884
+          },
+          "s.w.org": {
+            "connections": 1,
+            "down": 6397,
+            "up": 2678
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1485,
+            "up": 0
+          },
+          "content.hotjar.io": {
+            "connections": 1,
+            "down": 7624,
+            "up": 2613
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "www.googleapis.com": {
+            "connections": 2,
+            "down": 9752,
+            "up": 5936
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7349,
+            "up": 2739
+          },
+          "widget.gspeech.io": {
+            "connections": 2,
+            "down": 334843,
+            "up": 6102
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2986280,
+          "page": 1495832,
+          "other": 989296
+        }
+      }
+    },
+    {
+      "url": "https://www.promptfoo.dev/docs/red-team/owasp-agentic-ai/",
+      "lightpanda": {
+        "ms": 3553,
+        "code": 0,
+        "textChars": 11444,
+        "connections": 10,
+        "down": 1132494,
+        "up": 25199,
+        "hosts": {
+          "www.promptfoo.dev": {
+            "connections": 1,
+            "down": 361565,
+            "up": 3890
+          },
+          "www.googletagmanager.com": {
+            "connections": 1,
+            "down": 541880,
+            "up": 2469
+          },
+          "cdn.vector.co": {
+            "connections": 1,
+            "down": 6064,
+            "up": 1936
+          },
+          "us-assets.i.posthog.com": {
+            "connections": 1,
+            "down": 187144,
+            "up": 2548
+          },
+          "static.reo.dev": {
+            "connections": 1,
+            "down": 6874,
+            "up": 1938
+          },
+          "www.google-analytics.com": {
+            "connections": 1,
+            "down": 6389,
+            "up": 3270
+          },
+          "googleads.g.doubleclick.net": {
+            "connections": 1,
+            "down": 5482,
+            "up": 1977
+          },
+          "www.google.com": {
+            "connections": 1,
+            "down": 7249,
+            "up": 3288
+          },
+          "ad.doubleclick.net": {
+            "connections": 1,
+            "down": 5303,
+            "up": 1945
+          },
+          "api.github.com": {
+            "connections": 1,
+            "down": 4544,
+            "up": 1938
+          }
+        },
+        "robotsLookups": 10,
+        "groups": {
+          "own": 0,
+          "page": 361565,
+          "other": 770929
+        }
+      },
+      "chrome": {
+        "ms": 4573,
+        "code": 0,
+        "textChars": 11556,
+        "connections": 31,
+        "down": 1650846,
+        "up": 86893,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5638,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5683,
+            "up": 2595
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6534,
+            "up": 2611
+          },
+          "www.google.com": {
+            "connections": 5,
+            "down": 14074,
+            "up": 14877
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13650,
+            "up": 8358
+          },
+          "www.promptfoo.dev": {
+            "connections": 3,
+            "down": 699386,
+            "up": 9577
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "static.cloudflareinsights.com": {
+            "connections": 1,
+            "down": 14497,
+            "up": 2567
+          },
+          "vpudc1v4ta-dsn.algolia.net": {
+            "connections": 1,
+            "down": 8027,
+            "up": 2014
+          },
+          "www.googletagmanager.com": {
+            "connections": 1,
+            "down": 541151,
+            "up": 2891
+          },
+          "www.google-analytics.com": {
+            "connections": 1,
+            "down": 6439,
+            "up": 5121
+          },
+          "cdn.vector.co": {
+            "connections": 1,
+            "down": 73209,
+            "up": 2601
+          },
+          "us-assets.i.posthog.com": {
+            "connections": 2,
+            "down": 190863,
+            "up": 5346
+          },
+          "static.reo.dev": {
+            "connections": 1,
+            "down": 7354,
+            "up": 2613
+          },
+          "googleads.g.doubleclick.net": {
+            "connections": 1,
+            "down": 9209,
+            "up": 3378
+          },
+          "ad.doubleclick.net": {
+            "connections": 1,
+            "down": 5649,
+            "up": 3039
+          },
+          "api.vector.co": {
+            "connections": 3,
+            "down": 18720,
+            "up": 9206
+          },
+          "api.github.com": {
+            "connections": 1,
+            "down": 5764,
+            "up": 2640
+          },
+          "www.google.co.jp": {
+            "connections": 1,
+            "down": 5672,
+            "up": 3772
+          },
+          "cloudflareinsights.com": {
+            "connections": 2,
+            "down": 4374,
+            "up": 3687
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 60532,
+          "page": 699386,
+          "other": 890928
+        }
+      },
+      "chrome-bare": {
+        "ms": 4634,
+        "code": 0,
+        "textChars": 11556,
+        "connections": 40,
+        "down": 4578526,
+        "up": 97526,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13418,
+            "up": 2896
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53955,
+            "up": 2550
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5685,
+            "up": 2563
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6532,
+            "up": 2547
+          },
+          "www.google.com": {
+            "connections": 3,
+            "down": 13249,
+            "up": 9642
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13737,
+            "up": 8225
+          },
+          "www.promptfoo.dev": {
+            "connections": 4,
+            "down": 699426,
+            "up": 5598
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 1,
+            "down": 2599533,
+            "up": 2884
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "www.googleapis.com": {
+            "connections": 2,
+            "down": 9702,
+            "up": 5904
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7353,
+            "up": 2643
+          },
+          "static.cloudflareinsights.com": {
+            "connections": 1,
+            "down": 14498,
+            "up": 2631
+          },
+          "vpudc1v4ta-dsn.algolia.net": {
+            "connections": 1,
+            "down": 8027,
+            "up": 2110
+          },
+          "www.googletagmanager.com": {
+            "connections": 1,
+            "down": 540657,
+            "up": 2861
+          },
+          "www.google-analytics.com": {
+            "connections": 2,
+            "down": 6437,
+            "up": 6365
+          },
+          "cdn.vector.co": {
+            "connections": 1,
+            "down": 73210,
+            "up": 2537
+          },
+          "us-assets.i.posthog.com": {
+            "connections": 2,
+            "down": 191016,
+            "up": 5378
+          },
+          "static.reo.dev": {
+            "connections": 1,
+            "down": 7353,
+            "up": 2613
+          },
+          "googleads.g.doubleclick.net": {
+            "connections": 1,
+            "down": 9191,
+            "up": 3356
+          },
+          "ad.doubleclick.net": {
+            "connections": 1,
+            "down": 5700,
+            "up": 2943
+          },
+          "api.vector.co": {
+            "connections": 3,
+            "down": 18721,
+            "up": 9046
+          },
+          "api.github.com": {
+            "connections": 1,
+            "down": 5766,
+            "up": 2672
+          },
+          "www.google.co.jp": {
+            "connections": 1,
+            "down": 5672,
+            "up": 3719
+          },
+          "cloudflareinsights.com": {
+            "connections": 2,
+            "down": 4188,
+            "up": 5843
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2988664,
+          "page": 699426,
+          "other": 890436
+        }
+      }
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=49468507",
+      "lightpanda": {
+        "ms": 1045,
+        "code": 0,
+        "textChars": 5348,
+        "connections": 1,
+        "down": 13791,
+        "up": 2346,
+        "hosts": {
+          "news.ycombinator.com": {
+            "connections": 1,
+            "down": 13791,
+            "up": 2346
+          }
+        },
+        "robotsLookups": 1,
+        "groups": {
+          "own": 0,
+          "page": 13791,
+          "other": 0
+        }
+      },
+      "chrome": {
+        "ms": 1464,
+        "code": 0,
+        "textChars": 5348,
+        "connections": 11,
+        "down": 73181,
+        "up": 23960,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5638,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2563
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6533,
+            "up": 2547
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 7788,
+            "up": 5261
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10159,
+            "up": 3598
+          },
+          "news.ycombinator.com": {
+            "connections": 3,
+            "down": 16534,
+            "up": 7093
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 5892,
+            "up": 2898
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 50755,
+          "page": 16534,
+          "other": 5892
+        }
+      },
+      "chrome-bare": {
+        "ms": 1640,
+        "code": 0,
+        "textChars": 5348,
+        "connections": 22,
+        "down": 3001959,
+        "up": 38373,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13410,
+            "up": 2992
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53971,
+            "up": 2486
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2531
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6534,
+            "up": 2547
+          },
+          "www.google.com": {
+            "connections": 3,
+            "down": 10828,
+            "up": 8100
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10368,
+            "up": 3561
+          },
+          "news.ycombinator.com": {
+            "connections": 4,
+            "down": 16562,
+            "up": 3173
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 2,
+            "down": 2599532,
+            "up": 5014
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "www.googleapis.com": {
+            "connections": 1,
+            "down": 6223,
+            "up": 2673
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7455,
+            "up": 2643
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 5892,
+            "up": 2653
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2979505,
+          "page": 16562,
+          "other": 5892
+        }
+      }
+    },
+    {
+      "url": "https://github.com/lightpanda-io/browser/issues/4284",
+      "lightpanda": {
+        "ms": 3512,
+        "code": 0,
+        "textChars": 7891,
+        "connections": 2,
+        "down": 4150845,
+        "up": 31684,
+        "hosts": {
+          "github.com": {
+            "connections": 1,
+            "down": 81156,
+            "up": 3460
+          },
+          "github.githubassets.com": {
+            "connections": 1,
+            "down": 4069689,
+            "up": 28224
+          }
+        },
+        "robotsLookups": 2,
+        "groups": {
+          "own": 0,
+          "page": 81156,
+          "other": 4069689
+        }
+      },
+      "chrome": {
+        "ms": 2390,
+        "code": 0,
+        "textChars": 7869,
+        "connections": 30,
+        "down": 4881034,
+        "up": 166860,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5639,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2499
+          },
+          "accounts.google.com": {
+            "connections": 2,
+            "down": 6534,
+            "up": 2579
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 6455,
+            "up": 2725
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10202,
+            "up": 3696
+          },
+          "github.com": {
+            "connections": 3,
+            "down": 90104,
+            "up": 8914
+          },
+          "github.githubassets.com": {
+            "connections": 9,
+            "down": 4668859,
+            "up": 41030
+          },
+          "avatars.githubusercontent.com": {
+            "connections": 7,
+            "down": 56568,
+            "up": 16336
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "collector.github.com": {
+            "connections": 2,
+            "down": 11735,
+            "up": 84564
+          },
+          "api.github.com": {
+            "connections": 1,
+            "down": 4301,
+            "up": 4517
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 49467,
+          "page": 106140,
+          "other": 4725427
+        }
+      },
+      "chrome-bare": {
+        "ms": 2300,
+        "code": 0,
+        "textChars": 7869,
+        "connections": 41,
+        "down": 7709803,
+        "up": 196194,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13411,
+            "up": 2896
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53972,
+            "up": 2582
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5663,
+            "up": 2563
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6537,
+            "up": 2611
+          },
+          "www.google.com": {
+            "connections": 3,
+            "down": 10750,
+            "up": 8253
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10243,
+            "up": 3561
+          },
+          "github.com": {
+            "connections": 3,
+            "down": 90065,
+            "up": 8850
+          },
+          "github.githubassets.com": {
+            "connections": 11,
+            "down": 4577059,
+            "up": 42332
+          },
+          "avatars.githubusercontent.com": {
+            "connections": 7,
+            "down": 50086,
+            "up": 15952
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 2,
+            "down": 2599533,
+            "up": 2884
+          },
+          "collector.github.com": {
+            "connections": 2,
+            "down": 8959,
+            "up": 93530
+          },
+          "api.github.com": {
+            "connections": 1,
+            "down": 4329,
+            "up": 4832
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "www.googleapis.com": {
+            "connections": 1,
+            "down": 6290,
+            "up": 2673
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7406,
+            "up": 2675
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2979305,
+          "page": 103353,
+          "other": 4627145
+        }
+      }
+    },
+    {
+      "url": "https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M",
+      "lightpanda": {
+        "ms": 2900,
+        "code": 0,
+        "textChars": 20065,
+        "connections": 3,
+        "down": 1568388,
+        "up": 51470,
+        "hosts": {
+          "huggingface.co": {
+            "connections": 1,
+            "down": 1177532,
+            "up": 32459
+          },
+          "de5282c3ca0c.edge.sdk.awswaf.com": {
+            "connections": 1,
+            "down": 381987,
+            "up": 17075
+          },
+          "js.stripe.com": {
+            "connections": 1,
+            "down": 8869,
+            "up": 1936
+          }
+        },
+        "robotsLookups": 3,
+        "groups": {
+          "own": 0,
+          "page": 1177532,
+          "other": 390856
+        }
+      },
+      "chrome": {
+        "ms": 1747,
+        "code": 0,
+        "textChars": 19744,
+        "connections": 19,
+        "down": 2285211,
+        "up": 86479,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5638,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5684,
+            "up": 2499
+          },
+          "accounts.google.com": {
+            "connections": 2,
+            "down": 6535,
+            "up": 2611
+          },
+          "www.google.com": {
+            "connections": 3,
+            "down": 7903,
+            "up": 5300
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10213,
+            "up": 3664
+          },
+          "huggingface.co": {
+            "connections": 3,
+            "down": 1499582,
+            "up": 28361
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "cdn-avatars.huggingface.co": {
+            "connections": 1,
+            "down": 14641,
+            "up": 2734
+          },
+          "de5282c3ca0c.edge.sdk.awswaf.com": {
+            "connections": 2,
+            "down": 395864,
+            "up": 30305
+          },
+          "js.stripe.com": {
+            "connections": 2,
+            "down": 290014,
+            "up": 5456
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 5924,
+            "up": 2685
+          },
+          "m.stripe.network": {
+            "connections": 1,
+            "down": 28260,
+            "up": 2864
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 50926,
+          "page": 1514223,
+          "other": 720062
+        }
+      },
+      "chrome-bare": {
+        "ms": 1685,
+        "code": 0,
+        "textChars": 19744,
+        "connections": 24,
+        "down": 5204041,
+        "up": 98618,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13490,
+            "up": 2928
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53970,
+            "up": 2518
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5685,
+            "up": 2595
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6535,
+            "up": 2611
+          },
+          "www.google.com": {
+            "connections": 1,
+            "down": 6115,
+            "up": 2617
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10283,
+            "up": 3624
+          },
+          "huggingface.co": {
+            "connections": 3,
+            "down": 1497715,
+            "up": 29559
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 1,
+            "down": 2599533,
+            "up": 2884
+          },
+          "cdn-avatars.huggingface.co": {
+            "connections": 1,
+            "down": 14642,
+            "up": 2638
+          },
+          "de5282c3ca0c.edge.sdk.awswaf.com": {
+            "connections": 2,
+            "down": 394744,
+            "up": 30227
+          },
+          "js.stripe.com": {
+            "connections": 2,
+            "down": 290116,
+            "up": 5488
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 5923,
+            "up": 2685
+          },
+          "www.googleapis.com": {
+            "connections": 1,
+            "down": 6325,
+            "up": 2737
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7438,
+            "up": 2739
+          },
+          "m.stripe.network": {
+            "connections": 1,
+            "down": 26027,
+            "up": 2768
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2974874,
+          "page": 1512357,
+          "other": 716810
+        }
+      }
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.11757",
+      "lightpanda": {
+        "ms": 306,
+        "code": 1,
+        "textChars": 39,
+        "connections": 1,
+        "down": 5041,
+        "up": 1930,
+        "hosts": {
+          "arxiv.org": {
+            "connections": 1,
+            "down": 5041,
+            "up": 1930
+          }
+        },
+        "robotsLookups": 1,
+        "groups": {
+          "own": 0,
+          "page": 5041,
+          "other": 0
+        }
+      },
+      "chrome": {
+        "ms": 1185,
+        "code": 0,
+        "textChars": 5456,
+        "connections": 22,
+        "down": 898847,
+        "up": 48393,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5638,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5685,
+            "up": 2563
+          },
+          "accounts.google.com": {
+            "connections": 2,
+            "down": 6535,
+            "up": 2611
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 6294,
+            "up": 2757
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10310,
+            "up": 3632
+          },
+          "arxiv.org": {
+            "connections": 4,
+            "down": 162537,
+            "up": 11372
+          },
+          "static.arxiv.org": {
+            "connections": 6,
+            "down": 616006,
+            "up": 15615
+          },
+          "code.jquery.com": {
+            "connections": 1,
+            "down": 39150,
+            "up": 2620
+          },
+          "cdn.jsdelivr.net": {
+            "connections": 2,
+            "down": 25885,
+            "up": 4610
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 5854,
+            "up": 2613
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 49415,
+          "page": 778543,
+          "other": 70889
+        }
+      },
+      "chrome-bare": {
+        "ms": 1162,
+        "code": 0,
+        "textChars": 5456,
+        "connections": 30,
+        "down": 3392674,
+        "up": 66914,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13444,
+            "up": 2928
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53970,
+            "up": 2582
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5683,
+            "up": 2499
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6534,
+            "up": 2611
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 9555,
+            "up": 5710
+          },
+          "update.googleapis.com": {
+            "connections": 1,
+            "down": 10141,
+            "up": 3623
+          },
+          "arxiv.org": {
+            "connections": 6,
+            "down": 164446,
+            "up": 14233
+          },
+          "static.arxiv.org": {
+            "connections": 7,
+            "down": 613473,
+            "up": 18132
+          },
+          "code.jquery.com": {
+            "connections": 1,
+            "down": 39183,
+            "up": 2556
+          },
+          "cdn.jsdelivr.net": {
+            "connections": 2,
+            "down": 17157,
+            "up": 4642
+          },
+          "content-autofill.googleapis.com": {
+            "connections": 1,
+            "down": 5924,
+            "up": 2716
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 2,
+            "down": 2436754,
+            "up": 4682
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2552491,
+          "page": 777919,
+          "other": 62264
+        }
+      }
+    },
+    {
+      "url": "https://kenney.nl/assets/interface-sounds",
+      "lightpanda": {
+        "ms": 986,
+        "code": 1,
+        "textChars": 39,
+        "connections": 1,
+        "down": 5833,
+        "up": 1946,
+        "hosts": {
+          "kenney.nl": {
+            "connections": 1,
+            "down": 5833,
+            "up": 1946
+          }
+        },
+        "robotsLookups": 1,
+        "groups": {
+          "own": 0,
+          "page": 5833,
+          "other": 0
+        }
+      },
+      "chrome": {
+        "ms": 3903,
+        "code": 0,
+        "textChars": 1160,
+        "connections": 11,
+        "down": 885280,
+        "up": 29022,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 1,
+            "down": 5638,
+            "up": 0
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5685,
+            "up": 2563
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6535,
+            "up": 2611
+          },
+          "www.google.com": {
+            "connections": 2,
+            "down": 7939,
+            "up": 5332
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13505,
+            "up": 8391
+          },
+          "kenney.nl": {
+            "connections": 3,
+            "down": 831025,
+            "up": 10125
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 54255,
+          "page": 831025,
+          "other": 0
+        }
+      },
+      "chrome-bare": {
+        "ms": 3329,
+        "code": 0,
+        "textChars": 1160,
+        "connections": 23,
+        "down": 3852367,
+        "up": 47535,
+        "hosts": {
+          "clients2.google.com": {
+            "connections": 3,
+            "down": 13403,
+            "up": 2992
+          },
+          "clientservices.googleapis.com": {
+            "connections": 1,
+            "down": 53971,
+            "up": 2582
+          },
+          "www.gstatic.com": {
+            "connections": 1,
+            "down": 5685,
+            "up": 2531
+          },
+          "update.googleapis.com": {
+            "connections": 2,
+            "down": 13563,
+            "up": 8352
+          },
+          "accounts.google.com": {
+            "connections": 1,
+            "down": 6535,
+            "up": 2579
+          },
+          "www.google.com": {
+            "connections": 3,
+            "down": 10943,
+            "up": 8285
+          },
+          "kenney.nl": {
+            "connections": 4,
+            "down": 860787,
+            "up": 5816
+          },
+          "edgedl.me.gvt1.com": {
+            "connections": 1,
+            "down": 14953,
+            "up": 0
+          },
+          "clients2.googleusercontent.com": {
+            "connections": 2,
+            "down": 2604907,
+            "up": 5787
+          },
+          "redirector.gvt1.com": {
+            "connections": 1,
+            "down": 1457,
+            "up": 0
+          },
+          "rr5---sn-vjoouujvhh-ioqe.gvt1.com": {
+            "connections": 1,
+            "down": 249090,
+            "up": 0
+          },
+          "www.googleapis.com": {
+            "connections": 2,
+            "down": 9788,
+            "up": 5904
+          },
+          "chromewebstore.googleapis.com": {
+            "connections": 1,
+            "down": 7285,
+            "up": 2707
+          }
+        },
+        "robotsLookups": null,
+        "groups": {
+          "own": 2991580,
+          "page": 860787,
+          "other": 0
+        }
+      }
+    }
+  ]
+}

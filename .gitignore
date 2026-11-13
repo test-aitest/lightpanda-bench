@@ -1,0 +1,4 @@
+vendor/
+tmp/
+results/*.err
+.DS_Store

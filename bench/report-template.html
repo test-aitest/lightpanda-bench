@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lightpanda vs Chrome</title>
+<style>
+:root {
+  color-scheme: light;
+  --plane: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,.10);
+  --lp: #2a78d6; --ch: #eb6834; --ng: #1baf7a;
+  --k-gpu: #e34948; --k-ren: #6250d6; --k-main: #eda100; --k-rest: #e87ba4;
+  --n-page: #008300; --n-other: #6250d6; --n-own: #e34948;
+  --startup: #c3c2b7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --plane: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10);
+    --lp: #3987e5; --ch: #d95926; --ng: #199e70;
+    --k-gpu: #e66767; --k-ren: #9085e9; --k-main: #c98500; --k-rest: #d55181;
+    --n-page: #008300; --n-other: #9085e9; --n-own: #e66767;
+    --startup: #52514e;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --plane: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10);
+  --lp: #3987e5; --ch: #d95926; --ng: #199e70;
+  --k-gpu: #e66767; --k-ren: #9085e9; --k-main: #c98500; --k-rest: #d55181;
+  --n-page: #008300; --n-other: #9085e9; --n-own: #e66767;
+  --startup: #52514e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--plane); color: var(--ink); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; display: grid; gap: 28px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0; letter-spacing: -.01em; }
+h2 { font-size: 19px; margin: 0; }
+p { margin: 0; }
+.lede { font-size: 17px; color: var(--ink-2); max-width: 70ch; margin-top: 8px; }
+.meta { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.card { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); padding: 20px; display: grid; gap: 14px; min-width: 0; }
+.sub { color: var(--ink-2); font-size: 14px; max-width: 75ch; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); padding: 14px 16px; display: grid; gap: 2px; align-content: start; }
+.tile .label { font-size: 13px; color: var(--ink-2); }
+.tile .value { font-size: 30px; font-weight: 600; line-height: 1.2; }
+.tile .note { font-size: 13px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.legend i.dot { border-radius: 50%; }
+.legend i.line { height: 2px; width: 16px; border-radius: 1px; }
+/* horizontal stacked bars */
+.hbars { display: grid; gap: 12px; }
+.hrow { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: center; }
+.hrow .name { font-size: 14px; color: var(--ink); }
+.htrack { display: flex; align-items: center; gap: 8px; min-width: 0; padding-right: 0; }
+.hbar { display: flex; gap: 2px; height: 20px; border-radius: 0 4px 4px 0; overflow: hidden; flex: none; }
+.hbar > b { display: block; height: 100%; min-width: 2px; cursor: default; }
+.hbar > b:hover, .hbar > b:focus-visible { filter: brightness(1.15); outline: none; }
+.hval { font-size: 13px; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.axis { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; font-size: 12px; color: var(--muted); }
+.ticks { position: relative; height: 16px; border-top: 1px solid var(--axis); font-size: 12px; color: var(--muted); }
+.ticks span { position: absolute; top: 2px; transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ticks span:first-child { transform: none; }
+/* dot strip, one row per page */
+.strip { display: grid; gap: 0; }
+.srow { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 26px; }
+.srow + .srow { border-top: 1px solid var(--grid); }
+.srow .name { font-size: 12.5px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.strack { position: relative; height: 26px; }
+.strack .dot { position: absolute; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; display: grid; place-items: center; cursor: default; }
+.strack .dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--surface); }
+.strack .dot:hover::after, .strack .dot:focus-visible::after { transform: scale(1.35); }
+.strack .dot:focus-visible { outline: none; }
+.strack .gone { position: absolute; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--muted); white-space: nowrap; }
+/* line chart */
+.lc-wrap { padding: 12px 24px 26px 56px; }
+.lc .peak { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--surface); pointer-events: none; }
+.ticks span:last-child { transform: translateX(-100%); }
+.lc { position: relative; height: 260px; }
+.lc svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lc .yl { position: absolute; left: -56px; width: 48px; text-align: right; font-size: 12px; color: var(--muted); transform: translateY(-50%); font-variant-numeric: tabular-nums; }
+.lc .xl { position: absolute; bottom: -20px; font-size: 12px; color: var(--muted); transform: translateX(-50%); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lc .xl.last { transform: translateX(-100%); }
+.lc .end { position: absolute; font-size: 12.5px; color: var(--ink); white-space: nowrap; transform: translate(8px, -50%); }
+.lc .cross { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--axis); display: none; pointer-events: none; }
+/* tooltip */
+#tip { position: fixed; z-index: 10; pointer-events: none; background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--ring), 0 6px 20px rgba(0,0,0,.18); border-radius: 8px; padding: 8px 10px; font-size: 13px; display: none; max-width: 320px; }
+#tip .v { font-weight: 600; font-size: 14px; }
+#tip .k { color: var(--ink-2); }
+#tip .row { display: flex; gap: 8px; align-items: center; }
+#tip .row i { width: 12px; height: 2px; display: inline-block; flex: none; }
+/* tables */
+details > summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
+.tbl { overflow-x: auto; margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--ink-2); font-weight: 500; }
+ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 14px; }
+.cmd { font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--plane); border-radius: 8px; padding: 10px 12px; overflow-wrap: anywhere; }
+.formula { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 8px 16px; font-size: 14px; }
+.formula b { font-weight: 600; }
+@media (max-width: 640px) {
+  .hrow, .axis { grid-template-columns: 96px minmax(0, 1fr); }
+  .srow { grid-template-columns: 120px minmax(0, 1fr); }
+  .formula { grid-template-columns: minmax(0, 1fr); }
+  .lc-wrap { padding-right: 16px; }
+}
+</style>
+</head>
+<body>
+<main id="root">
+  <header>
+    <h1>Lightpanda vs headless Chrome</h1>
+    <p class="lede" id="lede"></p>
+    <p class="meta" id="meta"></p>
+  </header>
+  <section class="tiles" id="tiles" aria-label="Headline numbers"></section>
+
+  <section class="card" id="c-mem">
+    <h2>Where the memory goes</h2>
+    <p class="sub">Each process's memory at the moment the whole browser peaked, summed by kind. Mean per page.</p>
+  </section>
+
+  <section class="card" id="c-mem-pages">
+    <h2>Memory, every page</h2>
+    <p class="sub">Peak memory of the whole browser for each page. Lightpanda's is exact; Chrome's is sampled and may be a little low.</p>
+  </section>
+
+  <section class="card" id="c-time">
+    <h2>Where the time goes</h2>
+    <p class="sub">Median time for one page, split into starting the browser (opening an empty page) and the page itself.</p>
+  </section>
+
+  <section class="card" id="c-time-pages">
+    <h2>Time, every page</h2>
+    <p class="sub">Median of 3 runs. Every run starts a fresh browser.</p>
+  </section>
+
+  <section class="card" id="c-net">
+    <h2>What each browser downloaded</h2>
+    <p class="sub">Mean per page, through a counting proxy. "Browser's own" is what the same setup downloads while it only opens an empty page.</p>
+  </section>
+
+  <section class="card" id="c-par">
+    <h2>All pages, 8 at a time: memory over time</h2>
+    <p class="sub">Whole-browser memory while 8 workers read all the pages. Each worker starts a fresh browser per page.</p>
+  </section>
+
+  <section class="card" id="c-wrong">
+    <h2>What went wrong</h2>
+  </section>
+
+  <section class="card" id="c-method">
+    <h2>How it was measured</h2>
+  </section>
+</main>
+<div id="tip" role="tooltip"></div>
+<script>
+const DATA = /*DATA*/null;
+const ENG = ["lightpanda", "chrome", "chrome-nogpu"];
+const NAME = { lightpanda: "Lightpanda", chrome: "Chrome", "chrome-nogpu": "Chrome, GPU off", "chrome-bare": "Chrome, bare launch" };
+const COLOR = { lightpanda: "var(--lp)", chrome: "var(--ch)", "chrome-nogpu": "var(--ng)" };
+
+// ---------------------------------------------------------------- helpers
+const h = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "style") { for (const [sk, sv] of Object.entries(v)) sk.startsWith("--") ? e.style.setProperty(sk, sv) : (e.style[sk] = sv); }
+    else if (k === "text") e.textContent = v;
+    else if (k.startsWith("data-") || k === "role" || k.startsWith("aria-") || k === "title") e.setAttribute(k, v);
+    else e[k] = v;
+  }
+  for (const c of kids.flat()) if (c != null) e.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return e;
+};
+const n0 = (x) => (x == null ? "–" : Math.round(x).toLocaleString("en-US"));
+const n1 = (x) => (x == null ? "–" : (Math.round(x * 10) / 10).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+const mb = (x) => (x >= 1000 ? `${n1(x / 1000)} GB` : `${n0(x)} MB`);
+const secs = (ms) => `${n1(ms / 1000)} s`;
+// Axis: the smallest step of 1, 2 or 5 × 10^k that covers v in at most 5 steps.
+function nice(v) {
+  for (let k = Math.floor(Math.log10(v)) - 1; ; k++) for (const m of [1, 2, 5]) {
+    const step = m * 10 ** k, count = Math.ceil(v / step);
+    if (count <= 5) return { max: step * count, count };
+  }
+}
+
+// one tooltip; values lead, labels follow; text set with textContent only
+const tip = document.getElementById("tip");
+function showTip(ev, rows) {
+  tip.replaceChildren(...rows.map((r) => h("div", { className: "row" }, r.color ? h("i", { style: { background: r.color } }) : null,
+    r.value ? h("span", { className: "v", text: r.value }) : null, h("span", { className: "k", text: r.label }))));
+  tip.style.display = "block";
+  const box = ev.target.getBoundingClientRect();
+  const x = ev.clientX || box.left + box.width / 2, y = ev.clientY || box.top;
+  tip.style.left = `${Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, x + 12))}px`;
+  tip.style.top = `${Math.max(8, y - tip.offsetHeight - 12)}px`;
+}
+const hideTip = () => (tip.style.display = "none");
+const hover = (el, rows) => {
+  el.tabIndex = 0;
+  el.addEventListener("pointermove", (e) => showTip(e, rows));
+  el.addEventListener("focus", (e) => showTip(e, rows));
+  el.addEventListener("pointerleave", hideTip); el.addEventListener("blur", hideTip);
+};
+const legend = (items) => h("div", { className: "legend" }, items.map(([label, color, kind = ""]) => h("span", {}, h("i", { className: kind, style: { background: color } }), label)));
+const table = (head, rows) => h("details", {}, h("summary", { text: "Show as a table" }),
+  h("div", { className: "tbl" }, h("table", {}, h("thead", {}, h("tr", {}, head.map((c) => h("th", { text: c })))),
+    h("tbody", {}, rows.map((r) => h("tr", {}, r.map((c) => h("td", { text: c }))))))));
+const ticks = ({ max, count }, fmt) => h("div", { className: "ticks" }, Array.from({ length: count + 1 }, (_, i) => h("span", { style: { left: `${(i / count) * 100}%` }, text: fmt((max / count) * i) })));
+
+// horizontal stacked bars: rows [{ name, segs: [{ label, value, color }], total? }]
+// The bar area leaves 90px at the right for the total, and the axis below uses the same width.
+function hbars(rows, fmt) {
+  const ax = nice(Math.max(...rows.map((r) => r.segs.reduce((s, x) => s + x.value, 0))));
+  const max = ax.max;
+  const wrap = h("div", { className: "hbars" });
+  for (const r of rows) {
+    const total = r.segs.reduce((s, x) => s + x.value, 0);
+    const bar = h("div", { className: "hbar", style: { width: `calc((100% - 90px) * ${total / max})` } });
+    for (const s of r.segs.filter((x) => x.value > 0)) {
+      const seg = h("b", { style: { flex: `${s.value} 1 0` , background: s.color }, "aria-label": `${r.name}, ${s.label}: ${fmt(s.value)}` });
+      hover(seg, [{ value: fmt(s.value), label: `${s.label} · ${r.name}`, color: s.color }]);
+      bar.append(seg);
+    }
+    wrap.append(h("div", { className: "hrow" }, h("div", { className: "name", text: r.name }),
+      h("div", { className: "htrack" }, bar, h("span", { className: "hval", text: fmt(r.total ?? total) }))));
+  }
+  wrap.append(h("div", { className: "axis" }, h("span"), h("div", { style: { paddingRight: "90px" } }, ticks(ax, fmt))));
+  return wrap;
+}
+
+// dot strip: rows [{ name, title, points: { engine: value|null }, notes: { engine: text } }]
+function strip(rows, fmt) {
+  const ax = nice(Math.max(...rows.flatMap((r) => ENG.map((e) => r.points[e] || 0))));
+  const max = ax.max;
+  const wrap = h("div", { className: "strip" });
+  for (const r of rows) {
+    const track = h("div", { className: "strack" });
+    const missing = [];
+    for (const e of ENG) {
+      const v = r.points[e];
+      if (v == null) { missing.push(`${NAME[e]}: ${r.notes?.[e] || "not got"}`); continue; }
+      const d = h("span", { className: "dot", style: { left: `${(v / max) * 100}%`, "--c": COLOR[e] }, "aria-label": `${r.name}, ${NAME[e]}: ${fmt(v)}` });
+      hover(d, [...ENG.filter((x) => r.points[x] != null).map((x) => ({ value: fmt(r.points[x]), label: NAME[x], color: COLOR[x] })), { value: "", label: r.title }]);
+      track.append(d);
+    }
+    if (missing.length) {
+      const right = Math.max(0, ...ENG.map((e) => r.points[e] || 0)) / max * 100;
+      track.append(h("span", { className: "gone", style: { left: `calc(${Math.min(60, right)}% + 16px)` }, text: missing.join(" · ") }));
+    }
+    wrap.append(h("div", { className: "srow" }, h("div", { className: "name", title: r.title, text: r.name }), track));
+  }
+  wrap.append(h("div", { className: "srow", style: { borderTop: "0" } }, h("span"), ticks(ax, fmt)));
+  return wrap;
+}
+
+// ---------------------------------------------------------------- header and tiles
+const D = DATA, H = D.H, R = D.RATIO;
+document.getElementById("lede").textContent =
+  `${D.pages} pages that coding agents on this Mac had fetched, read by Lightpanda and by headless Chrome launched the way Puppeteer launches it. One fresh browser per page, ${D.runs} runs each. Medians use the ${D.both} pages all three got every time.`;
+document.getElementById("meta").textContent = `Lightpanda ${D.versions.lightpanda} · ${D.versions.chrome} · MacBook Pro 14", M3 Pro, 18 GB · macOS 27.2.1`;
+const tile = (label, value, note) => h("div", { className: "tile" }, h("div", { className: "label", text: label }), h("div", { className: "value", text: value }), h("div", { className: "note", text: note }));
+const p8 = (e) => D.PAR.find((p) => p.workers === 8 && p.engine === e);
+document.getElementById("tiles").append(
+  tile("Chrome's memory ÷ Lightpanda's", `${n1(R.chrome.med)}×`, `median per page, ${n1(R.chrome.min)}–${n0(R.chrome.max)}× across pages. GPU off: ${n1(R["chrome-nogpu"].med)}×`),
+  tile("Memory per page", mb(H.lightpanda.mb), `Chrome ${mb(H.chrome.mb)} · GPU off ${mb(H["chrome-nogpu"].mb)}`),
+  tile("Time per page", secs(H.lightpanda.ms), `Chrome ${secs(H.chrome.ms)} · Lightpanda faster on ${D.lpFaster} of ${D.both}`),
+  tile("Start-up", `${n0(H.lightpanda.startup)} ms`, `Chrome ${n0(H.chrome.startup)} ms`),
+  tile("All pages, 8 at a time", mb(p8("lightpanda").mb), `Chrome ${mb(p8("chrome").mb)} · ${n1(p8("lightpanda").s)} s vs ${n1(p8("chrome").s)} s`),
+);
+
+// ---------------------------------------------------------------- memory by kind
+{
+  const K = D.kindMeans;
+  const kinds = [["whole", "Lightpanda, whole browser", "var(--lp)"], ["gpu", "GPU", "var(--k-gpu)"], ["renderer", "Renderer (runs the page)", "var(--k-ren)"], ["main", "Browser (main)", "var(--k-main)"], ["rest", "Network, storage, other", "var(--k-rest)"]];
+  const rows = ENG.map((e) => ({ name: NAME[e], segs: kinds.map(([k, label, color]) => ({ label, value: K[e][k] || 0, color })) }));
+  document.getElementById("c-mem").append(legend(kinds.map(([, l, col]) => [l, col])), hbars(rows, mb),
+    h("p", { className: "sub", text: `Chrome's GPU process was ${D.gpuShare.min}–${D.gpuShare.max}% of its memory at the peak (median ${D.gpuShare.med}%), in headless mode with no screen. Turning the GPU off saved ${D.gpuSaved.min}–${D.gpuSaved.max} MB per page (median ${D.gpuSaved.med} MB). Chrome started ${H.chrome.procs} processes per page; Lightpanda runs in one.` }),
+    table(["", ...kinds.map(([, l]) => l), "Total"], rows.map((r) => [r.name, ...r.segs.map((s) => n1(s.value)), n1(r.segs.reduce((a, s) => a + s.value, 0))])));
+}
+
+// ---------------------------------------------------------------- memory, every page
+const pageRows = (key) => D.perPage.map((p) => ({
+  name: p.page, title: p.url,
+  points: Object.fromEntries(ENG.map((e) => [e, p[e].robots || p[e].got.startsWith("0") ? null : p[e][key]])),
+  notes: Object.fromEntries(ENG.map((e) => [e, p[e].robots ? "refused by robots.txt" : "not got"])),
+}));
+{
+  const rows = pageRows("mb").sort((a, b) => (b.points.chrome || 0) - (a.points.chrome || 0));
+  const c = document.getElementById("c-mem-pages");
+  c.append(legend(ENG.map((e) => [NAME[e], COLOR[e], "dot"])), strip(rows, mb),
+    table(["Page", ...ENG.map((e) => NAME[e])], rows.map((r) => [r.name, ...ENG.map((e) => (r.points[e] == null ? r.notes[e] : mb(r.points[e])))])));
+}
+
+// ---------------------------------------------------------------- time
+{
+  const rows = ENG.map((e) => ({ name: NAME[e], total: H[e].ms, segs: [
+    { label: "Start-up (empty page)", value: H[e].startup, color: "var(--startup)" },
+    { label: "The page", value: Math.max(0, H[e].ms - H[e].startup), color: COLOR[e] }] }));
+  document.getElementById("c-time").append(
+    legend([["Start-up (empty page)", "var(--startup)"], ["The page, Lightpanda", "var(--lp)"], ["Chrome", "var(--ch)"], ["Chrome, GPU off", "var(--ng)"]]),
+    hbars(rows, secs),
+    h("p", { className: "sub", text: (() => {
+      const lp = rows[0].segs[1].value, ch = rows[1].segs[1].value;
+      const page = lp <= ch ? `Lightpanda was also ${n0(ch - lp)} ms quicker on the page itself.` : `On the page itself Chrome was ${n0(lp - ch)} ms quicker, so Lightpanda's lead is start-up.`;
+      return `Start-up is the median of 5 launches that open about:blank and exit. "The page" is the median page time minus that. ${page}`;
+    })() }),
+    table(["", "Start-up", "The page", "Total (median page)"], rows.map((r) => [r.name, `${n0(r.segs[0].value)} ms`, `${n0(r.segs[1].value)} ms`, `${n0(r.total)} ms`])));
+}
+{
+  const rows = pageRows("ms").sort((a, b) => (b.points.lightpanda || 0) - (a.points.lightpanda || 0));
+  document.getElementById("c-time-pages").append(legend(ENG.map((e) => [NAME[e], COLOR[e], "dot"])), strip(rows, secs),
+    table(["Page", ...ENG.map((e) => NAME[e])], rows.map((r) => [r.name, ...ENG.map((e) => (r.points[e] == null ? r.notes[e] : secs(r.points[e])))])));
+}
+
+// ---------------------------------------------------------------- network
+{
+  const groups = [["page", "The page's site", "var(--n-page)"], ["other", "Other sites the page loads", "var(--n-other)"], ["own", "Browser's own", "var(--n-own)"]];
+  const setups = ["lightpanda", "chrome", "chrome-bare"];
+  // values in MB so the axis steps are whole MB
+  const kb = (v) => (v >= 1000 ? `${n1(v / 1024)} MB` : `${n0(v)} KB`);
+  const mbv = (v) => (v === 0 ? "0" : v < 1 ? `${n0(v * 1024)} KB` : `${n1(v)} MB`);
+  const rows = setups.map((s) => ({ name: NAME[s], segs: groups.map(([k, label, color]) => ({ label, value: (D.NET[s][k] || 0) / 1024, color })) }));
+  document.getElementById("c-net").append(legend(groups.map(([, l, c]) => [l, c])), hbars(rows, mbv),
+    h("p", { className: "sub", text: `Lightpanda loads no images, CSS or fonts and opened ${n1(D.NET.lightpanda.connections)} connections per page (Chrome ${n1(D.NET.chrome.connections)}), plus about ${n1(D.NET.lightpanda.robots)} robots.txt lookups. "Chrome, bare launch" is Chrome without Puppeteer's flags: on a fresh profile it downloads its own components every time (${kb(D.ownBlank["chrome-bare"])} on an empty page, ${kb(D.ownBlank.chrome)} with the flags). Every other chart uses the flags.` }),
+    table(["", ...groups.map(([, l]) => l), "Connections"], setups.map((s) => [NAME[s], ...groups.map(([k]) => kb(D.NET[s][k] || 0)), n1(D.NET[s].connections)])));
+}
+
+// ---------------------------------------------------------------- parallel: memory over time
+{
+  const series = ENG.map((e) => ({ e, pts: (D.PAR.find((p) => p.workers === 8 && p.engine === e)?.timeline || []).map((p) => [p.t / 1000, p.mb]) }));
+  const tAx = nice(Math.max(...series.flatMap((s) => s.pts.map((p) => p[0])))), tMax = tAx.max;
+  const yAx = nice(Math.max(...series.flatMap((s) => s.pts.map((p) => p[1])))), yMax = yAx.max;
+  const lc = h("div", { className: "lc", "aria-label": "Memory over time, 8 workers" });
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 1000 1000"); svg.setAttribute("preserveAspectRatio", "none");
+  const set = (el, a) => { for (const [k, v] of Object.entries(a)) el.setAttribute(k, v); return el; };
+  const X = (t) => (t / tMax) * 1000, Y = (v) => 1000 - (v / yMax) * 1000;
+  for (let i = 0; i <= yAx.count; i++) {
+    const v = (yMax / yAx.count) * i;
+    svg.append(set(document.createElementNS(NS, "line"), { x1: 0, x2: 1000, y1: Y(v), y2: Y(v), stroke: i ? "var(--grid)" : "var(--axis)", "stroke-width": 1, "vector-effect": "non-scaling-stroke" }));
+    lc.append(h("span", { className: "yl", style: { top: `${100 - (v / yMax) * 100}%` }, text: v === 0 ? "0" : mb(v) }));
+  }
+  for (let i = 0; i <= tAx.count; i++) lc.append(h("span", { className: i === tAx.count ? "xl last" : "xl", style: { left: `${(i / tAx.count) * 100}%` }, text: `${n0((tMax / tAx.count) * i)} s` }));
+  for (const s of series) {
+    if (!s.pts.length) continue;
+    svg.append(set(document.createElementNS(NS, "polyline"), { points: s.pts.map(([t, v]) => `${X(t)},${Y(v)}`).join(" "), fill: "none", stroke: COLOR[s.e], "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round", "vector-effect": "non-scaling-stroke" }));
+  }
+  lc.prepend(svg);
+  // A marker and a label at each line's peak: the one number this chart is about.
+  for (const s of series.filter((x) => x.pts.length)) {
+    const pk = s.pts.reduce((a, p) => (p[1] > a[1] ? p : a));
+    lc.append(h("span", { className: "peak", style: { left: `${(pk[0] / tMax) * 100}%`, top: `${100 - (pk[1] / yMax) * 100}%`, "--c": COLOR[s.e] } }));
+    lc.append(h("span", { className: "end", style: { left: `${(pk[0] / tMax) * 100}%`, top: `${100 - (pk[1] / yMax) * 100}%` }, text: `peak ${mb(pk[1])}` }));
+  }
+  const cross = h("div", { className: "cross" }); lc.append(cross);
+  lc.tabIndex = 0;
+  const at = (s, t) => { let best = null; for (const p of s.pts) if (p[0] <= t + 0.05) best = p; return best; };
+  lc.addEventListener("pointermove", (ev) => {
+    const r = lc.getBoundingClientRect(); const t = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * tMax;
+    cross.style.left = `${(t / tMax) * 100}%`; cross.style.display = "block";
+    showTip(ev, [...series.map((s) => { const p = at(s, t); const done = !s.pts.length || t > s.pts[s.pts.length - 1][0] + 0.3; return { value: done ? "done" : p ? mb(p[1]) : "–", label: NAME[s.e], color: COLOR[s.e] }; }), { value: `${n1(t)} s`, label: "since start" }]);
+  });
+  lc.addEventListener("pointerleave", () => { cross.style.display = "none"; hideTip(); });
+  const parRows = D.PAR.map((p) => [String(p.workers), NAME[p.engine], `${n1(p.s)} s`, mb(p.mb)]);
+  document.getElementById("c-par").append(legend(ENG.map((e) => [NAME[e], COLOR[e], "line"])), h("div", { className: "lc-wrap" }, lc),
+    h("p", { className: "sub", text: "The total times in the table come from a separate run with nothing watching memory. This chart is the memory run, which runs a little slower; with dozens of Chrome processes each reading takes longer, so Chrome's line has fewer points and its real peak may be higher." }),
+    table(["Workers", "Browser", "Total time", "Peak memory"], parRows));
+}
+
+// ---------------------------------------------------------------- what went wrong
+{
+  document.getElementById("c-wrong").append(
+    h("p", { className: "sub", text: "As they come: both browsers write the page out at the load event; Lightpanda waits at most 5 s." }),
+    h("ul", {}, D.problems.default.map((x) => h("li", { text: x }))),
+    h("p", { className: "sub", text: "Tuned (the settings on this page): wait for the network to go quiet (Lightpanda at most 10 s), and don't load Cloudflare's analytics beacon in Lightpanda." }),
+    h("ul", {}, D.problems.tuned.map((x) => h("li", { text: x }))),
+    D.dead.length ? h("p", { className: "sub", text: `Left out as a dead link (404 for every browser): ${D.dead.join(", ")}.` }) : null);
+}
+
+// ---------------------------------------------------------------- method
+{
+  const f = (k, v) => [h("b", { text: k }), h("span", { text: v })];
+  document.getElementById("c-method").append(
+    h("div", { className: "formula" },
+      f("Time", "Wall clock from starting the browser to its exit: start-up, network, the page's JavaScript and writing the page out. Median of 3 runs. Nothing else runs during a timing run."),
+      f("Memory, Lightpanda", "\"peak memory footprint\" from /usr/bin/time -l: the exact peak of its one process."),
+      f("Memory, Chrome", `The highest "Summary Footprint" from macOS footprint, which counts memory shared between Chrome's processes once. Sampled about every ${D.sampleMs} ms in a separate run, so it can miss a short peak: on Lightpanda the same sampling read ${Math.min(...D.checks.lpSampledVsExact)}–${Math.max(...D.checks.lpSampledVsExact)}% of the exact peak. If anything, Chrome is counted low.`),
+      f("By kind", "Each process's own footprint at the sample where the total peaked, grouped by its command line (--type=renderer, gpu-process, utility)."),
+      f("Cross-check", `Adding up each process's own peak instead differed by ${D.checks.sumVsDedupPct.med}% at the median (largest ${D.checks.sumVsDedupPct.max}%, on ${D.checks.sumVsDedupPct.page}, where the processes peaked at different times).`),
+      f("Got the page", "Exit code 0, within the 30 s limit, and at least half the text of the longest version any browser produced for that page. Text is the DOM without script and style, tags removed."),
+      f("Order", "Each round a different browser goes first, so none always meets a cold server."),
+      f("Fresh every time", "Chrome gets a new empty profile folder per run: no cache, no cookies. Lightpanda keeps nothing between runs."),
+      f("Network", "Every connection goes through a local HTTP CONNECT proxy that counts hosts and bytes. TLS is not opened, so it sees hosts, not URLs."),
+    ),
+    h("p", { className: "sub", text: "Lightpanda:" }), h("div", { className: "cmd", text: `LIGHTPANDA_DISABLE_TELEMETRY=true ${D.commands.lightpanda}` }),
+    h("p", { className: "sub", text: "Chrome, with Puppeteer's default flags copied from its source:" }), h("div", { className: "cmd", text: D.commands.chrome }),
+    h("p", { className: "sub", text: `Chrome, GPU off: ${D.commands.nogpu}.` }),
+    h("p", { className: "sub", text: "Not measured: one long-lived Chrome with many tabs over CDP, which would share start-up and the browser process across pages. Here every page gets its own browser, the way a command-line fetch tool runs." }),
+    h("p", { className: "sub", text: "Raw data: results/run-tuned.json, results/run-default.json, results/network-tuned.json. Code: bench/. Notes: METHOD.md." }),
+  );
+}
+</script>
+</body>
+</html>

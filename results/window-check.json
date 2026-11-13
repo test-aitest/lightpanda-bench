@@ -1,0 +1,968 @@
+{
+ "runs": 2,
+ "timeoutMs": 30000,
+ "lpArgs": [
+  "--wait-until",
+  "networkidle",
+  "--wait-ms",
+  "10000",
+  "--block-urls",
+  "*static.cloudflareinsights.com*"
+ ],
+ "chromeFlags": [
+  "--allow-pre-commit-input",
+  "--disable-background-networking",
+  "--disable-background-timer-throttling",
+  "--disable-backgrounding-occluded-windows",
+  "--disable-breakpad",
+  "--disable-client-side-phishing-detection",
+  "--disable-component-extensions-with-background-pages",
+  "--disable-crash-reporter",
+  "--disable-default-apps",
+  "--disable-dev-shm-usage",
+  "--disable-hang-monitor",
+  "--disable-infobars",
+  "--disable-ipc-flooding-protection",
+  "--disable-popup-blocking",
+  "--disable-prompt-on-repost",
+  "--disable-renderer-backgrounding",
+  "--disable-search-engine-choice-screen",
+  "--disable-sync",
+  "--enable-automation",
+  "--export-tagged-pdf",
+  "--force-color-profile=srgb",
+  "--generate-pdf-document-outline",
+  "--metrics-recording-only",
+  "--no-first-run",
+  "--password-store=basic",
+  "--use-mock-keychain",
+  "--disable-features=Translate,AcceptCHFrame,MediaRouter,OptimizationHints,WebUIReloadButton,WebUIOmniboxPopup,WebUIOmniboxAimPopup,ProcessPerSiteUpToMainFrameThreshold,IsolateSandboxedIframes",
+  "--enable-features=PdfOopif",
+  "--headless=new",
+  "--hide-scrollbars",
+  "--mute-audio",
+  "--disable-extensions"
+ ],
+ "chromeArgs": [
+  "--virtual-time-budget=10000"
+ ],
+ "settings": [
+  {
+   "key": "lightpanda",
+   "label": "Lightpanda"
+  },
+  {
+   "key": "chrome",
+   "label": "Chrome, window as it comes",
+   "size": null
+  },
+  {
+   "key": "chrome-6000",
+   "label": "Chrome, window 1280×6000",
+   "size": "1280,6000"
+  },
+  {
+   "key": "chrome-20000",
+   "label": "Chrome, window 1280×20000",
+   "size": "1280,20000"
+  },
+  {
+   "key": "chrome-wide",
+   "label": "Chrome, window 2560×20000",
+   "size": "2560,20000"
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+   "benchmark": {
+    "lightpanda": 18144,
+    "chrome": 17494
+   },
+   "runs": {
+    "lightpanda": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 18144,
+      "main": 11928,
+      "rest": 6215,
+      "mainKey": "42e8d74f"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 18144,
+      "main": 11928,
+      "rest": 6215,
+      "mainKey": "42e8d74f"
+     }
+    ],
+    "chrome": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 17494,
+      "main": 11928,
+      "rest": 5565,
+      "mainKey": "42e8d74f"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 17494,
+      "main": 11928,
+      "rest": 5565,
+      "mainKey": "42e8d74f"
+     }
+    ],
+    "chrome-6000": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 18149,
+      "main": 11928,
+      "rest": 6220,
+      "mainKey": "42e8d74f"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 18149,
+      "main": 11928,
+      "rest": 6220,
+      "mainKey": "42e8d74f"
+     }
+    ],
+    "chrome-20000": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 18149,
+      "main": 11928,
+      "rest": 6220,
+      "mainKey": "42e8d74f"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 18149,
+      "main": 11928,
+      "rest": 6220,
+      "mainKey": "42e8d74f"
+     }
+    ],
+    "chrome-wide": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 18149,
+      "main": 11928,
+      "rest": 6220,
+      "mainKey": "42e8d74f"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 18149,
+      "main": 11928,
+      "rest": 6220,
+      "mainKey": "42e8d74f"
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://developer.apple.com/documentation/virtualization/running-macos-in-a-virtual-machine-on-apple-silicon",
+   "benchmark": {
+    "lightpanda": 46140,
+    "chrome": 43611
+   },
+   "runs": {
+    "lightpanda": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 46140,
+      "main": 37336,
+      "rest": 8803,
+      "mainKey": "499d64ec"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 46140,
+      "main": 37336,
+      "rest": 8803,
+      "mainKey": "499d64ec"
+     }
+    ],
+    "chrome": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 43611,
+      "main": 37336,
+      "rest": 6274,
+      "mainKey": "499d64ec"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 43611,
+      "main": 37336,
+      "rest": 6274,
+      "mainKey": "499d64ec"
+     }
+    ],
+    "chrome-6000": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 46145,
+      "main": 37336,
+      "rest": 8808,
+      "mainKey": "499d64ec"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 46145,
+      "main": 37336,
+      "rest": 8808,
+      "mainKey": "499d64ec"
+     }
+    ],
+    "chrome-20000": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 46145,
+      "main": 37336,
+      "rest": 8808,
+      "mainKey": "499d64ec"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 46145,
+      "main": 37336,
+      "rest": 8808,
+      "mainKey": "499d64ec"
+     }
+    ],
+    "chrome-wide": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 46145,
+      "main": 37336,
+      "rest": 8808,
+      "mainKey": "499d64ec"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 46145,
+      "main": 37336,
+      "rest": 8808,
+      "mainKey": "499d64ec"
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://dev.meta.ai/docs/computer-use",
+   "benchmark": {
+    "lightpanda": 16633,
+    "chrome": 14422
+   },
+   "runs": {
+    "lightpanda": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 16633,
+      "main": 14492,
+      "rest": 2140,
+      "mainKey": "08e96083"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 16633,
+      "main": 14492,
+      "rest": 2140,
+      "mainKey": "08e96083"
+     }
+    ],
+    "chrome": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 14422,
+      "main": 14315,
+      "rest": 106,
+      "mainKey": "08e96083"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 14422,
+      "main": 14315,
+      "rest": 106,
+      "mainKey": "08e96083"
+     }
+    ],
+    "chrome-6000": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 16456,
+      "main": 14315,
+      "rest": 2140,
+      "mainKey": "08e96083"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 16456,
+      "main": 14315,
+      "rest": 2140,
+      "mainKey": "08e96083"
+     }
+    ],
+    "chrome-20000": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 16456,
+      "main": 14315,
+      "rest": 2140,
+      "mainKey": "08e96083"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 16456,
+      "main": 14315,
+      "rest": 2140,
+      "mainKey": "08e96083"
+     }
+    ],
+    "chrome-wide": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 16456,
+      "main": 14315,
+      "rest": 2140,
+      "mainKey": "08e96083"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 16456,
+      "main": 14315,
+      "rest": 2140,
+      "mainKey": "08e96083"
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://dev.meta.ai/docs/models",
+   "benchmark": {
+    "lightpanda": 11034,
+    "chrome": 9000
+   },
+   "runs": {
+    "lightpanda": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 11034,
+      "main": 8933,
+      "rest": 2100,
+      "mainKey": "c6c64981"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 11034,
+      "main": 8933,
+      "rest": 2100,
+      "mainKey": "c6c64981"
+     }
+    ],
+    "chrome": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 9000,
+      "main": 8933,
+      "rest": 66,
+      "mainKey": "c6c64981"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 9000,
+      "main": 8933,
+      "rest": 66,
+      "mainKey": "c6c64981"
+     }
+    ],
+    "chrome-6000": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 11034,
+      "main": 8933,
+      "rest": 2100,
+      "mainKey": "c6c64981"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 11034,
+      "main": 8933,
+      "rest": 2100,
+      "mainKey": "c6c64981"
+     }
+    ],
+    "chrome-20000": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 11034,
+      "main": 8933,
+      "rest": 2100,
+      "mainKey": "c6c64981"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 11034,
+      "main": 8933,
+      "rest": 2100,
+      "mainKey": "c6c64981"
+     }
+    ],
+    "chrome-wide": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 11034,
+      "main": 8933,
+      "rest": 2100,
+      "mainKey": "c6c64981"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 11034,
+      "main": 8933,
+      "rest": 2100,
+      "mainKey": "c6c64981"
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://docs.unity3d.com/ScriptReference/AudioRenderer.html",
+   "benchmark": {
+    "lightpanda": 14798,
+    "chrome": 7451
+   },
+   "runs": {
+    "lightpanda": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 14798,
+      "main": 11328,
+      "rest": 3469,
+      "mainKey": "f7d9d30b"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 14798,
+      "main": 11328,
+      "rest": 3469,
+      "mainKey": "f7d9d30b"
+     }
+    ],
+    "chrome": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 7451,
+      "main": 3979,
+      "rest": 3471,
+      "mainKey": "d79bd98f"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 7451,
+      "main": 3979,
+      "rest": 3471,
+      "mainKey": "d79bd98f"
+     }
+    ],
+    "chrome-6000": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 14800,
+      "main": 11328,
+      "rest": 3471,
+      "mainKey": "f7d9d30b"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 14800,
+      "main": 11328,
+      "rest": 3471,
+      "mainKey": "f7d9d30b"
+     }
+    ],
+    "chrome-20000": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 14800,
+      "main": 11328,
+      "rest": 3471,
+      "mainKey": "f7d9d30b"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 14800,
+      "main": 11328,
+      "rest": 3471,
+      "mainKey": "f7d9d30b"
+     }
+    ],
+    "chrome-wide": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 14800,
+      "main": 11328,
+      "rest": 3471,
+      "mainKey": "f7d9d30b"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 14800,
+      "main": 11328,
+      "rest": 3471,
+      "mainKey": "f7d9d30b"
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://m3.material.io/components/progress-indicators/guidelines",
+   "benchmark": {
+    "lightpanda": 9236,
+    "chrome": 8628
+   },
+   "runs": {
+    "lightpanda": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 9236,
+      "main": 7770,
+      "rest": 1465,
+      "mainKey": "5fdec16a"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 9236,
+      "main": 7770,
+      "rest": 1465,
+      "mainKey": "5fdec16a"
+     }
+    ],
+    "chrome": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 8628,
+      "main": 7750,
+      "rest": 877,
+      "mainKey": "27eda0ca"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 8628,
+      "main": 7750,
+      "rest": 877,
+      "mainKey": "27eda0ca"
+     }
+    ],
+    "chrome-6000": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 8659,
+      "main": 7750,
+      "rest": 908,
+      "mainKey": "27eda0ca"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 8659,
+      "main": 7750,
+      "rest": 908,
+      "mainKey": "27eda0ca"
+     }
+    ],
+    "chrome-20000": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 8659,
+      "main": 7750,
+      "rest": 908,
+      "mainKey": "27eda0ca"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 8659,
+      "main": 7750,
+      "rest": 908,
+      "mainKey": "27eda0ca"
+     }
+    ],
+    "chrome-wide": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 8679,
+      "main": 7770,
+      "rest": 908,
+      "mainKey": "5fdec16a"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 8679,
+      "main": 7770,
+      "rest": 908,
+      "mainKey": "5fdec16a"
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://developers.google.com/assistant/interactivecanvas",
+   "benchmark": {
+    "lightpanda": 12060,
+    "chrome": 11863
+   },
+   "runs": {
+    "lightpanda": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 12060,
+      "main": 7818,
+      "rest": 4241,
+      "mainKey": "17a90da0"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 12060,
+      "main": 7818,
+      "rest": 4241,
+      "mainKey": "17a90da0"
+     }
+    ],
+    "chrome": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 11863,
+      "main": 7803,
+      "rest": 4059,
+      "mainKey": "dd8b4a9c"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 11863,
+      "main": 7803,
+      "rest": 4059,
+      "mainKey": "dd8b4a9c"
+     }
+    ],
+    "chrome-6000": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 11863,
+      "main": 7803,
+      "rest": 4059,
+      "mainKey": "dd8b4a9c"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 11863,
+      "main": 7803,
+      "rest": 4059,
+      "mainKey": "dd8b4a9c"
+     }
+    ],
+    "chrome-20000": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 11863,
+      "main": 7803,
+      "rest": 4059,
+      "mainKey": "dd8b4a9c"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 11863,
+      "main": 7803,
+      "rest": 4059,
+      "mainKey": "dd8b4a9c"
+     }
+    ],
+    "chrome-wide": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 12026,
+      "main": 7803,
+      "rest": 4222,
+      "mainKey": "dd8b4a9c"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 12026,
+      "main": 7803,
+      "rest": 4222,
+      "mainKey": "dd8b4a9c"
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens",
+   "benchmark": {
+    "lightpanda": 12288,
+    "chrome": 13018
+   },
+   "runs": {
+    "lightpanda": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 12288,
+      "main": null,
+      "rest": null,
+      "mainKey": null
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 12288,
+      "main": null,
+      "rest": null,
+      "mainKey": null
+     }
+    ],
+    "chrome": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 13018,
+      "main": null,
+      "rest": null,
+      "mainKey": null
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 13018,
+      "main": null,
+      "rest": null,
+      "mainKey": null
+     }
+    ],
+    "chrome-6000": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 13018,
+      "main": null,
+      "rest": null,
+      "mainKey": null
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 13018,
+      "main": null,
+      "rest": null,
+      "mainKey": null
+     }
+    ],
+    "chrome-20000": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 13018,
+      "main": null,
+      "rest": null,
+      "mainKey": null
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 13018,
+      "main": null,
+      "rest": null,
+      "mainKey": null
+     }
+    ],
+    "chrome-wide": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 13018,
+      "main": null,
+      "rest": null,
+      "mainKey": null
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 13018,
+      "main": null,
+      "rest": null,
+      "mainKey": null
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M",
+   "benchmark": {
+    "lightpanda": 20059,
+    "chrome": 19738
+   },
+   "runs": {
+    "lightpanda": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 20059,
+      "main": 19082,
+      "rest": 976,
+      "mainKey": "3c7ea88a"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 20059,
+      "main": 19082,
+      "rest": 976,
+      "mainKey": "3c7ea88a"
+     }
+    ],
+    "chrome": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 19738,
+      "main": 19082,
+      "rest": 655,
+      "mainKey": "3c7ea88a"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 19738,
+      "main": 19082,
+      "rest": 655,
+      "mainKey": "3c7ea88a"
+     }
+    ],
+    "chrome-6000": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 20055,
+      "main": 19082,
+      "rest": 972,
+      "mainKey": "3c7ea88a"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 20055,
+      "main": 19082,
+      "rest": 972,
+      "mainKey": "3c7ea88a"
+     }
+    ],
+    "chrome-20000": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 20055,
+      "main": 19082,
+      "rest": 972,
+      "mainKey": "3c7ea88a"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 20055,
+      "main": 19082,
+      "rest": 972,
+      "mainKey": "3c7ea88a"
+     }
+    ],
+    "chrome-wide": [
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 20055,
+      "main": 19082,
+      "rest": 972,
+      "mainKey": "3c7ea88a"
+     },
+     {
+      "code": 0,
+      "timedOut": false,
+      "all": 20055,
+      "main": 19082,
+      "rest": 972,
+      "mainKey": "3c7ea88a"
+     }
+    ]
+   }
+  }
+ ]
+}

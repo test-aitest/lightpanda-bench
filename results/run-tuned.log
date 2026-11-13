@@ -1,0 +1,37 @@
+start-up lightpanda: 23/27/24/22/24 ms
+start-up chrome: 618/598/556/604/556 ms
+start-up chrome-nogpu: 486/538/524/538/632 ms
+[tuned] 26 pages: 3 timing runs + 1 memory run per engine, then Lightpanda markdown
+ 1 https://developer.apple.com/design/human-interface-guide lp 3415/2253/2066 ms 49.4/50/49.6 MB | chrome 5460/2453/1793 ms tree 438.7–446.5 MB (6 samples, 7 procs) | chrome-nogpu 2007/1700/2120 ms tree 264.1–272.6 MB (6 samples, 7 procs)
+ 2 https://developer.apple.com/documentation/activitykit/di lp 3053/1592/1859 ms 55.3/57.3/53.4 MB | chrome 1858/1450/1574 ms tree 431.8–436.6 MB (7 samples, 7 procs) | chrome-nogpu 1885/1685/1836 ms tree 239.7–246.2 MB (6 samples, 7 procs)
+ 3 https://developer.apple.com/documentation/virtualization lp 3169/2078/2257 ms 80.3/80.8/80.5 MB | chrome 1563/1666/1417 ms tree 431.1–435.7 MB (7 samples, 7 procs) | chrome-nogpu 1851/1545/1356 ms tree 231.4–237.8 MB (8 samples, 7 procs)
+ 4 https://code.claude.com/docs/en/hooks                    lp 10428/1838/1940 ms 146.3/146.8/146.7 MB | chrome 2531/2183/2925 ms tree 613.6–653.1 MB (11 samples, 7 procs) | chrome-nogpu 2360/2722/2237 ms tree 408.4–456.5 MB (8 samples, 7 procs)
+ 5 https://code.claude.com/docs/en/best-practices           lp 1287/1368/1274 ms 54.2/54.2/53.2 MB | chrome 2116/1968/1865 ms tree 434.4–442.3 MB (8 samples, 7 procs) | chrome-nogpu 1604/1967/1818 ms tree 230.3–240.3 MB (8 samples, 7 procs)
+ 6 https://platform.claude.com/docs/en/build-with-claude/vi lp 2161/2064/1913 ms 46.8/46.6/47.4 MB | chrome 3422/4552/3532 ms tree 517.1–539.2 MB (14 samples, 7 procs) | chrome-nogpu 3227/3426/3151 ms tree 308.5–323.9 MB (15 samples, 7 procs)
+ 7 https://dev.meta.ai/docs/computer-use                    lp 10082/10104/10110 ms 77.8/84.2/80.7 MB | chrome 2560/2447/2773 ms tree 562.8–571.5 MB (10 samples, 8 procs) | chrome-nogpu 2371/2504/2232 ms tree 384.9–401.2 MB (10 samples, 6 procs)
+ 8 https://dev.meta.ai/docs/models                          lp 10064/10069/10044 ms 79.7/82/77.9 MB | chrome 2838/3157/3101 ms tree 555.4–563.3 MB (11 samples, 8 procs) | chrome-nogpu 3106/2971/3100 ms tree 379.3–394.9 MB (11 samples, 8 procs)
+ 9 https://docs.stripe.com/agentic-commerce/testing         lp 107/67/82 ms 10.6/10.6/10.6 MB | chrome 1077/660/730 ms tree 325.4–337.8 MB (2 samples, 7 procs) | chrome-nogpu 759/713/878 ms tree 141.1–151.9 MB (3 samples, 7 procs)
+10 https://herdr.dev/docs/agents/                           lp 1351/1361/1321 ms 12.7/12.8/13.1 MB | chrome 1589/1601/2083 ms tree 391.4–393 MB (6 samples, 7 procs) | chrome-nogpu 1719/1519/1566 ms tree 182.8–197 MB (7 samples, 7 procs)
+11 https://iterm2.com/documentation-session-status.html     lp 869/795/1048 ms 12.1/12/11.9 MB | chrome 1314/1632/1319 ms tree 356.1–360.1 MB (7 samples, 7 procs) | chrome-nogpu 1854/1568/1414 ms tree 154.6–159.7 MB (6 samples, 7 procs)
+12 https://modal.com/docs/guide/webhooks                    lp 2832/1517/2260 ms 66.5/65.2/66.2 MB | chrome 3459/2652/3332 ms tree 464.1–476.2 MB (17 samples, 7 procs) | chrome-nogpu 3874/3716/3434 ms tree 269.3–284.3 MB (16 samples, 7 procs)
+13 https://docs.baseten.co/development/model-apis/overview  lp 2786/3408/2607 ms 80.5/81/81 MB | chrome 4556/3810/3999 ms tree 464.9–472.8 MB (17 samples, 7 procs) | chrome-nogpu 3993/3875/3983 ms tree 253.7–264.7 MB (17 samples, 7 procs)
+14 https://docs.unity3d.com/ScriptReference/AudioRenderer.h lp 4455/4224/3589 ms 175.6/172.8/172.4 MB | chrome 3543/4425/3682 ms tree 590.5–599.3 MB (15 samples, 6 procs) | chrome-nogpu 4436/3854/3566 ms tree 375.6–415.2 MB (19 samples, 7 procs)
+15 https://m3.material.io/components/progress-indicators/gu lp 5609/4062/4485 ms 65.9/66.2/65.8 MB | chrome 5296/6890/5966 ms tree 426.8–545.6 MB (27 samples, 9 procs) | chrome-nogpu 5783/4489/8047 ms tree 282.5–294.8 MB (26 samples, 9 procs)
+16 https://developers.google.com/assistant/interactivecanva lp 5684/4993/5510 ms 63.2/63.6/65.3 MB | chrome 3805/3672/3136 ms tree 488.7–510.2 MB (11 samples, 7 procs) | chrome-nogpu 3144/3494/2831 ms tree 265.3–297.6 MB (16 samples, 7 procs)
+17 https://lightpanda.io/blog/posts/migrating-our-dom-to-zi lp 1796/1071/1050 ms 25.1/25.3/25 MB | chrome 1707/1987/1549 ms tree 436.7–446 MB (6 samples, 7 procs) | chrome-nogpu 1514/1549/1495 ms tree 204.9–231.4 MB (8 samples, 7 procs)
+18 https://iterm2.com/claude-code-integration.html          lp 1531/917/1060 ms 12.1/12/12.1 MB | chrome 2235/2168/2222 ms tree 358.9–367.8 MB (10 samples, 8 procs) | chrome-nogpu 2126/2511/2198 ms tree 162.2–169 MB (10 samples, 7 procs)
+19 https://docs.stripe.com/agentic-commerce/concepts/shared lp 3519/2097/2034 ms 19.5/19.5/20.5 MB | chrome 5117/7039/3309 ms tree 698.4–715.1 MB (16 samples, 9 procs) | chrome-nogpu 3465/3906/2674 ms tree 507–516.4 MB (18 samples, 11 procs)
+20 https://genai.owasp.org/resource/owasp-top-10-for-agenti lp 6579/6509/6698 ms 51.9/49/46.6 MB | chrome 6435/6407/6857 ms tree 584.5–626.4 MB (28 samples, 7 procs) | chrome-nogpu 6217/6257/7933 ms tree 305.9–316.5 MB (28 samples, 7 procs)
+21 https://www.promptfoo.dev/docs/red-team/owasp-agentic-ai lp 3557/2360/2156 ms 63.2/66.7/63.1 MB | chrome 15707/45232/4095 ms tree 456.6–463.6 MB (15 samples, 8 procs) | chrome-nogpu 45894/10952/9449 ms tree 244.1–251.5 MB (16 samples, 8 procs)
+22 https://news.ycombinator.com/item?id=49468507            lp 926/709/728 ms 10.6/10.6/10.6 MB | chrome 1433/1285/1276 ms tree 346–348 MB (6 samples, 7 procs) | chrome-nogpu 1339/1191/1294 ms tree 147–150.9 MB (6 samples, 7 procs)
+23 https://github.com/lightpanda-io/browser/issues/4284     lp 3179/1329/1248 ms 104.8/104.7/104.7 MB | chrome 2040/2618/2623 ms tree 502.3–548.8 MB (8 samples, 7 procs) | chrome-nogpu 2643/1963/2517 ms tree 292.4–343.2 MB (8 samples, 7 procs)
+24 https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-8 lp 2682/2539/2590 ms 50.8/51.5/52.5 MB | chrome 1514/1635/1523 ms tree 468–485.9 MB (6 samples, 8 procs) | chrome-nogpu 1486/1572/1576 ms tree 271.4–286.9 MB (7 samples, 8 procs)
+25 https://arxiv.org/abs/2609.11757                         lp 117/69/89 ms 10.6/10.6/10.6 MB | chrome 893/974/844 ms tree 368.2–370.7 MB (3 samples, 7 procs) | chrome-nogpu 963/939/925 ms tree 180.4–186.2 MB (4 samples, 7 procs)
+26 https://kenney.nl/assets/interface-sounds                lp 1045/763/753 ms 10.6/10.6/10.6 MB | chrome 3113/3227/3076 ms tree 372.9–376.7 MB (14 samples, 7 procs) | chrome-nogpu 2749/3462/3355 ms tree 172.5–179.5 MB (17 samples, 7 procs)
+parallel 4 lightpanda: 20861 ms (memory pass 20486 ms), peak 369.3–399.6 MB
+parallel 4 chrome: 24713 ms (memory pass 25161 ms), peak 1919–2105.1 MB
+parallel 4 chrome-nogpu: 21992 ms (memory pass 22939 ms), peak 1351.3–1398.7 MB
+parallel 8 lightpanda: 11143 ms (memory pass 10894 ms), peak 553.7–554.8 MB
+parallel 8 chrome: 16374 ms (memory pass 17362 ms), peak 2934.9–3333.8 MB
+parallel 8 chrome-nogpu: 18766 ms (memory pass 17054 ms), peak 1765.5–2029.5 MB
+wrote results/run-tuned.json

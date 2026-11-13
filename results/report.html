@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lightpanda vs Chrome</title>
+<style>
+:root {
+  color-scheme: light;
+  --plane: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,.10);
+  --lp: #2a78d6; --ch: #eb6834; --ng: #1baf7a;
+  --k-gpu: #e34948; --k-ren: #6250d6; --k-main: #eda100; --k-rest: #e87ba4;
+  --n-page: #008300; --n-other: #6250d6; --n-own: #e34948;
+  --startup: #c3c2b7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --plane: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10);
+    --lp: #3987e5; --ch: #d95926; --ng: #199e70;
+    --k-gpu: #e66767; --k-ren: #9085e9; --k-main: #c98500; --k-rest: #d55181;
+    --n-page: #008300; --n-other: #9085e9; --n-own: #e66767;
+    --startup: #52514e;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --plane: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10);
+  --lp: #3987e5; --ch: #d95926; --ng: #199e70;
+  --k-gpu: #e66767; --k-ren: #9085e9; --k-main: #c98500; --k-rest: #d55181;
+  --n-page: #008300; --n-other: #9085e9; --n-own: #e66767;
+  --startup: #52514e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--plane); color: var(--ink); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; display: grid; gap: 28px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0; letter-spacing: -.01em; }
+h2 { font-size: 19px; margin: 0; }
+p { margin: 0; }
+.lede { font-size: 17px; color: var(--ink-2); max-width: 70ch; margin-top: 8px; }
+.meta { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.card { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); padding: 20px; display: grid; gap: 14px; min-width: 0; }
+.sub { color: var(--ink-2); font-size: 14px; max-width: 75ch; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); padding: 14px 16px; display: grid; gap: 2px; align-content: start; }
+.tile .label { font-size: 13px; color: var(--ink-2); }
+.tile .value { font-size: 30px; font-weight: 600; line-height: 1.2; }
+.tile .note { font-size: 13px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.legend i.dot { border-radius: 50%; }
+.legend i.line { height: 2px; width: 16px; border-radius: 1px; }
+/* horizontal stacked bars */
+.hbars { display: grid; gap: 12px; }
+.hrow { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: center; }
+.hrow .name { font-size: 14px; color: var(--ink); }
+.htrack { display: flex; align-items: center; gap: 8px; min-width: 0; padding-right: 0; }
+.hbar { display: flex; gap: 2px; height: 20px; border-radius: 0 4px 4px 0; overflow: hidden; flex: none; }
+.hbar > b { display: block; height: 100%; min-width: 2px; cursor: default; }
+.hbar > b:hover, .hbar > b:focus-visible { filter: brightness(1.15); outline: none; }
+.hval { font-size: 13px; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.axis { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; font-size: 12px; color: var(--muted); }
+.ticks { position: relative; height: 16px; border-top: 1px solid var(--axis); font-size: 12px; color: var(--muted); }
+.ticks span { position: absolute; top: 2px; transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ticks span:first-child { transform: none; }
+/* dot strip, one row per page */
+.strip { display: grid; gap: 0; }
+.srow { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 26px; }
+.srow + .srow { border-top: 1px solid var(--grid); }
+.srow .name { font-size: 12.5px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.strack { position: relative; height: 26px; }
+.strack .dot { position: absolute; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; display: grid; place-items: center; cursor: default; }
+.strack .dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--surface); }
+.strack .dot:hover::after, .strack .dot:focus-visible::after { transform: scale(1.35); }
+.strack .dot:focus-visible { outline: none; }
+.strack .gone { position: absolute; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--muted); white-space: nowrap; }
+/* line chart */
+.lc-wrap { padding: 12px 24px 26px 56px; }
+.lc .peak { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--surface); pointer-events: none; }
+.ticks span:last-child { transform: translateX(-100%); }
+.lc { position: relative; height: 260px; }
+.lc svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lc .yl { position: absolute; left: -56px; width: 48px; text-align: right; font-size: 12px; color: var(--muted); transform: translateY(-50%); font-variant-numeric: tabular-nums; }
+.lc .xl { position: absolute; bottom: -20px; font-size: 12px; color: var(--muted); transform: translateX(-50%); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lc .xl.last { transform: translateX(-100%); }
+.lc .end { position: absolute; font-size: 12.5px; color: var(--ink); white-space: nowrap; transform: translate(8px, -50%); }
+.lc .cross { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--axis); display: none; pointer-events: none; }
+/* tooltip */
+#tip { position: fixed; z-index: 10; pointer-events: none; background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--ring), 0 6px 20px rgba(0,0,0,.18); border-radius: 8px; padding: 8px 10px; font-size: 13px; display: none; max-width: 320px; }
+#tip .v { font-weight: 600; font-size: 14px; }
+#tip .k { color: var(--ink-2); }
+#tip .row { display: flex; gap: 8px; align-items: center; }
+#tip .row i { width: 12px; height: 2px; display: inline-block; flex: none; }
+/* tables */
+details > summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
+.tbl { overflow-x: auto; margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--ink-2); font-weight: 500; }
+ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 14px; }
+.cmd { font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--plane); border-radius: 8px; padding: 10px 12px; overflow-wrap: anywhere; }
+.formula { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 8px 16px; font-size: 14px; }
+.formula b { font-weight: 600; }
+@media (max-width: 640px) {
+  .hrow, .axis { grid-template-columns: 96px minmax(0, 1fr); }
+  .srow { grid-template-columns: 120px minmax(0, 1fr); }
+  .formula { grid-template-columns: minmax(0, 1fr); }
+  .lc-wrap { padding-right: 16px; }
+}
+</style>
+</head>
+<body>
+<main id="root">
+  <header>
+    <h1>Lightpanda vs headless Chrome</h1>
+    <p class="lede" id="lede"></p>
+    <p class="meta" id="meta"></p>
+  </header>
+  <section class="tiles" id="tiles" aria-label="Headline numbers"></section>
+
+  <section class="card" id="c-mem">
+    <h2>Where the memory goes</h2>
+    <p class="sub">Each process's memory at the moment the whole browser peaked, summed by kind. Mean per page.</p>
+  </section>
+
+  <section class="card" id="c-mem-pages">
+    <h2>Memory, every page</h2>
+    <p class="sub">Peak memory of the whole browser for each page. Lightpanda's is exact; Chrome's is sampled and may be a little low.</p>
+  </section>
+
+  <section class="card" id="c-time">
+    <h2>Where the time goes</h2>
+    <p class="sub">Median time for one page, split into starting the browser (opening an empty page) and the page itself.</p>
+  </section>
+
+  <section class="card" id="c-time-pages">
+    <h2>Time, every page</h2>
+    <p class="sub">Median of 3 runs. Every run starts a fresh browser.</p>
+  </section>
+
+  <section class="card" id="c-net">
+    <h2>What each browser downloaded</h2>
+    <p class="sub">Mean per page, through a counting proxy. "Browser's own" is what the same setup downloads while it only opens an empty page.</p>
+  </section>
+
+  <section class="card" id="c-par">
+    <h2>All pages, 8 at a time: memory over time</h2>
+    <p class="sub">Whole-browser memory while 8 workers read all the pages. Each worker starts a fresh browser per page.</p>
+  </section>
+
+  <section class="card" id="c-wrong">
+    <h2>What went wrong</h2>
+  </section>
+
+  <section class="card" id="c-method">
+    <h2>How it was measured</h2>
+  </section>
+</main>
+<div id="tip" role="tooltip"></div>
+<script>
+const DATA = {"versions":{"lightpanda":"1.0.3","chrome":"Google Chrome 157.0.8103.78"},"pages":26,"live":25,"dead":["docs.stripe.com/agentic-commerce/testing"],"both":22,"runs":3,"sampleMs":100,"H":{"lightpanda":{"mb":54.2,"ms":2097,"startup":24,"gotPages":23,"procs":1},"chrome":{"mb":464.1,"ms":2531,"startup":598,"gotPages":24,"procs":7},"chrome-nogpu":{"mb":265.3,"ms":2360,"startup":538,"gotPages":24,"procs":7}},"RATIO":{"chrome":{"med":7.808318264014467,"min":3.4172453703703702,"max":35.815384615384616},"chrome-nogpu":{"med":4.75909661229611,"min":2.173611111111111,"max":26}},"lpFaster":14,"gpuSaved":{"min":144,"max":279,"med":200},"gpuShare":{"min":31,"max":63,"med":51},"kindMeans":{"lightpanda":{"whole":59.6,"gpu":0,"renderer":0,"main":0,"rest":0},"chrome":{"whole":0,"gpu":239.3,"renderer":148.1,"main":70.2,"rest":21.4},"chrome-nogpu":{"whole":0,"gpu":20,"renderer":153.5,"main":72.1,"rest":22.1}},"NET":{"lightpanda":{"page":446.6,"other":440.3,"own":0,"connections":4,"robots":3.3},"chrome":{"page":1909.6,"other":2673.3,"own":83.3,"connections":25.2,"robots":null},"chrome-bare":{"page":1912.5,"other":2677.4,"own":2928.4,"connections":38.9,"robots":null}},"ownBlank":{"lightpanda":0,"chrome":53,"chrome-bare":2913.3},"PAR":[{"engine":"lightpanda","workers":4,"s":20.9,"mb":369,"sumMB":400,"timeline":[{"t":131,"mb":38.2,"procs":4},{"t":291,"mb":59.7,"procs":4},{"t":457,"mb":100.5,"procs":4},{"t":629,"mb":170.1,"procs":4},{"t":791,"mb":173.9,"procs":4},{"t":951,"mb":181.5,"procs":4},{"t":1111,"mb":183.2,"procs":4},{"t":1271,"mb":211.3,"procs":4},{"t":1434,"mb":212.7,"procs":4},{"t":1596,"mb":212.8,"procs":4},{"t":1759,"mb":213.7,"procs":4},{"t":1922,"mb":99,"procs":4},{"t":2084,"mb":184.5,"procs":4},{"t":2246,"mb":222.5,"procs":4},{"t":2406,"mb":229.5,"procs":4},{"t":2565,"mb":229.8,"procs":4},{"t":2733,"mb":229.8,"procs":4},{"t":2893,"mb":190.2,"procs":4},{"t":3060,"mb":134.8,"procs":4},{"t":3219,"mb":98.7,"procs":4},{"t":3378,"mb":38.3,"procs":4},{"t":3539,"mb":38,"procs":4},{"t":3706,"mb":52.6,"procs":4},{"t":3875,"mb":75.7,"procs":4},{"t":4038,"mb":80.9,"procs":4},{"t":4201,"mb":101.8,"procs":4},{"t":4366,"mb":137.2,"procs":4},{"t":4542,"mb":177.8,"procs":4},{"t":4711,"mb":201.3,"procs":4},{"t":4874,"mb":166.7,"procs":4},{"t":5033,"mb":171,"procs":4},{"t":5197,"mb":171.6,"procs":4},{"t":5355,"mb":172,"procs":4},{"t":5513,"mb":173.1,"procs":4},{"t":5674,"mb":173.6,"procs":4},{"t":5841,"mb":164,"procs":4},{"t":6001,"mb":174,"procs":4},{"t":6160,"mb":174.2,"procs":4},{"t":6322,"mb":176.4,"procs":4},{"t":6481,"mb":178.4,"procs":4},{"t":6641,"mb":178.6,"procs":4},{"t":6803,"mb":178.8,"procs":4},{"t":6961,"mb":198.9,"procs":4},{"t":7124,"mb":250.6,"procs":4},{"t":7285,"mb":283.5,"procs":4},{"t":7451,"mb":291.4,"procs":4},{"t":7614,"mb":302.3,"procs":4},{"t":7777,"mb":302.9,"procs":4},{"t":7942,"mb":303.9,"procs":4},{"t":8105,"mb":290.3,"procs":4},{"t":8263,"mb":273.8,"procs":4},{"t":8429,"mb":274,"procs":4},{"t":8593,"mb":274,"procs":4},{"t":8755,"mb":202.9,"procs":4},{"t":8916,"mb":147.2,"procs":4},{"t":9076,"mb":147.7,"procs":4},{"t":9235,"mb":148.3,"procs":4},{"t":9397,"mb":148.7,"procs":4},{"t":9558,"mb":151.2,"procs":4},{"t":9718,"mb":170.9,"procs":4},{"t":9882,"mb":178.5,"procs":4},{"t":10041,"mb":178.9,"procs":4},{"t":10201,"mb":184,"procs":4},{"t":10367,"mb":189.7,"procs":4},{"t":10525,"mb":197.6,"procs":4},{"t":10684,"mb":202.6,"procs":4},{"t":10842,"mb":203.8,"procs":4},{"t":11001,"mb":211.9,"procs":4},{"t":11163,"mb":223.8,"procs":4},{"t":11325,"mb":257,"procs":4},{"t":11486,"mb":271.1,"procs":4},{"t":11651,"mb":305.6,"procs":4},{"t":11830,"mb":358,"procs":4},{"t":12010,"mb":361.5,"procs":4},{"t":12170,"mb":363.5,"procs":4},{"t":12329,"mb":368.8,"procs":4},{"t":12488,"mb":369.2,"procs":4},{"t":12648,"mb":369.3,"procs":4},{"t":12808,"mb":311.3,"procs":4},{"t":12970,"mb":311.4,"procs":4},{"t":13131,"mb":88.2,"procs":4},{"t":13289,"mb":56,"procs":4},{"t":13457,"mb":56.1,"procs":4},{"t":13614,"mb":56.3,"procs":4},{"t":13775,"mb":66,"procs":4},{"t":13936,"mb":69.8,"procs":4},{"t":14097,"mb":72.5,"procs":4},{"t":14260,"mb":92.5,"procs":4},{"t":14424,"mb":95.6,"procs":4},{"t":14585,"mb":81.8,"procs":3},{"t":14758,"mb":92.6,"procs":4},{"t":14922,"mb":101.4,"procs":4},{"t":15086,"mb":129,"procs":4},{"t":15251,"mb":145.1,"procs":4},{"t":15416,"mb":157.2,"procs":4},{"t":15581,"mb":210.1,"procs":4},{"t":15744,"mb":232,"procs":4},{"t":15912,"mb":255.7,"procs":4},{"t":16075,"mb":265.6,"procs":4},{"t":16237,"mb":267.1,"procs":4},{"t":16409,"mb":267.1,"procs":4},{"t":16571,"mb":205.4,"procs":3},{"t":16732,"mb":215.2,"procs":4},{"t":16896,"mb":215.2,"procs":4},{"t":17058,"mb":215.4,"procs":4},{"t":17219,"mb":124.2,"procs":4},{"t":17382,"mb":142.1,"procs":4},{"t":17544,"mb":163.2,"procs":4},{"t":17711,"mb":100.8,"procs":3},{"t":17874,"mb":100.8,"procs":3},{"t":18035,"mb":91.5,"procs":2},{"t":18194,"mb":91.5,"procs":2},{"t":18354,"mb":91.5,"procs":2},{"t":18512,"mb":91.5,"procs":2},{"t":18669,"mb":91.5,"procs":2},{"t":18830,"mb":100.1,"procs":2},{"t":18987,"mb":100.1,"procs":2},{"t":19147,"mb":95.8,"procs":2},{"t":19297,"mb":44.6,"procs":1},{"t":19448,"mb":44.6,"procs":1},{"t":19599,"mb":44.6,"procs":1},{"t":19750,"mb":44.6,"procs":1},{"t":19905,"mb":45,"procs":1},{"t":20056,"mb":45,"procs":1},{"t":20204,"mb":45,"procs":1},{"t":20358,"mb":45,"procs":1}]},{"engine":"chrome","workers":4,"s":24.7,"mb":1919,"sumMB":2105,"timeline":[{"t":163,"mb":84.2,"procs":4},{"t":976,"mb":612.7,"procs":20},{"t":1578,"mb":1390,"procs":28},{"t":2168,"mb":1752.2,"procs":28},{"t":2602,"mb":1063.6,"procs":21},{"t":3264,"mb":1260.4,"procs":26},{"t":4000,"mb":875.6,"procs":17},{"t":4540,"mb":1500.5,"procs":28},{"t":5087,"mb":1435.5,"procs":28},{"t":5836,"mb":1578.5,"procs":25},{"t":6468,"mb":1552.5,"procs":30},{"t":7062,"mb":562,"procs":18},{"t":7512,"mb":674.1,"procs":15},{"t":8078,"mb":1267.6,"procs":26},{"t":8566,"mb":1359.6,"procs":28},{"t":9553,"mb":987,"procs":27},{"t":10106,"mb":1553.2,"procs":28},{"t":10615,"mb":1571.4,"procs":28},{"t":11190,"mb":1554.7,"procs":28},{"t":11888,"mb":1255.5,"procs":26},{"t":12459,"mb":1456.8,"procs":25},{"t":13197,"mb":1791.8,"procs":29},{"t":13814,"mb":1919,"procs":29},{"t":14434,"mb":898.9,"procs":25},{"t":15043,"mb":912.1,"procs":27},{"t":15894,"mb":1188.5,"procs":28},{"t":16558,"mb":856.2,"procs":23},{"t":17322,"mb":1388.1,"procs":21},{"t":18121,"mb":1873.1,"procs":30},{"t":18666,"mb":1863.9,"procs":30},{"t":19383,"mb":1564.3,"procs":29},{"t":20031,"mb":1100.9,"procs":23},{"t":20919,"mb":1397.1,"procs":29},{"t":21550,"mb":1479.8,"procs":26},{"t":22144,"mb":1277.7,"procs":22},{"t":22455,"mb":670.8,"procs":14},{"t":22783,"mb":671,"procs":14},{"t":23099,"mb":671.1,"procs":14},{"t":23415,"mb":657,"procs":14},{"t":23743,"mb":658.3,"procs":14},{"t":24066,"mb":692.2,"procs":14},{"t":24303,"mb":373.3,"procs":7},{"t":24548,"mb":375.3,"procs":7},{"t":24811,"mb":375.7,"procs":7},{"t":25059,"mb":375.8,"procs":7}]},{"engine":"chrome-nogpu","workers":4,"s":22,"mb":1351,"sumMB":1399,"timeline":[{"t":175,"mb":84.4,"procs":4},{"t":899,"mb":358.7,"procs":18},{"t":1568,"mb":685,"procs":28},{"t":2252,"mb":906.5,"procs":28},{"t":2826,"mb":629.4,"procs":20},{"t":3359,"mb":429.2,"procs":23},{"t":4002,"mb":673.1,"procs":26},{"t":4580,"mb":688,"procs":28},{"t":5232,"mb":1033.7,"procs":26},{"t":5882,"mb":1024,"procs":30},{"t":6444,"mb":625.7,"procs":24},{"t":6993,"mb":496.4,"procs":24},{"t":7524,"mb":509.8,"procs":22},{"t":7966,"mb":277.8,"procs":21},{"t":8620,"mb":620.4,"procs":26},{"t":9136,"mb":785,"procs":28},{"t":9649,"mb":823.6,"procs":28},{"t":10350,"mb":650.8,"procs":22},{"t":10848,"mb":933.2,"procs":28},{"t":11438,"mb":1009.2,"procs":29},{"t":11982,"mb":1064,"procs":29},{"t":12526,"mb":620.4,"procs":22},{"t":13098,"mb":767.1,"procs":27},{"t":13722,"mb":903.1,"procs":29},{"t":14267,"mb":456.7,"procs":19},{"t":14839,"mb":453,"procs":22},{"t":15371,"mb":583.3,"procs":22},{"t":15931,"mb":787.5,"procs":28},{"t":16602,"mb":987,"procs":28},{"t":17310,"mb":1050.6,"procs":27},{"t":17877,"mb":1343.6,"procs":32},{"t":18441,"mb":1351.3,"procs":32},{"t":19150,"mb":1102.3,"procs":32},{"t":19726,"mb":509.1,"procs":17},{"t":20297,"mb":817.7,"procs":26},{"t":20693,"mb":559.4,"procs":23},{"t":21013,"mb":211.1,"procs":14},{"t":21257,"mb":142.1,"procs":7},{"t":21499,"mb":143,"procs":7},{"t":21755,"mb":157.3,"procs":7},{"t":21995,"mb":165.8,"procs":7},{"t":22246,"mb":171.1,"procs":7},{"t":22488,"mb":171.8,"procs":7},{"t":22736,"mb":172.4,"procs":7},{"t":22917,"mb":6.4,"procs":7}]},{"engine":"lightpanda","workers":8,"s":11.1,"mb":554,"sumMB":555,"timeline":[{"t":137,"mb":77.6,"procs":8},{"t":313,"mb":139.6,"procs":8},{"t":489,"mb":208.8,"procs":8},{"t":665,"mb":257.3,"procs":8},{"t":845,"mb":286.2,"procs":8},{"t":1031,"mb":373.4,"procs":8},{"t":1207,"mb":412.1,"procs":8},{"t":1410,"mb":418.9,"procs":8},{"t":1595,"mb":439.4,"procs":8},{"t":1777,"mb":510.4,"procs":8},{"t":1961,"mb":317.5,"procs":8},{"t":2135,"mb":277.6,"procs":8},{"t":2316,"mb":279.1,"procs":8},{"t":2496,"mb":209,"procs":8},{"t":2674,"mb":214.5,"procs":8},{"t":2854,"mb":228.3,"procs":8},{"t":3034,"mb":280.7,"procs":8},{"t":3215,"mb":292.1,"procs":8},{"t":3404,"mb":332.8,"procs":8},{"t":3598,"mb":362.1,"procs":8},{"t":3786,"mb":401.9,"procs":8},{"t":3967,"mb":457.4,"procs":8},{"t":4149,"mb":472.3,"procs":8},{"t":4333,"mb":553.7,"procs":8},{"t":4529,"mb":505.9,"procs":8},{"t":4706,"mb":465.5,"procs":8},{"t":4889,"mb":496.3,"procs":8},{"t":5060,"mb":498.9,"procs":8},{"t":5234,"mb":477.1,"procs":8},{"t":5410,"mb":487.7,"procs":8},{"t":5594,"mb":488.3,"procs":8},{"t":5766,"mb":332.9,"procs":8},{"t":5940,"mb":334.6,"procs":8},{"t":6117,"mb":264.8,"procs":7},{"t":6291,"mb":313.5,"procs":8},{"t":6470,"mb":347.6,"procs":8},{"t":6647,"mb":389.9,"procs":8},{"t":6821,"mb":439.8,"procs":8},{"t":6998,"mb":461.2,"procs":8},{"t":7176,"mb":399.3,"procs":7},{"t":7346,"mb":389.8,"procs":6},{"t":7509,"mb":285.9,"procs":5},{"t":7671,"mb":223.8,"procs":4},{"t":7835,"mb":223.8,"procs":4},{"t":7997,"mb":224.1,"procs":4},{"t":8157,"mb":224.3,"procs":4},{"t":8316,"mb":224.7,"procs":4},{"t":8479,"mb":225.1,"procs":4},{"t":8638,"mb":173.1,"procs":4},{"t":8796,"mb":173.2,"procs":3},{"t":8958,"mb":173.2,"procs":3},{"t":9122,"mb":173.4,"procs":3},{"t":9281,"mb":182,"procs":3},{"t":9438,"mb":182.1,"procs":3},{"t":9605,"mb":182.2,"procs":3},{"t":9763,"mb":178.3,"procs":3},{"t":9921,"mb":178.5,"procs":3},{"t":10076,"mb":45.4,"procs":3},{"t":10227,"mb":44.9,"procs":1},{"t":10377,"mb":45.3,"procs":1},{"t":10528,"mb":45.3,"procs":1},{"t":10678,"mb":45.3,"procs":1},{"t":10828,"mb":45.3,"procs":1}]},{"engine":"chrome","workers":8,"s":16.4,"mb":2935,"sumMB":3334,"timeline":[{"t":230,"mb":164.6,"procs":8},{"t":1424,"mb":804,"procs":22},{"t":3505,"mb":2594.7,"procs":48},{"t":4830,"mb":2518.8,"procs":57},{"t":5753,"mb":1071.3,"procs":29},{"t":6776,"mb":1968.4,"procs":45},{"t":8279,"mb":1383.6,"procs":27},{"t":9775,"mb":2934.9,"procs":50},{"t":11368,"mb":2129.5,"procs":52},{"t":12415,"mb":2547.5,"procs":48},{"t":13846,"mb":2187.5,"procs":52},{"t":15088,"mb":2618.9,"procs":54},{"t":15502,"mb":1229.3,"procs":21},{"t":15941,"mb":1230.8,"procs":21},{"t":16279,"mb":740.4,"procs":14},{"t":16602,"mb":743.3,"procs":14},{"t":16925,"mb":760.8,"procs":14},{"t":17163,"mb":376.8,"procs":7},{"t":17338,"mb":4.8,"procs":7}]},{"engine":"chrome-nogpu","workers":8,"s":18.8,"mb":1766,"sumMB":2030,"timeline":[{"t":582,"mb":208.3,"procs":8},{"t":2044,"mb":822.1,"procs":54},{"t":4063,"mb":1765.5,"procs":56},{"t":5159,"mb":1044.7,"procs":54},{"t":6023,"mb":616.2,"procs":34},{"t":6747,"mb":716.4,"procs":40},{"t":8176,"mb":1251.1,"procs":38},{"t":9418,"mb":1506.5,"procs":50},{"t":10683,"mb":1127.4,"procs":39},{"t":12169,"mb":1371.3,"procs":50},{"t":13132,"mb":1295.2,"procs":55},{"t":13958,"mb":1038.9,"procs":40},{"t":14575,"mb":835.3,"procs":43},{"t":15036,"mb":675.9,"procs":23},{"t":15372,"mb":436.8,"procs":14},{"t":15686,"mb":446.4,"procs":14},{"t":16016,"mb":464.2,"procs":14},{"t":16368,"mb":353.3,"procs":14},{"t":16608,"mb":173.5,"procs":7},{"t":16854,"mb":173.4,"procs":7},{"t":17033,"mb":9.4,"procs":7}]}],"md":{"html":316070,"md":15942,"pct":8},"problems":{"default":["developer.apple.com/design/human-interface-guidelines/materi: Lightpanda got it 0 of 3 times; Chrome got it 1 of 3 times; Chrome, GPU off got it 1 of 3 times","developer.apple.com/documentation/activitykit/displaying-liv: Lightpanda got it 0 of 3 times; Chrome got it 2 of 3 times","developer.apple.com/documentation/virtualization/running-mac: Lightpanda got it 1 of 3 times; Chrome got it 1 of 3 times; Chrome, GPU off got it 1 of 3 times","herdr.dev/docs/agents: Lightpanda waited to its 5 s cap","iterm2.com/documentation-session-status.html: Lightpanda waited to its 5 s cap","m3.material.io/components/progress-indicators/guidelines: Lightpanda got it 0 of 3 times; Chrome got it 0 of 3 times; Chrome, GPU off got it 0 of 3 times","iterm2.com/claude-code-integration.html: Lightpanda waited to its 5 s cap","promptfoo.dev/docs/red-team/owasp-agentic-ai: Lightpanda waited to its 5 s cap","arxiv.org/abs/2609.11757: Lightpanda refused by robots.txt","kenney.nl/assets/interface-sounds: Lightpanda refused by robots.txt"],"tuned":["dev.meta.ai/docs/computer-use: Lightpanda waited to its 10 s cap","dev.meta.ai/docs/models: Lightpanda waited to its 10 s cap","promptfoo.dev/docs/red-team/owasp-agentic-ai: Chrome went past the 30 s limit 1 of 3 times; Chrome, GPU off went past the 30 s limit 1 of 3 times","arxiv.org/abs/2609.11757: Lightpanda refused by robots.txt","kenney.nl/assets/interface-sounds: Lightpanda refused by robots.txt"]},"perPage":[{"page":"developer.apple.com/design/human-interface-guidelines/materi","url":"https://developer.apple.com/design/human-interface-guidelines/materials","both":true,"lightpanda":{"ms":2253,"mb":49.6,"text":18144,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":2453,"mb":438.7,"text":17494,"got":"3/3","robots":false,"procs":7},"chrome-nogpu":{"ms":2007,"mb":264.1,"text":17494,"got":"3/3","robots":false,"procs":7}},{"page":"developer.apple.com/documentation/activitykit/displaying-liv","url":"https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities","both":true,"lightpanda":{"ms":1859,"mb":55.3,"text":43058,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":1574,"mb":431.8,"text":43107,"got":"3/3","robots":false,"procs":7},"chrome-nogpu":{"ms":1836,"mb":239.7,"text":43107,"got":"3/3","robots":false,"procs":7}},{"page":"developer.apple.com/documentation/virtualization/running-mac","url":"https://developer.apple.com/documentation/virtualization/running-macos-in-a-virtual-machine-on-apple-silicon","both":true,"lightpanda":{"ms":2257,"mb":80.5,"text":46140,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":1563,"mb":431.1,"text":43611,"got":"3/3","robots":false,"procs":7},"chrome-nogpu":{"ms":1545,"mb":231.4,"text":43611,"got":"3/3","robots":false,"procs":7}},{"page":"code.claude.com/docs/en/hooks","url":"https://code.claude.com/docs/en/hooks","both":true,"lightpanda":{"ms":1940,"mb":146.7,"text":1312589,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":2531,"mb":613.6,"text":1312520,"got":"3/3","robots":false,"procs":7},"chrome-nogpu":{"ms":2360,"mb":408.4,"text":1312520,"got":"3/3","robots":false,"procs":7}},{"page":"code.claude.com/docs/en/best-practices","url":"https://code.claude.com/docs/en/best-practices","both":true,"lightpanda":{"ms":1287,"mb":54.2,"text":224395,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":1968,"mb":434.4,"text":224326,"got":"3/3","robots":false,"procs":7},"chrome-nogpu":{"ms":1818,"mb":230.3,"text":224326,"got":"3/3","robots":false,"procs":7}},{"page":"platform.claude.com/docs/en/build-with-claude/vision","url":"https://platform.claude.com/docs/en/build-with-claude/vision","both":true,"lightpanda":{"ms":2064,"mb":46.8,"text":19274,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":3532,"mb":517.1,"text":19288,"got":"3/3","robots":false,"procs":7},"chrome-nogpu":{"ms":3227,"mb":308.5,"text":19288,"got":"3/3","robots":false,"procs":7}},{"page":"dev.meta.ai/docs/computer-use","url":"https://dev.meta.ai/docs/computer-use","both":true,"lightpanda":{"ms":10104,"mb":80.7,"text":16633,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":2560,"mb":562.8,"text":14422,"got":"3/3","robots":false,"procs":8},"chrome-nogpu":{"ms":2371,"mb":384.9,"text":14422,"got":"3/3","robots":false,"procs":6}},{"page":"dev.meta.ai/docs/models","url":"https://dev.meta.ai/docs/models","both":true,"lightpanda":{"ms":10064,"mb":79.7,"text":11034,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":3101,"mb":555.4,"text":9000,"got":"3/3","robots":false,"procs":8},"chrome-nogpu":{"ms":3100,"mb":379.3,"text":9000,"got":"3/3","robots":false,"procs":8}},{"page":"herdr.dev/docs/agents","url":"https://herdr.dev/docs/agents/","both":true,"lightpanda":{"ms":1351,"mb":12.8,"text":11948,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":1601,"mb":391.4,"text":11948,"got":"3/3","robots":false,"procs":7},"chrome-nogpu":{"ms":1566,"mb":182.8,"text":11948,"got":"3/3","robots":false,"procs":7}},{"page":"iterm2.com/documentation-session-status.html","url":"https://iterm2.com/documentation-session-status.html","both":true,"lightpanda":{"ms":869,"mb":12,"text":6174,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":1319,"mb":356.1,"text":6174,"got":"3/3","robots":false,"procs":7},"chrome-nogpu":{"ms":1568,"mb":154.6,"text":6174,"got":"3/3","robots":false,"procs":7}},{"page":"modal.com/docs/guide/webhooks","url":"https://modal.com/docs/guide/webhooks","both":true,"lightpanda":{"ms":2260,"mb":66.2,"text":16597,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":3332,"mb":464.1,"text":16597,"got":"3/3","robots":false,"procs":7},"chrome-nogpu":{"ms":3716,"mb":269.3,"text":16597,"got":"3/3","robots":false,"procs":7}},{"page":"docs.baseten.co/development/model-apis/overview","url":"https://docs.baseten.co/development/model-apis/overview","both":true,"lightpanda":{"ms":2786,"mb":81,"text":180099,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":3999,"mb":464.9,"text":179976,"got":"3/3","robots":false,"procs":7},"chrome-nogpu":{"ms":3983,"mb":253.7,"text":179976,"got":"3/3","robots":false,"procs":7}},{"page":"docs.unity3d.com/ScriptReference/AudioRenderer.html","url":"https://docs.unity3d.com/ScriptReference/AudioRenderer.html","both":true,"lightpanda":{"ms":4224,"mb":172.8,"text":14798,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":3682,"mb":590.5,"text":7451,"got":"3/3","robots":false,"procs":6},"chrome-nogpu":{"ms":3854,"mb":375.6,"text":7451,"got":"3/3","robots":false,"procs":7}},{"page":"m3.material.io/components/progress-indicators/guidelines","url":"https://m3.material.io/components/progress-indicators/guidelines","both":true,"lightpanda":{"ms":4485,"mb":65.9,"text":9236,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":5966,"mb":426.8,"text":8628,"got":"3/3","robots":false,"procs":9},"chrome-nogpu":{"ms":5783,"mb":282.5,"text":8628,"got":"3/3","robots":false,"procs":9}},{"page":"developers.google.com/assistant/interactivecanvas","url":"https://developers.google.com/assistant/interactivecanvas","both":true,"lightpanda":{"ms":5510,"mb":63.6,"text":12060,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":3672,"mb":488.7,"text":11863,"got":"3/3","robots":false,"procs":7},"chrome-nogpu":{"ms":3144,"mb":265.3,"text":11863,"got":"3/3","robots":false,"procs":7}},{"page":"lightpanda.io/blog/posts/migrating-our-dom-to-zig","url":"https://lightpanda.io/blog/posts/migrating-our-dom-to-zig","both":true,"lightpanda":{"ms":1071,"mb":25.1,"text":8341,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":1707,"mb":436.7,"text":8338,"got":"3/3","robots":false,"procs":7},"chrome-nogpu":{"ms":1514,"mb":204.9,"text":8338,"got":"3/3","robots":false,"procs":7}},{"page":"iterm2.com/claude-code-integration.html","url":"https://iterm2.com/claude-code-integration.html","both":true,"lightpanda":{"ms":1060,"mb":12.1,"text":7599,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":2222,"mb":358.9,"text":7599,"got":"3/3","robots":false,"procs":8},"chrome-nogpu":{"ms":2198,"mb":162.2,"text":7599,"got":"3/3","robots":false,"procs":7}},{"page":"docs.stripe.com/agentic-commerce/concepts/shared-payment-tok","url":"https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens","both":true,"lightpanda":{"ms":2097,"mb":19.5,"text":12288,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":5117,"mb":698.4,"text":13018,"got":"3/3","robots":false,"procs":9},"chrome-nogpu":{"ms":3465,"mb":507,"text":13018,"got":"3/3","robots":false,"procs":11}},{"page":"genai.owasp.org/resource/owasp-top-10-for-agentic-applicatio","url":"https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/","both":true,"lightpanda":{"ms":6579,"mb":49,"text":2931,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":6435,"mb":584.5,"text":2928,"got":"3/3","robots":false,"procs":7},"chrome-nogpu":{"ms":6257,"mb":305.9,"text":2928,"got":"3/3","robots":false,"procs":7}},{"page":"promptfoo.dev/docs/red-team/owasp-agentic-ai","url":"https://www.promptfoo.dev/docs/red-team/owasp-agentic-ai/","both":false,"lightpanda":{"ms":2360,"mb":63.2,"text":11420,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":15707,"mb":456.6,"text":11520,"got":"2/3","robots":false,"procs":8},"chrome-nogpu":{"ms":10952,"mb":244.1,"text":11520,"got":"2/3","robots":false,"procs":8}},{"page":"news.ycombinator.com/item?id=49468507","url":"https://news.ycombinator.com/item?id=49468507","both":true,"lightpanda":{"ms":728,"mb":10.6,"text":5343,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":1285,"mb":346,"text":5343,"got":"3/3","robots":false,"procs":7},"chrome-nogpu":{"ms":1294,"mb":147,"text":5343,"got":"3/3","robots":false,"procs":7}},{"page":"github.com/lightpanda-io/browser/issues/4284","url":"https://github.com/lightpanda-io/browser/issues/4284","both":true,"lightpanda":{"ms":1329,"mb":104.7,"text":7821,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":2618,"mb":502.3,"text":7799,"got":"3/3","robots":false,"procs":7},"chrome-nogpu":{"ms":2517,"mb":292.4,"text":7799,"got":"3/3","robots":false,"procs":7}},{"page":"huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M","url":"https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M","both":true,"lightpanda":{"ms":2590,"mb":51.5,"text":20059,"got":"3/3","robots":false,"procs":1},"chrome":{"ms":1523,"mb":468,"text":19738,"got":"3/3","robots":false,"procs":8},"chrome-nogpu":{"ms":1572,"mb":271.4,"text":19738,"got":"3/3","robots":false,"procs":8}},{"page":"arxiv.org/abs/2609.11757","url":"https://arxiv.org/abs/2609.11757","both":false,"lightpanda":{"ms":89,"mb":10.6,"text":39,"got":"0/3","robots":true,"procs":1},"chrome":{"ms":893,"mb":368.2,"text":5397,"got":"3/3","robots":false,"procs":7},"chrome-nogpu":{"ms":939,"mb":180.4,"text":5397,"got":"3/3","robots":false,"procs":7}},{"page":"kenney.nl/assets/interface-sounds","url":"https://kenney.nl/assets/interface-sounds","both":false,"lightpanda":{"ms":763,"mb":10.6,"text":39,"got":"0/3","robots":true,"procs":1},"chrome":{"ms":3113,"mb":372.9,"text":1160,"got":"3/3","robots":false,"procs":7},"chrome-nogpu":{"ms":3355,"mb":172.5,"text":1160,"got":"3/3","robots":false,"procs":7}}],"net":[{"page":"developer.apple.com/design/human-interface-guidelines/materi","lightpanda":{"page":407,"other":0,"own":0,"conn":6},"chrome":{"page":8648.8,"other":0,"own":52.9,"conn":28},"chrome-bare":{"page":8708.1,"other":5.8,"own":2909.7,"conn":42}},{"page":"developer.apple.com/documentation/activitykit/displaying-liv","lightpanda":{"page":393,"other":0,"own":0,"conn":6},"chrome":{"page":2769.4,"other":6,"own":49.6,"conn":23},"chrome-bare":{"page":2772.9,"other":6,"own":2896.4,"conn":36}},{"page":"developer.apple.com/documentation/virtualization/running-mac","lightpanda":{"page":622.7,"other":0,"own":0,"conn":6},"chrome":{"page":1964.8,"other":5.4,"own":50,"conn":25},"chrome-bare":{"page":1954.8,"other":5.3,"own":2909.3,"conn":37}},{"page":"code.claude.com/docs/en/hooks","lightpanda":{"page":841.4,"other":0,"own":0,"conn":2},"chrome":{"page":952,"other":401.2,"own":50.6,"conn":25},"chrome-bare":{"page":945.8,"other":415.9,"own":2911.1,"conn":49}},{"page":"code.claude.com/docs/en/best-practices","lightpanda":{"page":577.8,"other":0,"own":0,"conn":2},"chrome":{"page":680.8,"other":442.2,"own":47.7,"conn":23},"chrome-bare":{"page":681,"other":437.4,"own":2917.8,"conn":37}},{"page":"platform.claude.com/docs/en/build-with-claude/vision","lightpanda":{"page":1252.5,"other":0,"own":0,"conn":1},"chrome":{"page":3846.5,"other":42.6,"own":53,"conn":20},"chrome-bare":{"page":3849.2,"other":50.2,"own":2911.3,"conn":38}},{"page":"dev.meta.ai/docs/computer-use","lightpanda":{"page":1124.3,"other":279.4,"own":0,"conn":4},"chrome":{"page":1318.2,"other":746.4,"own":62.8,"conn":30},"chrome-bare":{"page":1319.1,"other":773,"own":2929.2,"conn":42}},{"page":"dev.meta.ai/docs/models","lightpanda":{"page":1150.9,"other":294.4,"own":0,"conn":4},"chrome":{"page":1317.4,"other":762.1,"own":63.1,"conn":32},"chrome-bare":{"page":1321,"other":766.9,"own":2926.2,"conn":44}},{"page":"herdr.dev/docs/agents","lightpanda":{"page":56.2,"other":0,"own":0,"conn":1},"chrome":{"page":124.9,"other":114.2,"own":49.8,"conn":14},"chrome-bare":{"page":119.6,"other":114,"own":2906.8,"conn":25}},{"page":"iterm2.com/documentation-session-status.html","lightpanda":{"page":44.4,"other":0,"own":0,"conn":1},"chrome":{"page":130.5,"other":14.2,"own":49.7,"conn":11},"chrome-bare":{"page":130.5,"other":14.2,"own":2908.4,"conn":21}},{"page":"modal.com/docs/guide/webhooks","lightpanda":{"page":742.3,"other":0,"own":0,"conn":1},"chrome":{"page":893.1,"other":726.1,"own":52.8,"conn":13},"chrome-bare":{"page":890.2,"other":726.1,"own":2921.1,"conn":27}},{"page":"docs.baseten.co/development/model-apis/overview","lightpanda":{"page":462.6,"other":596.5,"own":0,"conn":12},"chrome":{"page":594.3,"other":1529.5,"own":57.4,"conn":46},"chrome-bare":{"page":596.2,"other":1552,"own":2920.9,"conn":62}},{"page":"docs.unity3d.com/ScriptReference/AudioRenderer.html","lightpanda":{"page":10,"other":1749.4,"own":0,"conn":7},"chrome":{"page":18.2,"other":2320.1,"own":53,"conn":27},"chrome-bare":{"page":22.3,"other":2328.4,"own":2912.1,"conn":41}},{"page":"m3.material.io/components/progress-indicators/guidelines","lightpanda":{"page":508.7,"other":901.6,"own":0,"conn":4},"chrome":{"page":545.2,"other":45740.8,"own":114.6,"conn":23},"chrome-bare":{"page":550.2,"other":45767.2,"own":2983,"conn":44}},{"page":"developers.google.com/assistant/interactivecanvas","lightpanda":{"page":227.7,"other":1312.2,"own":0,"conn":9},"chrome":{"page":12992.4,"other":1106.2,"own":757.1,"conn":30},"chrome-bare":{"page":12985.1,"other":1112.6,"own":3623.8,"conn":47}},{"page":"lightpanda.io/blog/posts/migrating-our-dom-to-zig","lightpanda":{"page":615.5,"other":15.6,"own":0,"conn":3},"chrome":{"page":1339.5,"other":28.3,"own":49.6,"conn":22},"chrome-bare":{"page":1339.5,"other":31.2,"own":2913.5,"conn":35}},{"page":"iterm2.com/claude-code-integration.html","lightpanda":{"page":44.9,"other":0,"own":0,"conn":1},"chrome":{"page":3231.5,"other":14.2,"own":49.7,"conn":11},"chrome-bare":{"page":3227.4,"other":14.2,"own":2909.9,"conn":22}},{"page":"docs.stripe.com/agentic-commerce/concepts/shared-payment-tok","lightpanda":{"page":133.8,"other":9,"own":0,"conn":2},"chrome":{"page":1059.2,"other":5567.1,"own":59,"conn":70},"chrome-bare":{"page":1061.7,"other":5695,"own":2926,"conn":102}},{"page":"genai.owasp.org/resource/owasp-top-10-for-agentic-applicatio","lightpanda":{"page":342.5,"other":739.6,"own":0,"conn":10},"chrome":{"page":1460.6,"other":1002.6,"own":51.3,"conn":32},"chrome-bare":{"page":1460.8,"other":966.1,"own":2916.3,"conn":41}},{"page":"promptfoo.dev/docs/red-team/owasp-agentic-ai","lightpanda":{"page":353.1,"other":752.9,"own":0,"conn":10},"chrome":{"page":683,"other":870,"own":59.1,"conn":31},"chrome-bare":{"page":683,"other":869.6,"own":2918.6,"conn":40}},{"page":"news.ycombinator.com/item?id=49468507","lightpanda":{"page":13.5,"other":0,"own":0,"conn":1},"chrome":{"page":16.1,"other":5.8,"own":49.6,"conn":11},"chrome-bare":{"page":16.2,"other":5.8,"own":2909.7,"conn":22}},{"page":"github.com/lightpanda-io/browser/issues/4284","lightpanda":{"page":79.3,"other":3974.3,"own":0,"conn":2},"chrome":{"page":103.7,"other":4614.7,"own":48.3,"conn":30},"chrome-bare":{"page":100.9,"other":4518.7,"own":2909.5,"conn":41}},{"page":"huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M","lightpanda":{"page":1149.9,"other":381.7,"own":0,"conn":3},"chrome":{"page":1478.7,"other":703.2,"own":49.7,"conn":19},"chrome-bare":{"page":1476.9,"other":700,"own":2905.2,"conn":24}},{"page":"arxiv.org/abs/2609.11757","lightpanda":{"page":4.9,"other":0,"own":0,"conn":1},"chrome":{"page":760.3,"other":69.2,"own":48.3,"conn":22},"chrome-bare":{"page":759.7,"other":60.8,"own":2492.7,"conn":30}},{"page":"kenney.nl/assets/interface-sounds","lightpanda":{"page":5.7,"other":0,"own":0,"conn":1},"chrome":{"page":811.5,"other":0,"own":53,"conn":11},"chrome-bare":{"page":840.6,"other":0,"own":2921.5,"conn":23}}],"commands":{"lightpanda":"lightpanda fetch --dump html --obey-robots --block-private-networks --wait-until networkidle --wait-ms 10000 --block-urls *static.cloudflareinsights.com* \u003curl>","chrome":"Google Chrome --allow-pre-commit-input --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-crash-reporter --disable-default-apps --disable-dev-shm-usage --disable-hang-monitor --disable-infobars --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-search-engine-choice-screen --disable-sync --enable-automation --export-tagged-pdf --force-color-profile=srgb --generate-pdf-document-outline --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --disable-features=Translate,AcceptCHFrame,MediaRouter,OptimizationHints,WebUIReloadButton,WebUIOmniboxPopup,WebUIOmniboxAimPopup,ProcessPerSiteUpToMainFrameThreshold,IsolateSandboxedIframes --enable-features=PdfOopif --headless=new --hide-scrollbars --mute-audio --disable-extensions --dump-dom --user-data-dir=\u003cfresh empty folder> --virtual-time-budget=10000 \u003curl>","nogpu":"the same, plus --disable-gpu"},"checks":{"sumVsDedupPct":{"med":1.8,"max":27.8,"page":"m3.material.io/components/progress-indicators/guidelines"},"lpSampledVsExact":[97,104,90,100,96,98,104,98,89,82,99,101,96,100,98,99,81,99,92,94,99,100]}};
+const ENG = ["lightpanda", "chrome", "chrome-nogpu"];
+const NAME = { lightpanda: "Lightpanda", chrome: "Chrome", "chrome-nogpu": "Chrome, GPU off", "chrome-bare": "Chrome, bare launch" };
+const COLOR = { lightpanda: "var(--lp)", chrome: "var(--ch)", "chrome-nogpu": "var(--ng)" };
+
+// ---------------------------------------------------------------- helpers
+const h = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "style") { for (const [sk, sv] of Object.entries(v)) sk.startsWith("--") ? e.style.setProperty(sk, sv) : (e.style[sk] = sv); }
+    else if (k === "text") e.textContent = v;
+    else if (k.startsWith("data-") || k === "role" || k.startsWith("aria-") || k === "title") e.setAttribute(k, v);
+    else e[k] = v;
+  }
+  for (const c of kids.flat()) if (c != null) e.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return e;
+};
+const n0 = (x) => (x == null ? "–" : Math.round(x).toLocaleString("en-US"));
+const n1 = (x) => (x == null ? "–" : (Math.round(x * 10) / 10).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+const mb = (x) => (x >= 1000 ? `${n1(x / 1000)} GB` : `${n0(x)} MB`);
+const secs = (ms) => `${n1(ms / 1000)} s`;
+// Axis: the smallest step of 1, 2 or 5 × 10^k that covers v in at most 5 steps.
+function nice(v) {
+  for (let k = Math.floor(Math.log10(v)) - 1; ; k++) for (const m of [1, 2, 5]) {
+    const step = m * 10 ** k, count = Math.ceil(v / step);
+    if (count <= 5) return { max: step * count, count };
+  }
+}
+
+// one tooltip; values lead, labels follow; text set with textContent only
+const tip = document.getElementById("tip");
+function showTip(ev, rows) {
+  tip.replaceChildren(...rows.map((r) => h("div", { className: "row" }, r.color ? h("i", { style: { background: r.color } }) : null,
+    r.value ? h("span", { className: "v", text: r.value }) : null, h("span", { className: "k", text: r.label }))));
+  tip.style.display = "block";
+  const box = ev.target.getBoundingClientRect();
+  const x = ev.clientX || box.left + box.width / 2, y = ev.clientY || box.top;
+  tip.style.left = `${Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, x + 12))}px`;
+  tip.style.top = `${Math.max(8, y - tip.offsetHeight - 12)}px`;
+}
+const hideTip = () => (tip.style.display = "none");
+const hover = (el, rows) => {
+  el.tabIndex = 0;
+  el.addEventListener("pointermove", (e) => showTip(e, rows));
+  el.addEventListener("focus", (e) => showTip(e, rows));
+  el.addEventListener("pointerleave", hideTip); el.addEventListener("blur", hideTip);
+};
+const legend = (items) => h("div", { className: "legend" }, items.map(([label, color, kind = ""]) => h("span", {}, h("i", { className: kind, style: { background: color } }), label)));
+const table = (head, rows) => h("details", {}, h("summary", { text: "Show as a table" }),
+  h("div", { className: "tbl" }, h("table", {}, h("thead", {}, h("tr", {}, head.map((c) => h("th", { text: c })))),
+    h("tbody", {}, rows.map((r) => h("tr", {}, r.map((c) => h("td", { text: c }))))))));
+const ticks = ({ max, count }, fmt) => h("div", { className: "ticks" }, Array.from({ length: count + 1 }, (_, i) => h("span", { style: { left: `${(i / count) * 100}%` }, text: fmt((max / count) * i) })));
+
+// horizontal stacked bars: rows [{ name, segs: [{ label, value, color }], total? }]
+// The bar area leaves 90px at the right for the total, and the axis below uses the same width.
+function hbars(rows, fmt) {
+  const ax = nice(Math.max(...rows.map((r) => r.segs.reduce((s, x) => s + x.value, 0))));
+  const max = ax.max;
+  const wrap = h("div", { className: "hbars" });
+  for (const r of rows) {
+    const total = r.segs.reduce((s, x) => s + x.value, 0);
+    const bar = h("div", { className: "hbar", style: { width: `calc((100% - 90px) * ${total / max})` } });
+    for (const s of r.segs.filter((x) => x.value > 0)) {
+      const seg = h("b", { style: { flex: `${s.value} 1 0` , background: s.color }, "aria-label": `${r.name}, ${s.label}: ${fmt(s.value)}` });
+      hover(seg, [{ value: fmt(s.value), label: `${s.label} · ${r.name}`, color: s.color }]);
+      bar.append(seg);
+    }
+    wrap.append(h("div", { className: "hrow" }, h("div", { className: "name", text: r.name }),
+      h("div", { className: "htrack" }, bar, h("span", { className: "hval", text: fmt(r.total ?? total) }))));
+  }
+  wrap.append(h("div", { className: "axis" }, h("span"), h("div", { style: { paddingRight: "90px" } }, ticks(ax, fmt))));
+  return wrap;
+}
+
+// dot strip: rows [{ name, title, points: { engine: value|null }, notes: { engine: text } }]
+function strip(rows, fmt) {
+  const ax = nice(Math.max(...rows.flatMap((r) => ENG.map((e) => r.points[e] || 0))));
+  const max = ax.max;
+  const wrap = h("div", { className: "strip" });
+  for (const r of rows) {
+    const track = h("div", { className: "strack" });
+    const missing = [];
+    for (const e of ENG) {
+      const v = r.points[e];
+      if (v == null) { missing.push(`${NAME[e]}: ${r.notes?.[e] || "not got"}`); continue; }
+      const d = h("span", { className: "dot", style: { left: `${(v / max) * 100}%`, "--c": COLOR[e] }, "aria-label": `${r.name}, ${NAME[e]}: ${fmt(v)}` });
+      hover(d, [...ENG.filter((x) => r.points[x] != null).map((x) => ({ value: fmt(r.points[x]), label: NAME[x], color: COLOR[x] })), { value: "", label: r.title }]);
+      track.append(d);
+    }
+    if (missing.length) {
+      const right = Math.max(0, ...ENG.map((e) => r.points[e] || 0)) / max * 100;
+      track.append(h("span", { className: "gone", style: { left: `calc(${Math.min(60, right)}% + 16px)` }, text: missing.join(" · ") }));
+    }
+    wrap.append(h("div", { className: "srow" }, h("div", { className: "name", title: r.title, text: r.name }), track));
+  }
+  wrap.append(h("div", { className: "srow", style: { borderTop: "0" } }, h("span"), ticks(ax, fmt)));
+  return wrap;
+}
+
+// ---------------------------------------------------------------- header and tiles
+const D = DATA, H = D.H, R = D.RATIO;
+document.getElementById("lede").textContent =
+  `${D.pages} pages that coding agents on this Mac had fetched, read by Lightpanda and by headless Chrome launched the way Puppeteer launches it. One fresh browser per page, ${D.runs} runs each. Medians use the ${D.both} pages all three got every time.`;
+document.getElementById("meta").textContent = `Lightpanda ${D.versions.lightpanda} · ${D.versions.chrome} · MacBook Pro 14", M3 Pro, 18 GB · macOS 27.2.1`;
+const tile = (label, value, note) => h("div", { className: "tile" }, h("div", { className: "label", text: label }), h("div", { className: "value", text: value }), h("div", { className: "note", text: note }));
+const p8 = (e) => D.PAR.find((p) => p.workers === 8 && p.engine === e);
+document.getElementById("tiles").append(
+  tile("Chrome's memory ÷ Lightpanda's", `${n1(R.chrome.med)}×`, `median per page, ${n1(R.chrome.min)}–${n0(R.chrome.max)}× across pages. GPU off: ${n1(R["chrome-nogpu"].med)}×`),
+  tile("Memory per page", mb(H.lightpanda.mb), `Chrome ${mb(H.chrome.mb)} · GPU off ${mb(H["chrome-nogpu"].mb)}`),
+  tile("Time per page", secs(H.lightpanda.ms), `Chrome ${secs(H.chrome.ms)} · Lightpanda faster on ${D.lpFaster} of ${D.both}`),
+  tile("Start-up", `${n0(H.lightpanda.startup)} ms`, `Chrome ${n0(H.chrome.startup)} ms`),
+  tile("All pages, 8 at a time", mb(p8("lightpanda").mb), `Chrome ${mb(p8("chrome").mb)} · ${n1(p8("lightpanda").s)} s vs ${n1(p8("chrome").s)} s`),
+);
+
+// ---------------------------------------------------------------- memory by kind
+{
+  const K = D.kindMeans;
+  const kinds = [["whole", "Lightpanda, whole browser", "var(--lp)"], ["gpu", "GPU", "var(--k-gpu)"], ["renderer", "Renderer (runs the page)", "var(--k-ren)"], ["main", "Browser (main)", "var(--k-main)"], ["rest", "Network, storage, other", "var(--k-rest)"]];
+  const rows = ENG.map((e) => ({ name: NAME[e], segs: kinds.map(([k, label, color]) => ({ label, value: K[e][k] || 0, color })) }));
+  document.getElementById("c-mem").append(legend(kinds.map(([, l, col]) => [l, col])), hbars(rows, mb),
+    h("p", { className: "sub", text: `Chrome's GPU process was ${D.gpuShare.min}–${D.gpuShare.max}% of its memory at the peak (median ${D.gpuShare.med}%), in headless mode with no screen. Turning the GPU off saved ${D.gpuSaved.min}–${D.gpuSaved.max} MB per page (median ${D.gpuSaved.med} MB). Chrome started ${H.chrome.procs} processes per page; Lightpanda runs in one.` }),
+    table(["", ...kinds.map(([, l]) => l), "Total"], rows.map((r) => [r.name, ...r.segs.map((s) => n1(s.value)), n1(r.segs.reduce((a, s) => a + s.value, 0))])));
+}
+
+// ---------------------------------------------------------------- memory, every page
+const pageRows = (key) => D.perPage.map((p) => ({
+  name: p.page, title: p.url,
+  points: Object.fromEntries(ENG.map((e) => [e, p[e].robots || p[e].got.startsWith("0") ? null : p[e][key]])),
+  notes: Object.fromEntries(ENG.map((e) => [e, p[e].robots ? "refused by robots.txt" : "not got"])),
+}));
+{
+  const rows = pageRows("mb").sort((a, b) => (b.points.chrome || 0) - (a.points.chrome || 0));
+  const c = document.getElementById("c-mem-pages");
+  c.append(legend(ENG.map((e) => [NAME[e], COLOR[e], "dot"])), strip(rows, mb),
+    table(["Page", ...ENG.map((e) => NAME[e])], rows.map((r) => [r.name, ...ENG.map((e) => (r.points[e] == null ? r.notes[e] : mb(r.points[e])))])));
+}
+
+// ---------------------------------------------------------------- time
+{
+  const rows = ENG.map((e) => ({ name: NAME[e], total: H[e].ms, segs: [
+    { label: "Start-up (empty page)", value: H[e].startup, color: "var(--startup)" },
+    { label: "The page", value: Math.max(0, H[e].ms - H[e].startup), color: COLOR[e] }] }));
+  document.getElementById("c-time").append(
+    legend([["Start-up (empty page)", "var(--startup)"], ["The page, Lightpanda", "var(--lp)"], ["Chrome", "var(--ch)"], ["Chrome, GPU off", "var(--ng)"]]),
+    hbars(rows, secs),
+    h("p", { className: "sub", text: (() => {
+      const lp = rows[0].segs[1].value, ch = rows[1].segs[1].value;
+      const page = lp <= ch ? `Lightpanda was also ${n0(ch - lp)} ms quicker on the page itself.` : `On the page itself Chrome was ${n0(lp - ch)} ms quicker, so Lightpanda's lead is start-up.`;
+      return `Start-up is the median of 5 launches that open about:blank and exit. "The page" is the median page time minus that. ${page}`;
+    })() }),
+    table(["", "Start-up", "The page", "Total (median page)"], rows.map((r) => [r.name, `${n0(r.segs[0].value)} ms`, `${n0(r.segs[1].value)} ms`, `${n0(r.total)} ms`])));
+}
+{
+  const rows = pageRows("ms").sort((a, b) => (b.points.lightpanda || 0) - (a.points.lightpanda || 0));
+  document.getElementById("c-time-pages").append(legend(ENG.map((e) => [NAME[e], COLOR[e], "dot"])), strip(rows, secs),
+    table(["Page", ...ENG.map((e) => NAME[e])], rows.map((r) => [r.name, ...ENG.map((e) => (r.points[e] == null ? r.notes[e] : secs(r.points[e])))])));
+}
+
+// ---------------------------------------------------------------- network
+{
+  const groups = [["page", "The page's site", "var(--n-page)"], ["other", "Other sites the page loads", "var(--n-other)"], ["own", "Browser's own", "var(--n-own)"]];
+  const setups = ["lightpanda", "chrome", "chrome-bare"];
+  // values in MB so the axis steps are whole MB
+  const kb = (v) => (v >= 1000 ? `${n1(v / 1024)} MB` : `${n0(v)} KB`);
+  const mbv = (v) => (v === 0 ? "0" : v < 1 ? `${n0(v * 1024)} KB` : `${n1(v)} MB`);
+  const rows = setups.map((s) => ({ name: NAME[s], segs: groups.map(([k, label, color]) => ({ label, value: (D.NET[s][k] || 0) / 1024, color })) }));
+  document.getElementById("c-net").append(legend(groups.map(([, l, c]) => [l, c])), hbars(rows, mbv),
+    h("p", { className: "sub", text: `Lightpanda loads no images, CSS or fonts and opened ${n1(D.NET.lightpanda.connections)} connections per page (Chrome ${n1(D.NET.chrome.connections)}), plus about ${n1(D.NET.lightpanda.robots)} robots.txt lookups. "Chrome, bare launch" is Chrome without Puppeteer's flags: on a fresh profile it downloads its own components every time (${kb(D.ownBlank["chrome-bare"])} on an empty page, ${kb(D.ownBlank.chrome)} with the flags). Every other chart uses the flags.` }),
+    table(["", ...groups.map(([, l]) => l), "Connections"], setups.map((s) => [NAME[s], ...groups.map(([k]) => kb(D.NET[s][k] || 0)), n1(D.NET[s].connections)])));
+}
+
+// ---------------------------------------------------------------- parallel: memory over time
+{
+  const series = ENG.map((e) => ({ e, pts: (D.PAR.find((p) => p.workers === 8 && p.engine === e)?.timeline || []).map((p) => [p.t / 1000, p.mb]) }));
+  const tAx = nice(Math.max(...series.flatMap((s) => s.pts.map((p) => p[0])))), tMax = tAx.max;
+  const yAx = nice(Math.max(...series.flatMap((s) => s.pts.map((p) => p[1])))), yMax = yAx.max;
+  const lc = h("div", { className: "lc", "aria-label": "Memory over time, 8 workers" });
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 1000 1000"); svg.setAttribute("preserveAspectRatio", "none");
+  const set = (el, a) => { for (const [k, v] of Object.entries(a)) el.setAttribute(k, v); return el; };
+  const X = (t) => (t / tMax) * 1000, Y = (v) => 1000 - (v / yMax) * 1000;
+  for (let i = 0; i <= yAx.count; i++) {
+    const v = (yMax / yAx.count) * i;
+    svg.append(set(document.createElementNS(NS, "line"), { x1: 0, x2: 1000, y1: Y(v), y2: Y(v), stroke: i ? "var(--grid)" : "var(--axis)", "stroke-width": 1, "vector-effect": "non-scaling-stroke" }));
+    lc.append(h("span", { className: "yl", style: { top: `${100 - (v / yMax) * 100}%` }, text: v === 0 ? "0" : mb(v) }));
+  }
+  for (let i = 0; i <= tAx.count; i++) lc.append(h("span", { className: i === tAx.count ? "xl last" : "xl", style: { left: `${(i / tAx.count) * 100}%` }, text: `${n0((tMax / tAx.count) * i)} s` }));
+  for (const s of series) {
+    if (!s.pts.length) continue;
+    svg.append(set(document.createElementNS(NS, "polyline"), { points: s.pts.map(([t, v]) => `${X(t)},${Y(v)}`).join(" "), fill: "none", stroke: COLOR[s.e], "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round", "vector-effect": "non-scaling-stroke" }));
+  }
+  lc.prepend(svg);
+  // A marker and a label at each line's peak: the one number this chart is about.
+  for (const s of series.filter((x) => x.pts.length)) {
+    const pk = s.pts.reduce((a, p) => (p[1] > a[1] ? p : a));
+    lc.append(h("span", { className: "peak", style: { left: `${(pk[0] / tMax) * 100}%`, top: `${100 - (pk[1] / yMax) * 100}%`, "--c": COLOR[s.e] } }));
+    lc.append(h("span", { className: "end", style: { left: `${(pk[0] / tMax) * 100}%`, top: `${100 - (pk[1] / yMax) * 100}%` }, text: `peak ${mb(pk[1])}` }));
+  }
+  const cross = h("div", { className: "cross" }); lc.append(cross);
+  lc.tabIndex = 0;
+  const at = (s, t) => { let best = null; for (const p of s.pts) if (p[0] <= t + 0.05) best = p; return best; };
+  lc.addEventListener("pointermove", (ev) => {
+    const r = lc.getBoundingClientRect(); const t = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * tMax;
+    cross.style.left = `${(t / tMax) * 100}%`; cross.style.display = "block";
+    showTip(ev, [...series.map((s) => { const p = at(s, t); const done = !s.pts.length || t > s.pts[s.pts.length - 1][0] + 0.3; return { value: done ? "done" : p ? mb(p[1]) : "–", label: NAME[s.e], color: COLOR[s.e] }; }), { value: `${n1(t)} s`, label: "since start" }]);
+  });
+  lc.addEventListener("pointerleave", () => { cross.style.display = "none"; hideTip(); });
+  const parRows = D.PAR.map((p) => [String(p.workers), NAME[p.engine], `${n1(p.s)} s`, mb(p.mb)]);
+  document.getElementById("c-par").append(legend(ENG.map((e) => [NAME[e], COLOR[e], "line"])), h("div", { className: "lc-wrap" }, lc),
+    h("p", { className: "sub", text: "The total times in the table come from a separate run with nothing watching memory. This chart is the memory run, which runs a little slower; with dozens of Chrome processes each reading takes longer, so Chrome's line has fewer points and its real peak may be higher." }),
+    table(["Workers", "Browser", "Total time", "Peak memory"], parRows));
+}
+
+// ---------------------------------------------------------------- what went wrong
+{
+  document.getElementById("c-wrong").append(
+    h("p", { className: "sub", text: "As they come: both browsers write the page out at the load event; Lightpanda waits at most 5 s." }),
+    h("ul", {}, D.problems.default.map((x) => h("li", { text: x }))),
+    h("p", { className: "sub", text: "Tuned (the settings on this page): wait for the network to go quiet (Lightpanda at most 10 s), and don't load Cloudflare's analytics beacon in Lightpanda." }),
+    h("ul", {}, D.problems.tuned.map((x) => h("li", { text: x }))),
+    D.dead.length ? h("p", { className: "sub", text: `Left out as a dead link (404 for every browser): ${D.dead.join(", ")}.` }) : null);
+}
+
+// ---------------------------------------------------------------- method
+{
+  const f = (k, v) => [h("b", { text: k }), h("span", { text: v })];
+  document.getElementById("c-method").append(
+    h("div", { className: "formula" },
+      f("Time", "Wall clock from starting the browser to its exit: start-up, network, the page's JavaScript and writing the page out. Median of 3 runs. Nothing else runs during a timing run."),
+      f("Memory, Lightpanda", "\"peak memory footprint\" from /usr/bin/time -l: the exact peak of its one process."),
+      f("Memory, Chrome", `The highest "Summary Footprint" from macOS footprint, which counts memory shared between Chrome's processes once. Sampled about every ${D.sampleMs} ms in a separate run, so it can miss a short peak: on Lightpanda the same sampling read ${Math.min(...D.checks.lpSampledVsExact)}–${Math.max(...D.checks.lpSampledVsExact)}% of the exact peak. If anything, Chrome is counted low.`),
+      f("By kind", "Each process's own footprint at the sample where the total peaked, grouped by its command line (--type=renderer, gpu-process, utility)."),
+      f("Cross-check", `Adding up each process's own peak instead differed by ${D.checks.sumVsDedupPct.med}% at the median (largest ${D.checks.sumVsDedupPct.max}%, on ${D.checks.sumVsDedupPct.page}, where the processes peaked at different times).`),
+      f("Got the page", "Exit code 0, within the 30 s limit, and at least half the text of the longest version any browser produced for that page. Text is the DOM without script and style, tags removed."),
+      f("Order", "Each round a different browser goes first, so none always meets a cold server."),
+      f("Fresh every time", "Chrome gets a new empty profile folder per run: no cache, no cookies. Lightpanda keeps nothing between runs."),
+      f("Network", "Every connection goes through a local HTTP CONNECT proxy that counts hosts and bytes. TLS is not opened, so it sees hosts, not URLs."),
+    ),
+    h("p", { className: "sub", text: "Lightpanda:" }), h("div", { className: "cmd", text: `LIGHTPANDA_DISABLE_TELEMETRY=true ${D.commands.lightpanda}` }),
+    h("p", { className: "sub", text: "Chrome, with Puppeteer's default flags copied from its source:" }), h("div", { className: "cmd", text: D.commands.chrome }),
+    h("p", { className: "sub", text: `Chrome, GPU off: ${D.commands.nogpu}.` }),
+    h("p", { className: "sub", text: "Not measured: one long-lived Chrome with many tabs over CDP, which would share start-up and the browser process across pages. Here every page gets its own browser, the way a command-line fetch tool runs." }),
+    h("p", { className: "sub", text: "Raw data: results/run-tuned.json, results/run-default.json, results/network-tuned.json. Code: bench/. Notes: METHOD.md." }),
+  );
+}
+</script>
+</body>
+</html>

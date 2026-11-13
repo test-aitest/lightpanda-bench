@@ -1,0 +1,10 @@
+# Pages for `--pages N`, from urls.txt. Left out so the demo ends quickly: pages where
+# Lightpanda ran to its wait cap or was refused by robots.txt (the benchmark covers all of them).
+https://developer.apple.com/design/human-interface-guidelines/materials
+https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities
+https://code.claude.com/docs/en/best-practices
+https://platform.claude.com/docs/en/build-with-claude/vision
+https://herdr.dev/docs/agents/
+https://iterm2.com/documentation-session-status.html
+https://news.ycombinator.com/item?id=49468507
+https://github.com/lightpanda-io/browser/issues/4284

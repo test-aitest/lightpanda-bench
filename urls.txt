@@ -1,0 +1,31 @@
+# Pages coding agents on this Mac actually fetched (from Claude Code's WebFetch records).
+# Apple docs: JS-rendered (agents fell back to .md / JSON versions to read them)
+https://developer.apple.com/design/human-interface-guidelines/materials
+https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities
+https://developer.apple.com/documentation/virtualization/running-macos-in-a-virtual-machine-on-apple-silicon
+# Agent / model docs
+https://code.claude.com/docs/en/hooks
+https://code.claude.com/docs/en/best-practices
+https://platform.claude.com/docs/en/build-with-claude/vision
+https://dev.meta.ai/docs/computer-use
+https://dev.meta.ai/docs/models
+https://docs.stripe.com/agentic-commerce/testing
+https://herdr.dev/docs/agents/
+https://iterm2.com/documentation-session-status.html
+https://modal.com/docs/guide/webhooks
+https://docs.baseten.co/development/model-apis/overview
+https://docs.unity3d.com/ScriptReference/AudioRenderer.html
+https://m3.material.io/components/progress-indicators/guidelines
+https://developers.google.com/assistant/interactivecanvas
+# Blogs and articles
+https://lightpanda.io/blog/posts/migrating-our-dom-to-zig
+https://iterm2.com/claude-code-integration.html
+https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens
+https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+https://www.promptfoo.dev/docs/red-team/owasp-agentic-ai/
+# GitHub, HN, model hub, papers, assets
+https://news.ycombinator.com/item?id=49468507
+https://github.com/lightpanda-io/browser/issues/4284
+https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M
+https://arxiv.org/abs/2609.11757
+https://kenney.nl/assets/interface-sounds

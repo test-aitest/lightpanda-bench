@@ -1,0 +1,30 @@
+blank page lightpanda: 1 conn 0 KB / 1 conn 0 KB / 1 conn 0 KB; hosts: none
+blank page chrome: 7 conn 51 KB / 8 conn 53 KB / 10 conn 53 KB; hosts: clients2.google.com, www.gstatic.com, accounts.google.com, www.google.com, update.googleapis.com, edgedl.me.gvt1.com
+blank page chrome-bare: 21 conn 2913 KB / 19 conn 2917 KB / 19 conn 2912 KB; hosts: clients2.google.com, clientservices.googleapis.com, www.gstatic.com, accounts.google.com, www.google.com, update.googleapis.com, clients2.googleusercontent.com, edgedl.me.gvt1.com, redirector.gvt1.com, rr5---sn-vjoouujvhh-ioqe.gvt1.com, www.googleapis.com, chromewebstore.googleapis.com
+ 1 https://developer.apple.com/design/human-interface-guide lightpanda 6c page 407 other 0 own 0 KB | chrome 28c page 8649 other 0 own 53 KB | chrome-bare 42c page 8708 other 6 own 2910 KB
+ 2 https://developer.apple.com/documentation/activitykit/di lightpanda 6c page 393 other 0 own 0 KB | chrome 23c page 2769 other 6 own 50 KB | chrome-bare 36c page 2773 other 6 own 2896 KB
+ 3 https://developer.apple.com/documentation/virtualization lightpanda 6c page 623 other 0 own 0 KB | chrome 25c page 1965 other 5 own 50 KB | chrome-bare 37c page 1955 other 5 own 2909 KB
+ 4 https://code.claude.com/docs/en/hooks                    lightpanda 2c page 841 other 0 own 0 KB | chrome 25c page 952 other 401 own 51 KB | chrome-bare 49c page 946 other 416 own 2911 KB
+ 5 https://code.claude.com/docs/en/best-practices           lightpanda 2c page 578 other 0 own 0 KB | chrome 23c page 681 other 442 own 48 KB | chrome-bare 37c page 681 other 437 own 2918 KB
+ 6 https://platform.claude.com/docs/en/build-with-claude/vi lightpanda 1c page 1252 other 0 own 0 KB | chrome 20c page 3847 other 43 own 53 KB | chrome-bare 38c page 3849 other 50 own 2911 KB
+ 7 https://dev.meta.ai/docs/computer-use                    lightpanda 4c page 1124 other 279 own 0 KB | chrome 30c page 1318 other 746 own 63 KB | chrome-bare 42c page 1319 other 773 own 2929 KB
+ 8 https://dev.meta.ai/docs/models                          lightpanda 4c page 1151 other 294 own 0 KB | chrome 32c page 1317 other 762 own 63 KB | chrome-bare 44c page 1321 other 767 own 2926 KB
+ 9 https://docs.stripe.com/agentic-commerce/testing         lightpanda 1c page 18 other 0 own 0 KB | chrome 10c page 17 other 27 own 48 KB | chrome-bare 16c page 21 other 37 own 145 KB
+10 https://herdr.dev/docs/agents/                           lightpanda 1c page 56 other 0 own 0 KB | chrome 14c page 125 other 114 own 50 KB | chrome-bare 25c page 120 other 114 own 2907 KB
+11 https://iterm2.com/documentation-session-status.html     lightpanda 1c page 44 other 0 own 0 KB | chrome 11c page 131 other 14 own 50 KB | chrome-bare 21c page 131 other 14 own 2908 KB
+12 https://modal.com/docs/guide/webhooks                    lightpanda 1c page 742 other 0 own 0 KB | chrome 13c page 893 other 726 own 53 KB | chrome-bare 27c page 890 other 726 own 2921 KB
+13 https://docs.baseten.co/development/model-apis/overview  lightpanda 12c page 463 other 597 own 0 KB | chrome 46c page 594 other 1530 own 57 KB | chrome-bare 62c page 596 other 1552 own 2921 KB
+14 https://docs.unity3d.com/ScriptReference/AudioRenderer.h lightpanda 7c page 10 other 1749 own 0 KB | chrome 27c page 18 other 2320 own 53 KB | chrome-bare 41c page 22 other 2328 own 2912 KB
+15 https://m3.material.io/components/progress-indicators/gu lightpanda 4c page 509 other 902 own 0 KB | chrome 23c page 545 other 45741 own 115 KB | chrome-bare 44c page 550 other 45767 own 2983 KB
+16 https://developers.google.com/assistant/interactivecanva lightpanda 9c page 228 other 1312 own 0 KB | chrome 30c page 12992 other 1106 own 757 KB | chrome-bare 47c page 12985 other 1113 own 3624 KB
+17 https://lightpanda.io/blog/posts/migrating-our-dom-to-zi lightpanda 3c page 615 other 16 own 0 KB | chrome 22c page 1340 other 28 own 50 KB | chrome-bare 35c page 1340 other 31 own 2913 KB
+18 https://iterm2.com/claude-code-integration.html          lightpanda 1c page 45 other 0 own 0 KB | chrome 11c page 3231 other 14 own 50 KB | chrome-bare 22c page 3227 other 14 own 2910 KB
+19 https://docs.stripe.com/agentic-commerce/concepts/shared lightpanda 2c page 134 other 9 own 0 KB | chrome 70c page 1059 other 5567 own 59 KB | chrome-bare 102c page 1062 other 5695 own 2926 KB
+20 https://genai.owasp.org/resource/owasp-top-10-for-agenti lightpanda 10c page 343 other 740 own 0 KB | chrome 32c page 1461 other 1003 own 51 KB | chrome-bare 41c page 1461 other 966 own 2916 KB
+21 https://www.promptfoo.dev/docs/red-team/owasp-agentic-ai lightpanda 10c page 353 other 753 own 0 KB | chrome 31c page 683 other 870 own 59 KB | chrome-bare 40c page 683 other 870 own 2919 KB
+22 https://news.ycombinator.com/item?id=49468507            lightpanda 1c page 13 other 0 own 0 KB | chrome 11c page 16 other 6 own 50 KB | chrome-bare 22c page 16 other 6 own 2910 KB
+23 https://github.com/lightpanda-io/browser/issues/4284     lightpanda 2c page 79 other 3974 own 0 KB | chrome 30c page 104 other 4615 own 48 KB | chrome-bare 41c page 101 other 4519 own 2909 KB
+24 https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-8 lightpanda 3c page 1150 other 382 own 0 KB | chrome 19c page 1479 other 703 own 50 KB | chrome-bare 24c page 1477 other 700 own 2905 KB
+25 https://arxiv.org/abs/2609.11757                         lightpanda 1c page 5 other 0 own 0 KB | chrome 22c page 760 other 69 own 48 KB | chrome-bare 30c page 760 other 61 own 2493 KB
+26 https://kenney.nl/assets/interface-sounds                lightpanda 1c page 6 other 0 own 0 KB | chrome 11c page 812 other 0 own 53 KB | chrome-bare 23c page 841 other 0 own 2921 KB
+wrote results/network-tuned.json
