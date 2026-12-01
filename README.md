@@ -1,5 +1,17 @@
 # lightpanda-bench
 
+## Demo
+
+The video shown in the presentation: the same **8 pages at once**, Lightpanda on the left and
+headless Chrome on the right, on the same M3 Pro. Lightpanda 1.0.3; Chrome 157 with Puppeteer's
+flags; one run in real time. The recording holds the final frame after the run ends.
+
+https://github.com/user-attachments/assets/7c673ce9-eee1-436d-9019-2f845006ce32
+
+[Watch on Google Drive](https://drive.google.com/file/d/1TJlNBDAZoUremu-w89ISfHh1QLEAWZzz/view)
+
+## Benchmark
+
 Lightpanda 1.0.3 vs headless Chrome 157.0.8103.78 on one Mac (M3 Pro), on 26 pages coding agents
 on it had actually fetched. One fresh browser per page, 3 timing runs each, with separate memory
 runs. Chrome is launched with Puppeteer's default flags. This is a recorded benchmark of those
@@ -55,15 +67,7 @@ are means over the 25 non-dead pages; parallel runs cover all 26 pages.
 - **Silent failures**: a 404 exits 0; JavaScript cut off with `--terminate-ms` exits 0 with a partial page.
 - With telemetry off, Lightpanda opened no connection except to the page.
 
-## Demo
-
-The video shown in the presentation: the same **8 pages at once**, Lightpanda on the left and
-headless Chrome on the right, on the same M3 Pro. Lightpanda 1.0.3; Chrome 157 with Puppeteer's
-flags; one run in real time. The recording holds the final frame after the run ends.
-
-https://github.com/user-attachments/assets/7c673ce9-eee1-436d-9019-2f845006ce32
-
-[Watch on Google Drive](https://drive.google.com/file/d/1TJlNBDAZoUremu-w89ISfHh1QLEAWZzz/view)
+## Demo results and reproduction
 
 Values displayed at the end of this recording:
 
