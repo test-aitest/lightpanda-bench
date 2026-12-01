@@ -30,4 +30,7 @@ tmux select-layout -t "$W" even-horizontal
 bun -e 'await Bun.sleep(1200)'
 : > "$GO"
 
+# Make sure the new window is the one on screen: inside some tmux setups it ended up behind
+# the window the command was typed in.
+[ -n "${TMUX:-}" ] && tmux select-window -t "$W"
 [ -n "${TMUX:-}" ] || exec tmux attach -t browsers
